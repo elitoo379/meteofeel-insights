@@ -1,0 +1,165 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
+import { z } from "zod";
+import { toast } from "sonner";
+import { useI18n } from "@/lib/i18n";
+import { QUESTIONS } from "@/lib/survey-questions";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Slider } from "@/components/ui/slider";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { CheckCircle2, Send } from "lucide-react";
+
+export const Route = createFileRoute("/survey")({
+  head: () => ({
+    meta: [
+      { title: "Проучване · МетеоПулс" },
+      { name: "description", content: "Дневник на самочувствието — анонимно проучване." },
+    ],
+  }),
+  component: SurveyPage,
+});
+
+type Sex = "male" | "female" | "prefer_not_to_say";
+
+function SurveyPage() {
+  const { t, lang } = useI18n();
+  const [answers, setAnswers] = useState<Record<string, number>>(
+    Object.fromEntries(QUESTIONS.map((q) => [q.key, 0])),
+  );
+  const [sex, setSex] = useState<Sex | "">("");
+  const [age, setAge] = useState<string>("");
+  const [email, setEmail] = useState<string>("");
+  const [submitting, setSubmitting] = useState(false);
+  const [done, setDone] = useState(false);
+
+  const schema = z.object({
+    sex: z.enum(["male", "female", "prefer_not_to_say"], { message: t("validation_sex") }),
+    age: z.coerce.number().int().min(1).max(120, { message: t("validation_age") }),
+    email: z.union([z.literal(""), z.string().trim().email({ message: t("validation_email") }).max(255)]),
+  });
+
+  const onSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const parsed = schema.safeParse({ sex, age, email });
+    if (!parsed.success) {
+      toast.error(parsed.error.issues[0]?.message ?? "Invalid input");
+      return;
+    }
+    setSubmitting(true);
+    const { error } = await supabase.from("survey_responses").insert({
+      sex: parsed.data.sex,
+      age: parsed.data.age,
+      email: parsed.data.email === "" ? null : parsed.data.email,
+      answers,
+      language: lang,
+      user_agent: typeof navigator !== "undefined" ? navigator.userAgent.slice(0, 200) : null,
+    });
+    setSubmitting(false);
+    if (error) {
+      toast.error(t("error_submit"));
+      return;
+    }
+    setDone(true);
+  };
+
+  if (done) {
+    return (
+      <section className="mx-auto max-w-2xl px-4 py-20 text-center">
+        <CheckCircle2 className="mx-auto h-16 w-16 text-norm" />
+        <h1 className="mt-6 font-display text-3xl font-bold">{t("thanks_title")}</h1>
+        <p className="mt-3 text-muted-foreground">{t("thanks_body")}</p>
+        <div className="mt-8 flex justify-center gap-3">
+          <Button
+            onClick={() => {
+              setDone(false);
+              setAnswers(Object.fromEntries(QUESTIONS.map((q) => [q.key, 0])));
+              setSex(""); setAge(""); setEmail("");
+            }}
+          >
+            {t("submit_another")}
+          </Button>
+          <Link to="/"><Button variant="outline">{t("back_home")}</Button></Link>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section className="mx-auto max-w-3xl px-4 py-10">
+      <header className="mb-8">
+        <h1 className="font-display text-3xl font-bold sm:text-4xl">{t("survey_title")}</h1>
+        <p className="mt-3 text-muted-foreground">{t("survey_intro")}</p>
+        <p className="mt-1 text-xs text-muted-foreground">{t("survey_scale_hint")}</p>
+      </header>
+
+      <form onSubmit={onSubmit} className="space-y-5">
+        <div className="rounded-2xl border border-border bg-card p-2 sm:p-4">
+          {QUESTIONS.map((q, i) => (
+            <div
+              key={q.key}
+              className={`rounded-xl px-3 py-4 ${i % 2 === 0 ? "bg-muted/40" : ""}`}
+            >
+              <div className="mb-2 flex items-baseline justify-between gap-3">
+                <Label className="text-base font-semibold">
+                  <span className="mr-2 text-xs text-muted-foreground tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                  {lang === "bg" ? q.bg : q.en}
+                </Label>
+                <span className="rounded-md bg-primary/10 px-2 py-0.5 font-mono text-sm font-semibold tabular-nums text-primary">
+                  {answers[q.key] > 0 ? "+" : ""}{answers[q.key]}
+                </span>
+              </div>
+              <Slider
+                value={[answers[q.key]]}
+                min={-10}
+                max={10}
+                step={1}
+                onValueChange={(v) => setAnswers((a) => ({ ...a, [q.key]: v[0] }))}
+              />
+              <div className="mt-1.5 flex justify-between text-[11px] text-muted-foreground">
+                <span>−10 · {lang === "bg" ? q.minBg : q.minEn}</span>
+                <span>+10 · {lang === "bg" ? q.maxBg : q.maxEn}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <fieldset className="rounded-2xl border border-border bg-card p-5">
+          <legend className="px-2 font-display text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+            {t("survey_demographics")}
+          </legend>
+
+          <div className="mt-2 space-y-5">
+            <div>
+              <Label className="mb-2 block">{t("field_sex")}</Label>
+              <RadioGroup value={sex} onValueChange={(v) => setSex(v as Sex)} className="flex flex-wrap gap-4">
+                <label className="flex items-center gap-2 text-sm"><RadioGroupItem value="female" /> {t("sex_female")}</label>
+                <label className="flex items-center gap-2 text-sm"><RadioGroupItem value="male" /> {t("sex_male")}</label>
+                <label className="flex items-center gap-2 text-sm"><RadioGroupItem value="prefer_not_to_say" /> {t("sex_na")}</label>
+              </RadioGroup>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <Label htmlFor="age">{t("field_age")}</Label>
+                <Input id="age" type="number" min={1} max={120} value={age} onChange={(e) => setAge(e.target.value)} required />
+              </div>
+              <div>
+                <Label htmlFor="email">{t("field_email")}</Label>
+                <Input id="email" type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
+                <p className="mt-1 text-[11px] text-muted-foreground">{t("field_email_hint")}</p>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <Button type="submit" size="lg" className="w-full gap-2" disabled={submitting}>
+          <Send className="h-4 w-4" />
+          {submitting ? t("submitting") : t("submit")}
+        </Button>
+      </form>
+    </section>
+  );
+}

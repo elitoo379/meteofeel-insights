@@ -1,0 +1,87 @@
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
+import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
+import { useI18n } from "@/lib/i18n";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { LogIn, UserPlus } from "lucide-react";
+import { z } from "zod";
+
+export const Route = createFileRoute("/auth")({
+  head: () => ({ meta: [{ title: "Изследовател · МетеоПулс" }] }),
+  component: AuthPage,
+});
+
+const schema = z.object({
+  email: z.string().trim().email().max(255),
+  password: z.string().min(8).max(128),
+});
+
+function AuthPage() {
+  const { t } = useI18n();
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  async function handle(mode: "signin" | "signup") {
+    const parsed = schema.safeParse({ email, password });
+    if (!parsed.success) {
+      toast.error(parsed.error.issues[0]?.message ?? "Invalid input");
+      return;
+    }
+    setLoading(true);
+    if (mode === "signup") {
+      const { error } = await supabase.auth.signUp({
+        email: parsed.data.email,
+        password: parsed.data.password,
+        options: { emailRedirectTo: `${window.location.origin}/my-data` },
+      });
+      setLoading(false);
+      if (error) return toast.error(error.message);
+      toast.success(t("auth_check_email"));
+    } else {
+      const { error } = await supabase.auth.signInWithPassword({
+        email: parsed.data.email,
+        password: parsed.data.password,
+      });
+      setLoading(false);
+      if (error) return toast.error(error.message);
+      navigate({ to: "/my-data" });
+    }
+  }
+
+  return (
+    <section className="mx-auto max-w-md px-4 py-16">
+      <h1 className="font-display text-3xl font-bold">{t("auth_title")}</h1>
+      <p className="mt-2 text-sm text-muted-foreground">{t("auth_sub")}</p>
+
+      <Tabs defaultValue="signin" className="mt-6">
+        <TabsList className="grid w-full grid-cols-2">
+          <TabsTrigger value="signin">{t("sign_in")}</TabsTrigger>
+          <TabsTrigger value="signup">{t("sign_up")}</TabsTrigger>
+        </TabsList>
+
+        {(["signin", "signup"] as const).map((mode) => (
+          <TabsContent key={mode} value={mode} className="space-y-4 rounded-2xl border border-border bg-card p-5">
+            <div>
+              <Label htmlFor={`${mode}-email`}>{t("field_email")}</Label>
+              <Input id={`${mode}-email`} type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
+            </div>
+            <div>
+              <Label htmlFor={`${mode}-pw`}>{t("password")}</Label>
+              <Input id={`${mode}-pw`} type="password" autoComplete={mode === "signin" ? "current-password" : "new-password"} value={password} onChange={(e) => setPassword(e.target.value)} />
+            </div>
+            <Button className="w-full gap-2" disabled={loading} onClick={() => handle(mode)}>
+              {mode === "signin" ? <LogIn className="h-4 w-4" /> : <UserPlus className="h-4 w-4" />}
+              {mode === "signin" ? t("sign_in") : t("sign_up")}
+            </Button>
+          </TabsContent>
+        ))}
+      </Tabs>
+    </section>
+  );
+}
