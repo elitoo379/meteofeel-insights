@@ -1,0 +1,169 @@
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+
+export type Lang = "bg" | "en";
+
+type Dict = Record<string, { bg: string; en: string }>;
+
+export const STRINGS = {
+  // Brand & nav
+  brand: { bg: "МетеоПулс", en: "MeteoPulse" },
+  tagline: {
+    bg: "Анонимно проучване за метеочувствителност",
+    en: "Anonymous meteosensitivity study",
+  },
+  nav_home: { bg: "Начало", en: "Home" },
+  nav_survey: { bg: "Проучване", en: "Survey" },
+  nav_learn: { bg: "Научете повече", en: "Learn more" },
+  nav_dashboard: { bg: "Табло", en: "Dashboard" },
+  nav_signin: { bg: "Вход", en: "Sign in" },
+  nav_signout: { bg: "Изход", en: "Sign out" },
+
+  // Hero
+  hero_title: {
+    bg: "Как времето влияе на вашето тяло?",
+    en: "How does the weather affect your body?",
+  },
+  hero_sub: {
+    bg: "Споделете как се чувствате днес. Анонимно, кратко и научно. Помогнете ни да изследваме връзката между атмосферните промени и човешкото благосъстояние.",
+    en: "Share how you feel today. Anonymous, brief, and scientific. Help us study the link between atmospheric change and human wellbeing.",
+  },
+  cta_take_survey: { bg: "Започнете проучването", en: "Take the survey" },
+  cta_learn_more: { bg: "Научете повече", en: "Learn more" },
+
+  // Survey
+  survey_title: { bg: "Дневник на самочувствието", en: "Wellbeing diary" },
+  survey_intro: {
+    bg: "Оценете всеки симптом за днес по скалата от -10 до +10. Анкетата е напълно анонимна. Имейлът е по желание – ще го използваме само за дневни напомняния.",
+    en: "Rate each symptom for today on a -10 to +10 scale. The survey is fully anonymous. Email is optional — used only for daily reminders.",
+  },
+  survey_scale_hint: {
+    bg: "Плъзнете към лявото за по-силни симптоми, към дясното за по-добро самочувствие. 0 = неутрално.",
+    en: "Slide left for stronger symptoms, right for better wellbeing. 0 = neutral.",
+  },
+  survey_demographics: { bg: "Демографски данни", en: "Demographics" },
+  field_sex: { bg: "Пол", en: "Sex" },
+  sex_male: { bg: "Мъж", en: "Male" },
+  sex_female: { bg: "Жена", en: "Female" },
+  sex_na: { bg: "Предпочитам да не отговоря", en: "Prefer not to say" },
+  field_age: { bg: "Възраст", en: "Age" },
+  field_email: { bg: "Имейл (по желание)", en: "Email (optional)" },
+  field_email_hint: {
+    bg: "Само за дневни напомняния. Не се споделя.",
+    en: "For daily reminders only. Never shared.",
+  },
+  submit: { bg: "Изпрати", en: "Submit" },
+  submitting: { bg: "Изпращане…", en: "Submitting…" },
+  thanks_title: { bg: "Благодарим ви!", en: "Thank you!" },
+  thanks_body: {
+    bg: "Вашите отговори са записани анонимно. Можете да участвате отново всеки ден.",
+    en: "Your response has been recorded anonymously. You may participate again any day.",
+  },
+  submit_another: { bg: "Нов отговор", en: "Submit another" },
+  back_home: { bg: "Към началото", en: "Back home" },
+  validation_age: { bg: "Възрастта трябва да е между 1 и 120.", en: "Age must be between 1 and 120." },
+  validation_sex: { bg: "Моля изберете пол.", en: "Please select an option." },
+  validation_email: { bg: "Невалиден имейл.", en: "Invalid email." },
+  error_submit: { bg: "Възникна грешка. Опитайте отново.", en: "Submission failed. Please retry." },
+
+  // Weather panel
+  weather_title: { bg: "Времето в София", en: "Weather in Sofia" },
+  weather_today: { bg: "Днес", en: "Today" },
+  weather_norm: { bg: "Многогодишна норма", en: "Climate normal" },
+  weather_anomaly: { bg: "Отклонение", en: "Anomaly" },
+  weather_temp: { bg: "Температура", en: "Temperature" },
+  weather_pressure: { bg: "Атм. налягане", en: "Pressure" },
+  weather_humidity: { bg: "Влажност", en: "Humidity" },
+  weather_wind: { bg: "Вятър", en: "Wind" },
+  weather_loading: { bg: "Зареждане на данни…", en: "Loading data…" },
+  weather_unavailable: { bg: "Данните не са достъпни в момента.", en: "Data temporarily unavailable." },
+  above_norm: { bg: "над нормата", en: "above normal" },
+  below_norm: { bg: "под нормата", en: "below normal" },
+  near_norm: { bg: "близо до нормата", en: "near normal" },
+
+  // Learn more
+  learn_title: {
+    bg: "Какво представлява метеочувствителността?",
+    en: "What is meteosensitivity?",
+  },
+
+  // Dashboard / my-data
+  dashboard_title: { bg: "Резултати от проучването", en: "Survey results" },
+  total_responses: { bg: "Общо отговори", en: "Total responses" },
+  avg_age: { bg: "Средна възраст", en: "Mean age" },
+  with_email: { bg: "С имейл", en: "With email" },
+  filter_period: { bg: "Период", en: "Period" },
+  filter_sex: { bg: "Пол", en: "Sex" },
+  filter_all: { bg: "Всички", en: "All" },
+  last_7d: { bg: "Последни 7 дни", en: "Last 7 days" },
+  last_30d: { bg: "Последни 30 дни", en: "Last 30 days" },
+  last_90d: { bg: "Последни 90 дни", en: "Last 90 days" },
+  all_time: { bg: "От началото", en: "All time" },
+  export_csv: { bg: "Свали CSV", en: "Download CSV" },
+  chart_means: { bg: "Средни стойности по симптом", en: "Mean score by symptom" },
+  chart_means_hint: {
+    bg: "Скала -10 (силни симптоми) … +10 (отлично). Зелената лента показва неутрална зона ±2.",
+    en: "Scale -10 (severe symptoms) … +10 (excellent). Green band marks neutral zone ±2.",
+  },
+  chart_distribution: { bg: "Разпределение по възраст", en: "Distribution by age" },
+  chart_responses_over_time: { bg: "Отговори във времето", en: "Responses over time" },
+  no_data: { bg: "Все още няма данни.", en: "No data yet." },
+
+  // Auth
+  auth_title: { bg: "Достъп за изследователи", en: "Researcher access" },
+  auth_sub: {
+    bg: "Само одобрени изследователи виждат резултатите.",
+    en: "Only approved researchers can view results.",
+  },
+  email: { bg: "Имейл", en: "Email" },
+  password: { bg: "Парола", en: "Password" },
+  sign_in: { bg: "Вход", en: "Sign in" },
+  sign_up: { bg: "Регистрация", en: "Sign up" },
+  switch_to_signup: { bg: "Нямате акаунт? Регистрирайте се", en: "No account? Sign up" },
+  switch_to_signin: { bg: "Вече имате акаунт? Влезте", en: "Have an account? Sign in" },
+
+  // Misc UI
+  light_mode: { bg: "Светъл режим", en: "Light mode" },
+  dark_mode: { bg: "Тъмен режим", en: "Dark mode" },
+  switch_lang: { bg: "EN", en: "BG" },
+  footer_note: {
+    bg: "Изследователски проект. Данните се обработват анонимно.",
+    en: "Research project. Data is processed anonymously.",
+  },
+} satisfies Dict;
+
+type Key = keyof typeof STRINGS;
+
+type Ctx = {
+  lang: Lang;
+  setLang: (l: Lang) => void;
+  t: (k: Key) => string;
+};
+
+const I18nCtx = createContext<Ctx | null>(null);
+
+const STORAGE_KEY = "mp_lang";
+
+export function I18nProvider({ children }: { children: ReactNode }) {
+  const [lang, setLangState] = useState<Lang>("bg");
+
+  useEffect(() => {
+    const saved = typeof window !== "undefined" ? (localStorage.getItem(STORAGE_KEY) as Lang | null) : null;
+    if (saved === "bg" || saved === "en") setLangState(saved);
+  }, []);
+
+  const setLang = (l: Lang) => {
+    setLangState(l);
+    if (typeof window !== "undefined") localStorage.setItem(STORAGE_KEY, l);
+    if (typeof document !== "undefined") document.documentElement.lang = l;
+  };
+
+  const t = (k: Key) => STRINGS[k][lang];
+
+  return <I18nCtx.Provider value={{ lang, setLang, t }}>{children}</I18nCtx.Provider>;
+}
+
+export function useI18n() {
+  const ctx = useContext(I18nCtx);
+  if (!ctx) throw new Error("useI18n must be used inside I18nProvider");
+  return ctx;
+}
