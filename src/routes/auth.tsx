@@ -57,12 +57,12 @@ function AuthPage() {
   return (
     <section className="mx-auto max-w-md px-4 py-16">
       <h1 className="font-display text-3xl font-bold">{t("auth_title")}</h1>
-      <p className="mt-2 text-sm text-muted-foreground">{t("auth_subtitle")}</p>
+      <p className="mt-2 text-sm text-muted-foreground">{t("auth_sub")}</p>
 
       <Tabs defaultValue="signin" className="mt-6">
         <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="signin">{t("auth_signin")}</TabsTrigger>
-          <TabsTrigger value="signup">{t("auth_signup")}</TabsTrigger>
+          <TabsTrigger value="signin">{t("sign_in")}</TabsTrigger>
+          <TabsTrigger value="signup">{t("sign_up")}</TabsTrigger>
         </TabsList>
 
         {(["signin", "signup"] as const).map((mode) => (
@@ -72,12 +72,12 @@ function AuthPage() {
               <Input id={`${mode}-email`} type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
             </div>
             <div>
-              <Label htmlFor={`${mode}-pw`}>{t("auth_password")}</Label>
+              <Label htmlFor={`${mode}-pw`}>{t("password")}</Label>
               <Input id={`${mode}-pw`} type="password" autoComplete={mode === "signin" ? "current-password" : "new-password"} value={password} onChange={(e) => setPassword(e.target.value)} />
             </div>
             <Button className="w-full gap-2" disabled={loading} onClick={() => handle(mode)}>
               {mode === "signin" ? <LogIn className="h-4 w-4" /> : <UserPlus className="h-4 w-4" />}
-              {mode === "signin" ? t("auth_signin") : t("auth_signup")}
+              {mode === "signin" ? t("sign_in") : t("sign_up")}
             </Button>
           </TabsContent>
         ))}
