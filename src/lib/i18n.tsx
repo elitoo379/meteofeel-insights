@@ -120,6 +120,10 @@ export const STRINGS = {
   sign_up: { bg: "Регистрация", en: "Sign up" },
   switch_to_signup: { bg: "Нямате акаунт? Регистрирайте се", en: "No account? Sign up" },
   switch_to_signin: { bg: "Вече имате акаунт? Влезте", en: "Have an account? Sign in" },
+  auth_check_email: {
+    bg: "Проверете имейла си за потвърждение.",
+    en: "Check your email to confirm your account.",
+  },
 
   // Misc UI
   light_mode: { bg: "Светъл режим", en: "Light mode" },
