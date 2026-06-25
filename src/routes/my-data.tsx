@@ -1,0 +1,255 @@
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useEffect, useMemo, useState } from "react";
+import { useQuery, useMutation } from "@tanstack/react-query";
+import { listResponses, exportResponsesCsv, type AdminResponse } from "@/lib/admin.functions";
+import { supabase } from "@/integrations/supabase/client";
+import { useI18n } from "@/lib/i18n";
+import { QUESTIONS } from "@/lib/survey-questions";
+import { WeatherPanel } from "@/components/weather-panel";
+import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Label } from "@/components/ui/label";
+import { Download, Loader2, ShieldAlert } from "lucide-react";
+import {
+  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid,
+  ReferenceArea, ReferenceLine, LineChart, Line, Legend, Cell,
+} from "recharts";
+import { toast } from "sonner";
+
+export const Route = createFileRoute("/my-data")({
+  head: () => ({ meta: [{ title: "Резултати · МетеоПулс" }] }),
+  component: MyData,
+});
+
+type Period = "7" | "30" | "90" | "all";
+type SexFilter = "all" | "male" | "female" | "prefer_not_to_say";
+
+function MyData() {
+  const { t, lang } = useI18n();
+  const navigate = useNavigate();
+  const [authChecked, setAuthChecked] = useState(false);
+  const [authed, setAuthed] = useState(false);
+
+  useEffect(() => {
+    let unsub: (() => void) | undefined;
+    supabase.auth.getSession().then(({ data }) => {
+      setAuthed(!!data.session);
+      setAuthChecked(true);
+      if (!data.session) navigate({ to: "/auth" });
+    });
+    const { data } = supabase.auth.onAuthStateChange((_e, s) => setAuthed(!!s));
+    unsub = () => data.subscription.unsubscribe();
+    return () => unsub?.();
+  }, [navigate]);
+
+  const responsesQuery = useQuery({
+    queryKey: ["admin-responses"],
+    queryFn: () => listResponses(),
+    enabled: authed,
+    retry: false,
+  });
+
+  const exportMutation = useMutation({
+    mutationFn: () => exportResponsesCsv({ data: {} }),
+    onSuccess: (res) => {
+      const blob = new Blob([res.csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = res.filename; a.click();
+      URL.revokeObjectURL(url);
+    },
+    onError: (e) => toast.error((e as Error).message),
+  });
+
+  const [period, setPeriod] = useState<Period>("30");
+  const [sexFilter, setSexFilter] = useState<SexFilter>("all");
+
+  const filtered = useMemo(() => {
+    const all = responsesQuery.data ?? [];
+    const cutoff = period === "all" ? 0 : Date.now() - Number(period) * 86400000;
+    return all.filter((r) => {
+      if (cutoff && new Date(r.created_at).getTime() < cutoff) return false;
+      if (sexFilter !== "all" && r.sex !== sexFilter) return false;
+      return true;
+    });
+  }, [responsesQuery.data, period, sexFilter]);
+
+  if (!authChecked) {
+    return <div className="flex h-[60vh] items-center justify-center"><Loader2 className="h-6 w-6 animate-spin" /></div>;
+  }
+  if (responsesQuery.error) {
+    return (
+      <div className="mx-auto max-w-md px-4 py-20 text-center">
+        <ShieldAlert className="mx-auto h-12 w-12 text-anomaly" />
+        <h1 className="mt-4 font-display text-2xl font-semibold">{lang === "bg" ? "Нямате достъп" : "Access denied"}</h1>
+        <p className="mt-2 text-sm text-muted-foreground">{(responsesQuery.error as Error).message}</p>
+        <Link to="/" className="mt-6 inline-block"><Button variant="outline">{t("back_home")}</Button></Link>
+      </div>
+    );
+  }
+
+  const total = filtered.length;
+  const meanAge = total ? (filtered.reduce((s, r) => s + r.age, 0) / total).toFixed(1) : "—";
+  const withEmail = filtered.filter((r) => r.email).length;
+
+  return (
+    <section className="mx-auto max-w-6xl px-4 py-10">
+      <header className="mb-6">
+        <h1 className="font-display text-3xl font-bold sm:text-4xl">{t("dashboard_title")}</h1>
+      </header>
+
+      <div className="mb-8">
+        <WeatherPanel />
+      </div>
+
+      <div className="mb-6 flex flex-wrap items-end gap-4 rounded-2xl border border-border bg-card p-4">
+        <div className="min-w-[160px]">
+          <Label className="text-xs uppercase tracking-wider text-muted-foreground">{t("filter_period")}</Label>
+          <Select value={period} onValueChange={(v) => setPeriod(v as Period)}>
+            <SelectTrigger><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="7">{t("last_7d")}</SelectItem>
+              <SelectItem value="30">{t("last_30d")}</SelectItem>
+              <SelectItem value="90">{t("last_90d")}</SelectItem>
+              <SelectItem value="all">{t("all_time")}</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+        <div className="min-w-[160px]">
+          <Label className="text-xs uppercase tracking-wider text-muted-foreground">{t("filter_sex")}</Label>
+          <Select value={sexFilter} onValueChange={(v) => setSexFilter(v as SexFilter)}>
+            <SelectTrigger><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">{t("filter_all")}</SelectItem>
+              <SelectItem value="female">{t("sex_female")}</SelectItem>
+              <SelectItem value="male">{t("sex_male")}</SelectItem>
+              <SelectItem value="prefer_not_to_say">{t("sex_na")}</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+        <div className="ml-auto">
+          <Button onClick={() => exportMutation.mutate()} disabled={exportMutation.isPending} className="gap-2">
+            <Download className="h-4 w-4" /> {t("export_csv")}
+          </Button>
+        </div>
+      </div>
+
+      <div className="mb-8 grid gap-4 sm:grid-cols-3">
+        <Stat label={t("total_responses")} value={String(total)} />
+        <Stat label={t("avg_age")} value={String(meanAge)} unit={lang === "bg" ? "години" : "yrs"} />
+        <Stat label={t("with_email")} value={`${withEmail}/${total || 0}`} />
+      </div>
+
+      <SymptomMeansChart data={filtered} lang={lang} t={t} />
+      <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <ResponsesOverTimeChart data={filtered} lang={lang} t={t} />
+        <AgeDistributionChart data={filtered} lang={lang} t={t} />
+      </div>
+    </section>
+  );
+}
+
+function Stat({ label, value, unit }: { label: string; value: string; unit?: string }) {
+  return (
+    <div className="rounded-2xl border border-border bg-card p-5">
+      <div className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{label}</div>
+      <div className="mt-2 font-display text-3xl font-bold tabular-nums">
+        {value}
+        {unit && <span className="ml-1 text-base font-medium text-muted-foreground">{unit}</span>}
+      </div>
+    </div>
+  );
+}
+
+function ChartCard({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
+  return (
+    <div className="rounded-2xl border border-border bg-card p-5">
+      <div className="mb-4">
+        <h3 className="font-display text-lg font-semibold">{title}</h3>
+        {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
+      </div>
+      <div className="h-[320px] w-full">{children}</div>
+    </div>
+  );
+}
+
+function SymptomMeansChart({ data, lang, t }: { data: AdminResponse[]; lang: "bg" | "en"; t: (k: any) => string }) {
+  const chartData = QUESTIONS.map((q) => {
+    const vals = data.map((r) => Number(r.answers?.[q.key] ?? 0));
+    const mean = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0;
+    return { name: lang === "bg" ? q.bg : q.en, key: q.key, mean: Number(mean.toFixed(2)) };
+  });
+  return (
+    <ChartCard title={t("chart_means")} hint={t("chart_means_hint")}>
+      <ResponsiveContainer>
+        <BarChart data={chartData} layout="vertical" margin={{ left: 20, right: 30, top: 8, bottom: 8 }}>
+          <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+          <XAxis
+            type="number" domain={[-10, 10]} ticks={[-10, -5, 0, 5, 10]}
+            stroke="hsl(var(--muted-foreground))" fontSize={12}
+            label={{ value: lang === "bg" ? "Средна оценка (-10 … +10)" : "Mean score (-10 … +10)", position: "insideBottom", offset: -2, fill: "hsl(var(--muted-foreground))", fontSize: 11 }}
+          />
+          <YAxis type="category" dataKey="name" width={150} stroke="hsl(var(--muted-foreground))" fontSize={12} />
+          <ReferenceArea x1={-2} x2={2} fill="hsl(var(--norm))" fillOpacity={0.12} />
+          <ReferenceLine x={0} stroke="hsl(var(--muted-foreground))" />
+          <Tooltip
+            contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8, fontSize: 12 }}
+            formatter={(v: number) => [v, lang === "bg" ? "средно" : "mean"]}
+          />
+          <Bar dataKey="mean" radius={[0, 6, 6, 0]}>
+            {chartData.map((d, i) => (
+              <Cell key={i} fill={d.mean < -2 ? "hsl(var(--anomaly))" : d.mean > 2 ? "hsl(var(--norm))" : "hsl(var(--primary))"} />
+            ))}
+          </Bar>
+        </BarChart>
+      </ResponsiveContainer>
+    </ChartCard>
+  );
+}
+
+function ResponsesOverTimeChart({ data, lang, t }: { data: AdminResponse[]; lang: "bg" | "en"; t: (k: any) => string }) {
+  const map = new Map<string, number>();
+  for (const r of data) {
+    const d = new Date(r.created_at).toISOString().slice(0, 10);
+    map.set(d, (map.get(d) ?? 0) + 1);
+  }
+  const chart = Array.from(map.entries()).sort(([a], [b]) => a.localeCompare(b)).map(([date, count]) => ({ date, count }));
+  return (
+    <ChartCard title={t("chart_responses_over_time")} hint={lang === "bg" ? "Брой попълнени анкети на ден." : "Number of submitted responses per day."}>
+      <ResponsiveContainer>
+        <LineChart data={chart} margin={{ left: 0, right: 16, top: 8, bottom: 8 }}>
+          <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+          <XAxis dataKey="date" stroke="hsl(var(--muted-foreground))" fontSize={11} />
+          <YAxis allowDecimals={false} stroke="hsl(var(--muted-foreground))" fontSize={11} label={{ value: lang === "bg" ? "брой" : "count", angle: -90, position: "insideLeft", fill: "hsl(var(--muted-foreground))", fontSize: 11 }} />
+          <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8, fontSize: 12 }} />
+          <Legend wrapperStyle={{ fontSize: 12 }} />
+          <Line type="monotone" dataKey="count" name={lang === "bg" ? "Отговори" : "Responses"} stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 3 }} />
+        </LineChart>
+      </ResponsiveContainer>
+    </ChartCard>
+  );
+}
+
+function AgeDistributionChart({ data, lang, t }: { data: AdminResponse[]; lang: "bg" | "en"; t: (k: any) => string }) {
+  const buckets = ["<18", "18–24", "25–34", "35–44", "45–54", "55–64", "65+"];
+  const counts = Object.fromEntries(buckets.map((b) => [b, 0])) as Record<string, number>;
+  for (const r of data) {
+    const a = r.age;
+    const b = a < 18 ? "<18" : a < 25 ? "18–24" : a < 35 ? "25–34" : a < 45 ? "35–44" : a < 55 ? "45–54" : a < 65 ? "55–64" : "65+";
+    counts[b]++;
+  }
+  const chart = buckets.map((b) => ({ bucket: b, count: counts[b] }));
+  return (
+    <ChartCard title={t("chart_distribution")} hint={lang === "bg" ? "Възрастови групи (години)." : "Age groups (years)."}>
+      <ResponsiveContainer>
+        <BarChart data={chart} margin={{ left: 0, right: 16, top: 8, bottom: 8 }}>
+          <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+          <XAxis dataKey="bucket" stroke="hsl(var(--muted-foreground))" fontSize={11} />
+          <YAxis allowDecimals={false} stroke="hsl(var(--muted-foreground))" fontSize={11} />
+          <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8, fontSize: 12 }} />
+          <Bar dataKey="count" fill="hsl(var(--primary))" radius={[6, 6, 0, 0]} />
+        </BarChart>
+      </ResponsiveContainer>
+    </ChartCard>
+  );
+}
