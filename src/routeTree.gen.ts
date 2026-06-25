@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SurveyRouteImport } from './routes/survey'
+import { Route as MyDataRouteImport } from './routes/my-data'
 import { Route as LearnMoreRouteImport } from './routes/learn-more'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as IndexRouteImport } from './routes/index'
@@ -17,6 +18,11 @@ import { Route as IndexRouteImport } from './routes/index'
 const SurveyRoute = SurveyRouteImport.update({
   id: '/survey',
   path: '/survey',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MyDataRoute = MyDataRouteImport.update({
+  id: '/my-data',
+  path: '/my-data',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LearnMoreRoute = LearnMoreRouteImport.update({
@@ -39,12 +45,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/learn-more': typeof LearnMoreRoute
+  '/my-data': typeof MyDataRoute
   '/survey': typeof SurveyRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/learn-more': typeof LearnMoreRoute
+  '/my-data': typeof MyDataRoute
   '/survey': typeof SurveyRoute
 }
 export interface FileRoutesById {
@@ -52,20 +60,22 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/learn-more': typeof LearnMoreRoute
+  '/my-data': typeof MyDataRoute
   '/survey': typeof SurveyRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/learn-more' | '/survey'
+  fullPaths: '/' | '/auth' | '/learn-more' | '/my-data' | '/survey'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/learn-more' | '/survey'
-  id: '__root__' | '/' | '/auth' | '/learn-more' | '/survey'
+  to: '/' | '/auth' | '/learn-more' | '/my-data' | '/survey'
+  id: '__root__' | '/' | '/auth' | '/learn-more' | '/my-data' | '/survey'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRoute
   LearnMoreRoute: typeof LearnMoreRoute
+  MyDataRoute: typeof MyDataRoute
   SurveyRoute: typeof SurveyRoute
 }
 
@@ -76,6 +86,13 @@ declare module '@tanstack/react-router' {
       path: '/survey'
       fullPath: '/survey'
       preLoaderRoute: typeof SurveyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-data': {
+      id: '/my-data'
+      path: '/my-data'
+      fullPath: '/my-data'
+      preLoaderRoute: typeof MyDataRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/learn-more': {
@@ -106,6 +123,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRoute,
   LearnMoreRoute: LearnMoreRoute,
+  MyDataRoute: MyDataRoute,
   SurveyRoute: SurveyRoute,
 }
 export const routeTree = rootRouteImport
