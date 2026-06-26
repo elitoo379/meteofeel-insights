@@ -73,6 +73,22 @@ export function WeatherPanel() {
           />
         </div>
       )}
+
+      {data?.ok && data.source && (
+        <p className="mt-4 text-[11px] leading-relaxed text-muted-foreground">
+          {lang === "bg" ? "Източник: " : "Source: "}
+          <a href={data.source.url} target="_blank" rel="noopener noreferrer" className="underline decoration-dotted hover:text-foreground">
+            {data.source.name}
+          </a>
+          {" · "}{data.source.station}
+          {data.observed?.time && (
+            <> · {lang === "bg" ? "наблюдение" : "obs"} {new Date(data.observed.time).toUTCString().replace(":00 GMT", " UTC")}</>
+          )}
+          <br />
+          {data.source.normalsNote}
+          {lang === "bg" ? " · влажност, изчислена от T и Td (Magnus–Tetens)." : " · humidity derived from T and Td (Magnus–Tetens)."}
+        </p>
+      )}
     </div>
   );
 }
