@@ -137,8 +137,8 @@ function parseSynopLine(line: string): Parsed | null {
     }
   }
 
-  // Stop at section separator "333" or "555".
-  for (const g of body) {
+  // Section 1 groups follow Nddff. Skip body[0] (Nddff) and stop at "333"/"555".
+  for (const g of body.slice(1)) {
     if (g === "333" || g === "555" || g === "222") break;
     if (g.length !== 5) continue;
     const head = g[0];
