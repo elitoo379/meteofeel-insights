@@ -1,12 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { refreshWeatherCache } from "@/lib/weather.functions";
 
 /**
- * Scheduled refresh of the OGIMET SYNOP cache for Sofia.
- * Called by pg_cron every 30 minutes; safe to invoke manually for testing.
- *
- * Under /api/public/* so it bypasses the published-site auth gate. The
- * handler is idempotent and only writes to a single cache row.
+ * Scheduled refresh of the OGIMET SYNOP cache for Sofia. Called every 30 min
+ * by pg_cron. Idempotent; only writes a single row in `weather_cache`.
+ * Lives under /api/public/* so it bypasses the published-site auth gate.
  */
 export const Route = createFileRoute("/api/public/hooks/refresh-weather")({
   server: {
@@ -18,6 +15,7 @@ export const Route = createFileRoute("/api/public/hooks/refresh-weather")({
 });
 
 async function handle() {
+  const { refreshWeatherCache } = await import("@/lib/weather-refresh.server");
   const result = await refreshWeatherCache();
   return new Response(JSON.stringify({ ...result, at: new Date().toISOString() }), {
     status: result.ok ? 200 : 502,
