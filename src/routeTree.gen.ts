@@ -14,6 +14,7 @@ import { Route as MyDataRouteImport } from './routes/my-data'
 import { Route as LearnMoreRouteImport } from './routes/learn-more'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiPublicHooksRefreshWeatherRouteImport } from './routes/api/public/hooks/refresh-weather'
 
 const SurveyRoute = SurveyRouteImport.update({
   id: '/survey',
@@ -40,6 +41,12 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicHooksRefreshWeatherRoute =
+  ApiPublicHooksRefreshWeatherRouteImport.update({
+    id: '/api/public/hooks/refresh-weather',
+    path: '/api/public/hooks/refresh-weather',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +54,7 @@ export interface FileRoutesByFullPath {
   '/learn-more': typeof LearnMoreRoute
   '/my-data': typeof MyDataRoute
   '/survey': typeof SurveyRoute
+  '/api/public/hooks/refresh-weather': typeof ApiPublicHooksRefreshWeatherRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +62,7 @@ export interface FileRoutesByTo {
   '/learn-more': typeof LearnMoreRoute
   '/my-data': typeof MyDataRoute
   '/survey': typeof SurveyRoute
+  '/api/public/hooks/refresh-weather': typeof ApiPublicHooksRefreshWeatherRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,13 +71,33 @@ export interface FileRoutesById {
   '/learn-more': typeof LearnMoreRoute
   '/my-data': typeof MyDataRoute
   '/survey': typeof SurveyRoute
+  '/api/public/hooks/refresh-weather': typeof ApiPublicHooksRefreshWeatherRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/learn-more' | '/my-data' | '/survey'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/learn-more'
+    | '/my-data'
+    | '/survey'
+    | '/api/public/hooks/refresh-weather'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/learn-more' | '/my-data' | '/survey'
-  id: '__root__' | '/' | '/auth' | '/learn-more' | '/my-data' | '/survey'
+  to:
+    | '/'
+    | '/auth'
+    | '/learn-more'
+    | '/my-data'
+    | '/survey'
+    | '/api/public/hooks/refresh-weather'
+  id:
+    | '__root__'
+    | '/'
+    | '/auth'
+    | '/learn-more'
+    | '/my-data'
+    | '/survey'
+    | '/api/public/hooks/refresh-weather'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,6 +106,7 @@ export interface RootRouteChildren {
   LearnMoreRoute: typeof LearnMoreRoute
   MyDataRoute: typeof MyDataRoute
   SurveyRoute: typeof SurveyRoute
+  ApiPublicHooksRefreshWeatherRoute: typeof ApiPublicHooksRefreshWeatherRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -116,6 +146,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/hooks/refresh-weather': {
+      id: '/api/public/hooks/refresh-weather'
+      path: '/api/public/hooks/refresh-weather'
+      fullPath: '/api/public/hooks/refresh-weather'
+      preLoaderRoute: typeof ApiPublicHooksRefreshWeatherRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -125,6 +162,7 @@ const rootRouteChildren: RootRouteChildren = {
   LearnMoreRoute: LearnMoreRoute,
   MyDataRoute: MyDataRoute,
   SurveyRoute: SurveyRoute,
+  ApiPublicHooksRefreshWeatherRoute: ApiPublicHooksRefreshWeatherRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
