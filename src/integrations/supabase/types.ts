@@ -68,6 +68,30 @@ export type Database = {
         }
         Relationships: []
       }
+      weather_cache: {
+        Row: {
+          fetched_at: string
+          last_error: string | null
+          observed_at: string | null
+          payload: Json
+          station: string
+        }
+        Insert: {
+          fetched_at?: string
+          last_error?: string | null
+          observed_at?: string | null
+          payload: Json
+          station: string
+        }
+        Update: {
+          fetched_at?: string
+          last_error?: string | null
+          observed_at?: string | null
+          payload?: Json
+          station?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
