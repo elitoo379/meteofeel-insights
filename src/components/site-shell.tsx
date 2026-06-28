@@ -1,5 +1,5 @@
 import { Link, useRouter } from "@tanstack/react-router";
-import { Moon, Sun, Languages, LogOut, BarChart3 } from "lucide-react";
+import { Moon, Sun, Languages, LogOut, BarChart3, NotebookPen } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
 import { Button } from "@/components/ui/button";
