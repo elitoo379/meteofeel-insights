@@ -24,6 +24,7 @@ export type Database = {
           language: string
           sex: Database["public"]["Enums"]["sex_option"]
           user_agent: string | null
+          user_id: string | null
         }
         Insert: {
           age: number
@@ -34,6 +35,7 @@ export type Database = {
           language?: string
           sex: Database["public"]["Enums"]["sex_option"]
           user_agent?: string | null
+          user_id?: string | null
         }
         Update: {
           age?: number
@@ -44,6 +46,7 @@ export type Database = {
           language?: string
           sex?: Database["public"]["Enums"]["sex_option"]
           user_agent?: string | null
+          user_id?: string | null
         }
         Relationships: []
       }
