@@ -102,9 +102,14 @@ function MyData() {
         <h1 className="font-display text-3xl font-bold sm:text-4xl">{t("dashboard_title")}</h1>
       </header>
 
-      <div className="mb-8">
+      <div className="mb-6">
         <WeatherPanel />
       </div>
+
+      <div className="mb-8">
+        <CacheStatusPanel authed={authed} />
+      </div>
+
 
       <div className="mb-6 flex flex-wrap items-end gap-4 rounded-2xl border border-border bg-card p-4">
         <div className="min-w-[160px]">
