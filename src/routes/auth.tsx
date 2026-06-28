@@ -38,7 +38,7 @@ function AuthPage() {
       const { error } = await supabase.auth.signUp({
         email: parsed.data.email,
         password: parsed.data.password,
-        options: { emailRedirectTo: `${window.location.origin}/my-data` },
+        options: { emailRedirectTo: `${window.location.origin}/my-diary` },
       });
       setLoading(false);
       if (error) return toast.error(error.message);
@@ -50,7 +50,7 @@ function AuthPage() {
       });
       setLoading(false);
       if (error) return toast.error(error.message);
-      navigate({ to: "/my-data" });
+      navigate({ to: "/my-diary" });
     }
   }
 
