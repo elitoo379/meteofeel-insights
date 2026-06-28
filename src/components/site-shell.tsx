@@ -77,6 +77,17 @@ export function SiteHeader() {
           >
             {t("nav_learn")}
           </Link>
+          {userEmail && (
+            <Link
+              to="/my-diary"
+              className="rounded-md px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent/40 hover:text-foreground [&.active]:bg-accent/60 [&.active]:text-foreground"
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <NotebookPen className="h-3.5 w-3.5" />
+                {t("nav_diary")}
+              </span>
+            </Link>
+          )}
           {isAdmin && (
             <Link
               to="/my-data"
