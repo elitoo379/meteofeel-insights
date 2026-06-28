@@ -158,6 +158,96 @@ function MyData() {
   );
 }
 
+function CacheStatusPanel({ authed }: { authed: boolean }) {
+  const { t, lang } = useI18n();
+  const qc = useQueryClient();
+  const statusFn = useServerFn(getWeatherCacheStatus);
+  const refreshFn = useServerFn(forceRefreshWeather);
+
+  const status = useQuery<CacheStatus>({
+    queryKey: ["weather-cache-status"],
+    queryFn: () => statusFn(),
+    enabled: authed,
+    retry: false,
+    refetchInterval: 60_000,
+  });
+
+  const refresh = useMutation({
+    mutationFn: () => refreshFn(),
+    onSuccess: (res) => {
+      if (res.ok) toast.success(t("refresh_ok"));
+      else toast.error(`${t("refresh_failed")}${res.error ? `: ${res.error}` : ""}`);
+      qc.invalidateQueries({ queryKey: ["weather-cache-status"] });
+      qc.invalidateQueries({ queryKey: ["sofia-weather"] });
+    },
+    onError: (e) => toast.error(`${t("refresh_failed")}: ${(e as Error).message}`),
+  });
+
+  const s = status.data ?? null;
+  const hasError = !!s?.last_error;
+
+  return (
+    <div className="rounded-2xl border border-border bg-card p-5">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <h3 className="font-display text-base font-semibold">{t("cache_status_title")}</h3>
+        <Button
+          size="sm"
+          onClick={() => refresh.mutate()}
+          disabled={refresh.isPending}
+          className="gap-1.5"
+        >
+          <RefreshCw className={`h-3.5 w-3.5 ${refresh.isPending ? "animate-spin" : ""}`} />
+          {refresh.isPending ? t("refresh_running") : t("refresh_now")}
+        </Button>
+      </div>
+
+      {!s ? (
+        <p className="text-sm text-muted-foreground">{t("cache_none")}</p>
+      ) : (
+        <dl className="grid gap-3 sm:grid-cols-3">
+          <Field icon={<Clock className="h-3.5 w-3.5" />} label={t("cache_observed_at")}
+            value={s.observed_at ? fmtUtc(s.observed_at) : "—"} />
+          <Field icon={<Clock className="h-3.5 w-3.5" />} label={t("cache_fetched_at")}
+            value={`${fmtLocal(s.fetched_at, lang)} · ${relative(s.fetched_at, lang)}`} />
+          <Field
+            icon={hasError ? <AlertTriangle className="h-3.5 w-3.5 text-anomaly" /> : <CheckCircle2 className="h-3.5 w-3.5 text-norm" />}
+            label={t("cache_last_error")}
+            value={s.last_error ?? (lang === "bg" ? "няма" : "none")}
+            tone={hasError ? "error" : "ok"}
+          />
+        </dl>
+      )}
+    </div>
+  );
+}
+
+function Field({ icon, label, value, tone }: { icon: React.ReactNode; label: string; value: string; tone?: "error" | "ok" }) {
+  return (
+    <div className="rounded-xl border border-border/60 bg-background/60 p-3">
+      <dt className="flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-muted-foreground">{icon}{label}</dt>
+      <dd className={`mt-1 font-mono text-[12px] tabular-nums ${tone === "error" ? "text-anomaly" : "text-foreground"}`}>{value}</dd>
+    </div>
+  );
+}
+
+function fmtUtc(iso: string) {
+  const d = new Date(iso);
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())} UTC`;
+}
+function fmtLocal(iso: string, lang: "bg" | "en") {
+  return new Date(iso).toLocaleString(lang === "bg" ? "bg-BG" : "en-GB");
+}
+function relative(iso: string, lang: "bg" | "en") {
+  const m = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+  if (m < 1) return lang === "bg" ? "току-що" : "just now";
+  if (m < 60) return lang === "bg" ? `преди ${m} мин` : `${m} min ago`;
+  const h = Math.round(m / 60);
+  if (h < 48) return lang === "bg" ? `преди ${h} ч` : `${h} h ago`;
+  const d = Math.round(h / 24);
+  return lang === "bg" ? `преди ${d} дни` : `${d} d ago`;
+}
+
 function Stat({ label, value, unit }: { label: string; value: string; unit?: string }) {
   return (
     <div className="rounded-2xl border border-border bg-card p-5">
