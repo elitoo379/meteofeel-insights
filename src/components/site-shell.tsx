@@ -1,5 +1,5 @@
 import { Link, useRouter } from "@tanstack/react-router";
-import { Moon, Sun, Languages, LogOut, BarChart3 } from "lucide-react";
+import { Moon, Sun, Languages, LogOut, BarChart3, NotebookPen } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
 import { Button } from "@/components/ui/button";
@@ -77,6 +77,17 @@ export function SiteHeader() {
           >
             {t("nav_learn")}
           </Link>
+          {userEmail && (
+            <Link
+              to="/my-diary"
+              className="rounded-md px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent/40 hover:text-foreground [&.active]:bg-accent/60 [&.active]:text-foreground"
+            >
+              <span className="inline-flex items-center gap-1.5">
+                <NotebookPen className="h-3.5 w-3.5" />
+                {t("nav_diary")}
+              </span>
+            </Link>
+          )}
           {isAdmin && (
             <Link
               to="/my-data"

@@ -49,6 +49,8 @@ function SurveyPage() {
       return;
     }
     setSubmitting(true);
+    const { data: sess } = await supabase.auth.getSession();
+    const uid = sess.session?.user?.id ?? null;
     const { error } = await supabase.from("survey_responses").insert({
       sex: parsed.data.sex,
       age: parsed.data.age,
@@ -56,6 +58,7 @@ function SurveyPage() {
       answers,
       language: lang,
       user_agent: typeof navigator !== "undefined" ? navigator.userAgent.slice(0, 200) : null,
+      user_id: uid,
     });
     setSubmitting(false);
     if (error) {

@@ -12,17 +12,21 @@ export type AdminResponse = {
   created_at: string;
 };
 
+async function assertAdmin(supabase: any, userId: string) {
+  const { data: roles } = await supabase
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", userId);
+  if (!roles?.some((r: any) => r.role === "admin")) {
+    throw new Error("Forbidden");
+  }
+}
+
 export const listResponses = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
     const { supabase, userId } = context;
-    const { data: roles } = await supabase
-      .from("user_roles")
-      .select("role")
-      .eq("user_id", userId);
-    if (!roles?.some((r) => r.role === "admin")) {
-      throw new Error("Forbidden");
-    }
+    await assertAdmin(supabase, userId);
     const { data, error } = await supabase
       .from("survey_responses")
       .select("id,email,sex,age,answers,language,created_at")
@@ -39,13 +43,7 @@ export const exportResponsesCsv = createServerFn({ method: "POST" })
   )
   .handler(async ({ context }) => {
     const { supabase, userId } = context;
-    const { data: roles } = await supabase
-      .from("user_roles")
-      .select("role")
-      .eq("user_id", userId);
-    if (!roles?.some((r) => r.role === "admin")) {
-      throw new Error("Forbidden");
-    }
+    await assertAdmin(supabase, userId);
     const { data, error } = await supabase
       .from("survey_responses")
       .select("id,email,sex,age,answers,language,created_at")
@@ -83,3 +81,58 @@ function csvEscape(s: string): string {
   if (/[",\n]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
   return s;
 }
+
+/**
+ * Admin-only on-demand trigger of the OGIMET SYNOP cache refresh, bypassing
+ * the 30-min pg_cron cadence. Returns the resulting cache status row so the
+ * dashboard can render fetched_at / observed_at / last_error transparently.
+ */
+export const forceRefreshWeather = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { supabase, userId } = context;
+    await assertAdmin(supabase, userId);
+    const { refreshWeatherCache } = await import("@/lib/weather-refresh.server");
+    const result = await refreshWeatherCache();
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: row } = await supabaseAdmin
+      .from("weather_cache")
+      .select("observed_at,fetched_at,last_error,payload")
+      .eq("station", "15614")
+      .maybeSingle();
+    return {
+      ok: result.ok,
+      error: result.ok ? null : result.error,
+      cache: row
+        ? {
+            observed_at: row.observed_at as string | null,
+            fetched_at: row.fetched_at as string,
+            last_error: (row.last_error as string | null) ?? null,
+          }
+        : null,
+    };
+  });
+
+export type CacheStatus = {
+  observed_at: string | null;
+  fetched_at: string;
+  last_error: string | null;
+} | null;
+
+export const getWeatherCacheStatus = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }): Promise<CacheStatus> => {
+    const { supabase, userId } = context;
+    await assertAdmin(supabase, userId);
+    const { data } = await supabase
+      .from("weather_cache")
+      .select("observed_at,fetched_at,last_error")
+      .eq("station", "15614")
+      .maybeSingle();
+    if (!data) return null;
+    return {
+      observed_at: data.observed_at as string | null,
+      fetched_at: data.fetched_at as string,
+      last_error: (data.last_error as string | null) ?? null,
+    };
+  });

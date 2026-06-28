@@ -15,6 +15,7 @@ export const STRINGS = {
   nav_survey: { bg: "Проучване", en: "Survey" },
   nav_learn: { bg: "Научете повече", en: "Learn more" },
   nav_dashboard: { bg: "Табло", en: "Dashboard" },
+  nav_diary: { bg: "Моят дневник", en: "My diary" },
   nav_signin: { bg: "Вход", en: "Sign in" },
   nav_signout: { bg: "Изход", en: "Sign out" },
 
@@ -109,10 +110,10 @@ export const STRINGS = {
   no_data: { bg: "Все още няма данни.", en: "No data yet." },
 
   // Auth
-  auth_title: { bg: "Достъп за изследователи", en: "Researcher access" },
+  auth_title: { bg: "Достъп до личния ви дневник", en: "Access your personal diary" },
   auth_sub: {
-    bg: "Само одобрени изследователи виждат резултатите.",
-    en: "Only approved researchers can view results.",
+    bg: "Влезте, за да следите индивидуалния ход на собствените си самооценки във времето. Анонимното попълване остава достъпно без вход.",
+    en: "Sign in to track the longitudinal course of your own self-reports. Anonymous submission remains available without an account.",
   },
   email: { bg: "Имейл", en: "Email" },
   password: { bg: "Парола", en: "Password" },
@@ -123,6 +124,38 @@ export const STRINGS = {
   auth_check_email: {
     bg: "Проверете имейла си за потвърждение.",
     en: "Check your email to confirm your account.",
+  },
+
+  // Force refresh / cache status
+  refresh_now: { bg: "Принудително обновяване", en: "Force refresh" },
+  refresh_running: { bg: "Извличане на SYNOP…", en: "Fetching SYNOP…" },
+  refresh_ok: { bg: "Кешът е обновен успешно.", en: "Cache updated successfully." },
+  refresh_failed: { bg: "Неуспешно обновяване.", en: "Refresh failed." },
+  cache_status_title: { bg: "Състояние на извличането", en: "Acquisition status" },
+  cache_observed_at: { bg: "Час на наблюдението (UTC)", en: "Observation time (UTC)" },
+  cache_fetched_at: { bg: "Последно извличане", en: "Last fetch" },
+  cache_last_error: { bg: "Последна грешка", en: "Last error" },
+  cache_none: { bg: "Все още няма кеширано наблюдение.", en: "No cached observation yet." },
+
+  // Personal diary
+  diary_title: { bg: "Личен дневник", en: "Personal diary" },
+  diary_sub: {
+    bg: "Индивидуален ход на собствените ви самооценки във времето. Данните не могат да бъдат изтегляни.",
+    en: "Longitudinal course of your own self-reports over time. Data cannot be downloaded.",
+  },
+  diary_empty: {
+    bg: "Все още нямате записи. Попълнете дневника за днес, за да започне индивидуалното проследяване.",
+    en: "No entries yet. Submit today's diary to begin individual tracking.",
+  },
+  diary_take_today: { bg: "Попълни за днес", en: "Submit today's entry" },
+  diary_pick_symptom: { bg: "Симптом", en: "Symptom" },
+  diary_chart_title: { bg: "Времеви ред на избрания симптом", en: "Time series of the selected symptom" },
+  diary_count: { bg: "Записи", en: "Entries" },
+  diary_last_entry: { bg: "Последен запис", en: "Latest entry" },
+  diary_mean: { bg: "Средна стойност", en: "Mean value" },
+  diary_no_download: {
+    bg: "С цел личен поверителен достъп, експорт на индивидуални данни е деактивиран.",
+    en: "For private personal access, export of individual data is disabled.",
   },
 
   // Misc UI
