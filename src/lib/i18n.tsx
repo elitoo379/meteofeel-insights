@@ -15,6 +15,7 @@ export const STRINGS = {
   nav_survey: { bg: "Проучване", en: "Survey" },
   nav_learn: { bg: "Научете повече", en: "Learn more" },
   nav_dashboard: { bg: "Табло", en: "Dashboard" },
+  nav_diary: { bg: "Моят дневник", en: "My diary" },
   nav_signin: { bg: "Вход", en: "Sign in" },
   nav_signout: { bg: "Изход", en: "Sign out" },
 
@@ -109,10 +110,10 @@ export const STRINGS = {
   no_data: { bg: "Все още няма данни.", en: "No data yet." },
 
   // Auth
-  auth_title: { bg: "Достъп за изследователи", en: "Researcher access" },
+  auth_title: { bg: "Достъп до личния ви дневник", en: "Access your personal diary" },
   auth_sub: {
-    bg: "Само одобрени изследователи виждат резултатите.",
-    en: "Only approved researchers can view results.",
+    bg: "Влезте, за да следите индивидуалния ход на собствените си самооценки във времето. Анонимното попълване остава достъпно без вход.",
+    en: "Sign in to track the longitudinal course of your own self-reports. Anonymous submission remains available without an account.",
   },
   email: { bg: "Имейл", en: "Email" },
   password: { bg: "Парола", en: "Password" },
