@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SurveyRouteImport } from './routes/survey'
+import { Route as MyDiaryRouteImport } from './routes/my-diary'
 import { Route as MyDataRouteImport } from './routes/my-data'
 import { Route as LearnMoreRouteImport } from './routes/learn-more'
 import { Route as AuthRouteImport } from './routes/auth'
@@ -19,6 +20,11 @@ import { Route as ApiPublicHooksRefreshWeatherRouteImport } from './routes/api/p
 const SurveyRoute = SurveyRouteImport.update({
   id: '/survey',
   path: '/survey',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MyDiaryRoute = MyDiaryRouteImport.update({
+  id: '/my-diary',
+  path: '/my-diary',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MyDataRoute = MyDataRouteImport.update({
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/learn-more': typeof LearnMoreRoute
   '/my-data': typeof MyDataRoute
+  '/my-diary': typeof MyDiaryRoute
   '/survey': typeof SurveyRoute
   '/api/public/hooks/refresh-weather': typeof ApiPublicHooksRefreshWeatherRoute
 }
@@ -61,6 +68,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/learn-more': typeof LearnMoreRoute
   '/my-data': typeof MyDataRoute
+  '/my-diary': typeof MyDiaryRoute
   '/survey': typeof SurveyRoute
   '/api/public/hooks/refresh-weather': typeof ApiPublicHooksRefreshWeatherRoute
 }
@@ -70,6 +78,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/learn-more': typeof LearnMoreRoute
   '/my-data': typeof MyDataRoute
+  '/my-diary': typeof MyDiaryRoute
   '/survey': typeof SurveyRoute
   '/api/public/hooks/refresh-weather': typeof ApiPublicHooksRefreshWeatherRoute
 }
@@ -80,6 +89,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/learn-more'
     | '/my-data'
+    | '/my-diary'
     | '/survey'
     | '/api/public/hooks/refresh-weather'
   fileRoutesByTo: FileRoutesByTo
@@ -88,6 +98,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/learn-more'
     | '/my-data'
+    | '/my-diary'
     | '/survey'
     | '/api/public/hooks/refresh-weather'
   id:
@@ -96,6 +107,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/learn-more'
     | '/my-data'
+    | '/my-diary'
     | '/survey'
     | '/api/public/hooks/refresh-weather'
   fileRoutesById: FileRoutesById
@@ -105,6 +117,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   LearnMoreRoute: typeof LearnMoreRoute
   MyDataRoute: typeof MyDataRoute
+  MyDiaryRoute: typeof MyDiaryRoute
   SurveyRoute: typeof SurveyRoute
   ApiPublicHooksRefreshWeatherRoute: typeof ApiPublicHooksRefreshWeatherRoute
 }
@@ -116,6 +129,13 @@ declare module '@tanstack/react-router' {
       path: '/survey'
       fullPath: '/survey'
       preLoaderRoute: typeof SurveyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-diary': {
+      id: '/my-diary'
+      path: '/my-diary'
+      fullPath: '/my-diary'
+      preLoaderRoute: typeof MyDiaryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/my-data': {
@@ -161,6 +181,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   LearnMoreRoute: LearnMoreRoute,
   MyDataRoute: MyDataRoute,
+  MyDiaryRoute: MyDiaryRoute,
   SurveyRoute: SurveyRoute,
   ApiPublicHooksRefreshWeatherRoute: ApiPublicHooksRefreshWeatherRoute,
 }

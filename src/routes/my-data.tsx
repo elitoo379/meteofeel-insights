@@ -1,7 +1,11 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { useQuery, useMutation } from "@tanstack/react-query";
-import { listResponses, exportResponsesCsv, type AdminResponse } from "@/lib/admin.functions";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import {
+  listResponses, exportResponsesCsv, forceRefreshWeather, getWeatherCacheStatus,
+  type AdminResponse, type CacheStatus,
+} from "@/lib/admin.functions";
 import { supabase } from "@/integrations/supabase/client";
 import { useI18n } from "@/lib/i18n";
 import { QUESTIONS } from "@/lib/survey-questions";
@@ -9,7 +13,7 @@ import { WeatherPanel } from "@/components/weather-panel";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
-import { Download, Loader2, ShieldAlert } from "lucide-react";
+import { AlertTriangle, CheckCircle2, Clock, Download, Loader2, RefreshCw, ShieldAlert } from "lucide-react";
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid,
   ReferenceArea, ReferenceLine, LineChart, Line, Legend, Cell,
