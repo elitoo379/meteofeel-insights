@@ -106,39 +106,50 @@ export function SiteHeader() {
             variant="ghost"
             size="sm"
             onClick={() => setLang(lang === "bg" ? "en" : "bg")}
-            aria-label="Switch language"
-            className="gap-1.5"
+            aria-label={
+              lang === "bg"
+                ? "Език: български. Превключи на английски"
+                : "Language: English. Switch to Bulgarian"
+            }
+            title={lang === "bg" ? "Български / English" : "English / Български"}
+            className="gap-1.5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
-            <Languages className="h-4 w-4" />
-            <span className="text-xs font-semibold">{t("switch_lang")}</span>
+            <Languages className="h-4 w-4" aria-hidden="true" />
+            <span aria-hidden="true" className="text-xs font-semibold tabular-nums">
+              <span className={lang === "bg" ? "text-foreground" : "text-muted-foreground/70"}>BG</span>
+              <span className="mx-1 text-muted-foreground/50">/</span>
+              <span className={lang === "en" ? "text-foreground" : "text-muted-foreground/70"}>EN</span>
+            </span>
           </Button>
           <Button
             variant="ghost"
             size="icon"
             onClick={toggle}
             aria-label={theme === "dark" ? t("light_mode") : t("dark_mode")}
+            className="focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
-            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            {theme === "dark" ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
           </Button>
           {userEmail ? (
             <>
               <Link
                 to="/my-diary"
-                className="sm:hidden rounded-md px-2 py-1.5 text-xs text-muted-foreground hover:bg-accent/40 hover:text-foreground [&.active]:bg-accent/60 [&.active]:text-foreground"
+                aria-label={t("nav_diary")}
+                className="sm:hidden inline-flex min-h-11 min-w-11 items-center justify-center rounded-md px-2 py-1.5 text-xs text-muted-foreground hover:bg-accent/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [&.active]:bg-accent/60 [&.active]:text-foreground"
               >
                 <span className="inline-flex items-center gap-1">
-                  <NotebookPen className="h-3.5 w-3.5" />
-                  {t("nav_diary")}
+                  <NotebookPen className="h-4 w-4" aria-hidden="true" />
+                  <span className="sr-only">{t("nav_diary")}</span>
                 </span>
               </Link>
-              <Button variant="ghost" size="sm" onClick={signOut} className="gap-1.5">
-                <LogOut className="h-4 w-4" />
+              <Button variant="ghost" size="sm" onClick={signOut} aria-label={t("nav_signout")} className="gap-1.5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+                <LogOut className="h-4 w-4" aria-hidden="true" />
                 <span className="hidden sm:inline">{t("nav_signout")}</span>
               </Button>
             </>
           ) : (
-            <Link to="/auth">
-              <Button variant="ghost" size="sm">{t("nav_signin")}</Button>
+            <Link to="/auth" className="focus-visible:outline-none">
+              <Button variant="ghost" size="sm" className="focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">{t("nav_signin")}</Button>
             </Link>
           )}
         </div>
