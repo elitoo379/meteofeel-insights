@@ -100,33 +100,55 @@ function SurveyPage() {
 
       <form onSubmit={onSubmit} className="space-y-5">
         <div className="rounded-2xl border border-border bg-card p-2 sm:p-4">
-          {QUESTIONS.map((q, i) => (
-            <div
-              key={q.key}
-              className={`rounded-xl px-3 py-4 ${i % 2 === 0 ? "bg-muted/40" : ""}`}
-            >
-              <div className="mb-2 flex items-baseline justify-between gap-3">
-                <Label className="text-base font-semibold">
-                  <span className="mr-2 text-xs text-muted-foreground tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                  {lang === "bg" ? q.bg : q.en}
-                </Label>
-                <span className="rounded-md bg-primary/10 px-2 py-0.5 font-mono text-sm font-semibold tabular-nums text-primary">
-                  {answers[q.key] > 0 ? "+" : ""}{answers[q.key]}
-                </span>
+          {QUESTIONS.map((q, i) => {
+            const label = lang === "bg" ? q.bg : q.en;
+            const minLabel = lang === "bg" ? q.minBg : q.minEn;
+            const maxLabel = lang === "bg" ? q.maxBg : q.maxEn;
+            const value = answers[q.key];
+            const valueText =
+              value === 0
+                ? lang === "bg" ? "0, неутрално" : "0, neutral"
+                : value > 0
+                  ? `+${value} ${lang === "bg" ? "към" : "toward"} ${maxLabel}`
+                  : `${value} ${lang === "bg" ? "към" : "toward"} ${minLabel}`;
+            const readoutId = `readout-${q.key}`;
+            return (
+              <div
+                key={q.key}
+                className={`rounded-xl px-3 py-4 ${i % 2 === 0 ? "bg-muted/40" : ""}`}
+              >
+                <div className="mb-2 flex items-baseline justify-between gap-3">
+                  <Label htmlFor={`slider-${q.key}`} className="text-base font-semibold">
+                    <span className="mr-2 text-xs text-muted-foreground tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                    {label}
+                  </Label>
+                  <span
+                    id={readoutId}
+                    aria-live="polite"
+                    aria-atomic="true"
+                    className="rounded-md bg-primary/10 px-2 py-0.5 font-mono text-sm font-semibold tabular-nums text-primary"
+                  >
+                    {value > 0 ? "+" : ""}{value}
+                  </span>
+                </div>
+                <Slider
+                  id={`slider-${q.key}`}
+                  value={[value]}
+                  min={-10}
+                  max={10}
+                  step={1}
+                  onValueChange={(v) => setAnswers((a) => ({ ...a, [q.key]: v[0] }))}
+                  thumbAriaLabel={`${label} (${lang === "bg" ? "от −10 до +10" : "from −10 to +10"})`}
+                  thumbAriaValueText={valueText}
+                  aria-describedby={readoutId}
+                />
+                <div className="mt-1.5 flex justify-between text-[11px] text-muted-foreground" aria-hidden="true">
+                  <span>−10 · {minLabel}</span>
+                  <span>+10 · {maxLabel}</span>
+                </div>
               </div>
-              <Slider
-                value={[answers[q.key]]}
-                min={-10}
-                max={10}
-                step={1}
-                onValueChange={(v) => setAnswers((a) => ({ ...a, [q.key]: v[0] }))}
-              />
-              <div className="mt-1.5 flex justify-between text-[11px] text-muted-foreground">
-                <span>−10 · {lang === "bg" ? q.minBg : q.minEn}</span>
-                <span>+10 · {lang === "bg" ? q.maxBg : q.maxEn}</span>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         <fieldset className="rounded-2xl border border-border bg-card p-5">
