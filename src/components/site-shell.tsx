@@ -121,10 +121,21 @@ export function SiteHeader() {
             {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </Button>
           {userEmail ? (
-            <Button variant="ghost" size="sm" onClick={signOut} className="gap-1.5">
-              <LogOut className="h-4 w-4" />
-              <span className="hidden sm:inline">{t("nav_signout")}</span>
-            </Button>
+            <>
+              <Link
+                to="/my-diary"
+                className="sm:hidden rounded-md px-2 py-1.5 text-xs text-muted-foreground hover:bg-accent/40 hover:text-foreground [&.active]:bg-accent/60 [&.active]:text-foreground"
+              >
+                <span className="inline-flex items-center gap-1">
+                  <NotebookPen className="h-3.5 w-3.5" />
+                  {t("nav_diary")}
+                </span>
+              </Link>
+              <Button variant="ghost" size="sm" onClick={signOut} className="gap-1.5">
+                <LogOut className="h-4 w-4" />
+                <span className="hidden sm:inline">{t("nav_signout")}</span>
+              </Button>
+            </>
           ) : (
             <Link to="/auth">
               <Button variant="ghost" size="sm">{t("nav_signin")}</Button>
