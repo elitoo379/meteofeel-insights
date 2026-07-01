@@ -36,6 +36,7 @@ function ageBucket(a: number): Exclude<AgeFilter, "all"> {
 function MyData() {
   const { t, lang } = useI18n();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const [authChecked, setAuthChecked] = useState(false);
   const [authed, setAuthed] = useState(false);
 
@@ -56,7 +57,29 @@ function MyData() {
     queryFn: () => listResponses(),
     enabled: authed,
     retry: false,
+    refetchOnWindowFocus: true,
+    staleTime: 30_000,
   });
+
+  // Auto-refresh charts when a new anonymous or signed-in response is inserted,
+  // so the dashboard stays in sync with the survey without a manual reload.
+  useEffect(() => {
+    if (!authed) return;
+    const channel = supabase
+      .channel("survey_responses_dashboard")
+      .on(
+        "postgres_changes",
+        { event: "INSERT", schema: "public", table: "survey_responses" },
+        () => {
+          queryClient.invalidateQueries({ queryKey: ["admin-responses"] });
+        },
+      )
+      .subscribe();
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [authed, queryClient]);
+
 
   const exportMutation = useMutation({
     mutationFn: () => exportResponsesCsv({ data: {} }),
