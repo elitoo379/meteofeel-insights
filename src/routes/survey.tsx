@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { z } from "zod";
 import { toast } from "sonner";
 import { useI18n } from "@/lib/i18n";
@@ -11,6 +12,7 @@ import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { CheckCircle2, Send } from "lucide-react";
+
 
 export const Route = createFileRoute("/survey")({
   head: () => ({
@@ -26,9 +28,11 @@ type Sex = "male" | "female" | "prefer_not_to_say";
 
 function SurveyPage() {
   const { t, lang } = useI18n();
+  const queryClient = useQueryClient();
   const [answers, setAnswers] = useState<Record<string, number>>(
     Object.fromEntries(QUESTIONS.map((q) => [q.key, 0])),
   );
+
   const [sex, setSex] = useState<Sex | "">("");
   const [age, setAge] = useState<string>("");
   const [email, setEmail] = useState<string>("");
@@ -66,7 +70,11 @@ function SurveyPage() {
       return;
     }
     setDone(true);
+    // Refresh dashboards/diary so a just-submitted response appears without a manual reload.
+    queryClient.invalidateQueries({ queryKey: ["admin-responses"] });
+    queryClient.invalidateQueries({ queryKey: ["my-diary"] });
   };
+
 
   if (done) {
     return (
