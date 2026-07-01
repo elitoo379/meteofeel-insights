@@ -108,6 +108,21 @@ export const STRINGS = {
   chart_distribution: { bg: "Разпределение по възраст", en: "Distribution by age" },
   chart_responses_over_time: { bg: "Отговори във времето", en: "Responses over time" },
   no_data: { bg: "Все още няма данни.", en: "No data yet." },
+  filter_age: { bg: "Възрастова група", en: "Age group" },
+  age_all: { bg: "Всички възрасти", en: "All ages" },
+  axis_symptom: { bg: "Симптом", en: "Symptom" },
+  axis_mean_score: { bg: "Средна оценка (точки, -10 … +10)", en: "Mean score (pts, -10 … +10)" },
+  axis_date: { bg: "Дата", en: "Date" },
+  axis_responses_day: { bg: "Отговори (брой/ден)", en: "Responses (count/day)" },
+  axis_age_group: { bg: "Възрастова група (години)", en: "Age group (years)" },
+  axis_participants: { bg: "Участници (брой)", en: "Participants (count)" },
+  legend_mean: { bg: "Средно (n отговори)", en: "Mean (n responses)" },
+  legend_neutral_band: { bg: "Неутрална зона ±2 т.", en: "Neutral band ±2 pts" },
+  legend_severe: { bg: "Изразени симптоми (< -2)", en: "Severe symptoms (< -2)" },
+  legend_wellbeing: { bg: "Добро самочувствие (> +2)", en: "Good wellbeing (> +2)" },
+  filters_region_label: { bg: "Филтри за отговорите", en: "Response filters" },
+  chart_no_data: { bg: "Няма данни за избраните филтри.", en: "No data for the selected filters." },
+
 
   // Auth
   auth_title: { bg: "Достъп до личния ви дневник", en: "Access your personal diary" },
