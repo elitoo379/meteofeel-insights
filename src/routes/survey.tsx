@@ -70,7 +70,11 @@ function SurveyPage() {
       return;
     }
     setDone(true);
+    // Refresh dashboards/diary so a just-submitted response appears without a manual reload.
+    queryClient.invalidateQueries({ queryKey: ["admin-responses"] });
+    queryClient.invalidateQueries({ queryKey: ["my-diary"] });
   };
+
 
   if (done) {
     return (
