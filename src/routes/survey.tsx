@@ -28,9 +28,11 @@ type Sex = "male" | "female" | "prefer_not_to_say";
 
 function SurveyPage() {
   const { t, lang } = useI18n();
+  const queryClient = useQueryClient();
   const [answers, setAnswers] = useState<Record<string, number>>(
     Object.fromEntries(QUESTIONS.map((q) => [q.key, 0])),
   );
+
   const [sex, setSex] = useState<Sex | "">("");
   const [age, setAge] = useState<string>("");
   const [email, setEmail] = useState<string>("");
