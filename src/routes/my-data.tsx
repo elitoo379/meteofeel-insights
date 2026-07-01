@@ -27,6 +27,11 @@ export const Route = createFileRoute("/my-data")({
 
 type Period = "7" | "30" | "90" | "all";
 type SexFilter = "all" | "male" | "female" | "prefer_not_to_say";
+type AgeFilter = "all" | "<18" | "18-24" | "25-34" | "35-44" | "45-54" | "55-64" | "65+";
+
+function ageBucket(a: number): Exclude<AgeFilter, "all"> {
+  return a < 18 ? "<18" : a < 25 ? "18-24" : a < 35 ? "25-34" : a < 45 ? "35-44" : a < 55 ? "45-54" : a < 65 ? "55-64" : "65+";
+}
 
 function MyData() {
   const { t, lang } = useI18n();
@@ -67,6 +72,7 @@ function MyData() {
 
   const [period, setPeriod] = useState<Period>("30");
   const [sexFilter, setSexFilter] = useState<SexFilter>("all");
+  const [ageFilter, setAgeFilter] = useState<AgeFilter>("all");
 
   const filtered = useMemo(() => {
     const all = responsesQuery.data ?? [];
@@ -74,9 +80,11 @@ function MyData() {
     return all.filter((r) => {
       if (cutoff && new Date(r.created_at).getTime() < cutoff) return false;
       if (sexFilter !== "all" && r.sex !== sexFilter) return false;
+      if (ageFilter !== "all" && ageBucket(r.age) !== ageFilter) return false;
       return true;
     });
-  }, [responsesQuery.data, period, sexFilter]);
+  }, [responsesQuery.data, period, sexFilter, ageFilter]);
+
 
   if (!authChecked) {
     return <div className="flex h-[60vh] items-center justify-center"><Loader2 className="h-6 w-6 animate-spin" /></div>;
