@@ -306,42 +306,120 @@ function Stat({ label, value, unit }: { label: string; value: string; unit?: str
   );
 }
 
-function ChartCard({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
+function ChartCard({
+  title, hint, children, ariaLabel, empty,
+}: {
+  title: string;
+  hint?: string;
+  children: React.ReactNode;
+  ariaLabel?: string;
+  empty?: boolean;
+}) {
+  const { t } = useI18n();
   return (
-    <div className="rounded-2xl border border-border bg-card p-5">
-      <div className="mb-4">
+    <figure
+      role="group"
+      aria-label={ariaLabel ?? title}
+      className="rounded-2xl border border-border bg-card p-5"
+    >
+      <figcaption className="mb-4">
         <h3 className="font-display text-lg font-semibold">{title}</h3>
         {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
+      </figcaption>
+      <div className="h-[340px] w-full" role="img" aria-label={ariaLabel ?? title}>
+        {empty ? (
+          <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
+            {t("chart_no_data")}
+          </div>
+        ) : (
+          children
+        )}
       </div>
-      <div className="h-[320px] w-full">{children}</div>
-    </div>
+    </figure>
   );
 }
+
+const tooltipStyle = {
+  background: "hsl(var(--card))",
+  border: "1px solid hsl(var(--border))",
+  borderRadius: 8,
+  fontSize: 12,
+};
 
 function SymptomMeansChart({ data, lang, t }: { data: AdminResponse[]; lang: "bg" | "en"; t: (k: any) => string }) {
   const chartData = QUESTIONS.map((q) => {
     const vals = data.map((r) => Number(r.answers?.[q.key] ?? 0));
-    const mean = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0;
-    return { name: lang === "bg" ? q.bg : q.en, key: q.key, mean: Number(mean.toFixed(2)) };
+    const n = vals.length;
+    const mean = n ? vals.reduce((a, b) => a + b, 0) / n : 0;
+    const variance = n ? vals.reduce((s, v) => s + (v - mean) ** 2, 0) / n : 0;
+    return {
+      name: lang === "bg" ? q.bg : q.en,
+      key: q.key,
+      mean: Number(mean.toFixed(2)),
+      sd: Number(Math.sqrt(variance).toFixed(2)),
+      n,
+    };
   });
+  const empty = data.length === 0;
+  const meanLabel = lang === "bg" ? "средно" : "mean";
+  const sdLabel = lang === "bg" ? "ст. откл." : "SD";
+  const nLabel = lang === "bg" ? "n" : "n";
+  const unit = lang === "bg" ? "т." : "pts";
   return (
-    <ChartCard title={t("chart_means")} hint={t("chart_means_hint")}>
+    <ChartCard title={t("chart_means")} hint={t("chart_means_hint")} empty={empty}>
       <ResponsiveContainer>
-        <BarChart data={chartData} layout="vertical" margin={{ left: 20, right: 30, top: 8, bottom: 8 }}>
+        <BarChart data={chartData} layout="vertical" margin={{ left: 24, right: 30, top: 8, bottom: 36 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
           <XAxis
-            type="number" domain={[-10, 10]} ticks={[-10, -5, 0, 5, 10]}
-            stroke="hsl(var(--muted-foreground))" fontSize={12}
-            label={{ value: lang === "bg" ? "Средна оценка (-10 … +10)" : "Mean score (-10 … +10)", position: "insideBottom", offset: -2, fill: "hsl(var(--muted-foreground))", fontSize: 11 }}
+            type="number"
+            domain={[-10, 10]}
+            ticks={[-10, -5, -2, 0, 2, 5, 10]}
+            stroke="hsl(var(--muted-foreground))"
+            fontSize={12}
+            label={{
+              value: t("axis_mean_score"),
+              position: "insideBottom",
+              offset: -18,
+              fill: "hsl(var(--muted-foreground))",
+              fontSize: 11,
+            }}
           />
-          <YAxis type="category" dataKey="name" width={150} stroke="hsl(var(--muted-foreground))" fontSize={12} />
-          <ReferenceArea x1={-2} x2={2} fill="hsl(var(--norm))" fillOpacity={0.12} />
+          <YAxis
+            type="category"
+            dataKey="name"
+            width={160}
+            stroke="hsl(var(--muted-foreground))"
+            fontSize={12}
+            label={{
+              value: t("axis_symptom"),
+              angle: -90,
+              position: "insideLeft",
+              offset: 10,
+              fill: "hsl(var(--muted-foreground))",
+              fontSize: 11,
+            }}
+          />
+          <ReferenceArea x1={-2} x2={2} fill="hsl(var(--norm))" fillOpacity={0.12}
+            label={{ value: t("legend_neutral_band"), position: "insideTop", fill: "hsl(var(--muted-foreground))", fontSize: 10 }} />
           <ReferenceLine x={0} stroke="hsl(var(--muted-foreground))" />
           <Tooltip
-            contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8, fontSize: 12 }}
-            formatter={(v: number) => [v, lang === "bg" ? "средно" : "mean"]}
+            contentStyle={tooltipStyle}
+            formatter={(_v: number, _k: string, entry: any) => {
+              const p = entry?.payload ?? {};
+              return [`${p.mean} ${unit}  ·  ${sdLabel} ${p.sd}  ·  ${nLabel}=${p.n}`, meanLabel];
+            }}
           />
-          <Bar dataKey="mean" radius={[0, 6, 6, 0]}>
+          <Legend
+            verticalAlign="top"
+            height={28}
+            wrapperStyle={{ fontSize: 12 }}
+            payload={[
+              { value: t("legend_severe"), type: "square", color: "hsl(var(--anomaly))" },
+              { value: t("legend_neutral_band"), type: "square", color: "hsl(var(--primary))" },
+              { value: t("legend_wellbeing"), type: "square", color: "hsl(var(--norm))" },
+            ]}
+          />
+          <Bar dataKey="mean" name={t("legend_mean")} radius={[0, 6, 6, 0]}>
             {chartData.map((d, i) => (
               <Cell key={i} fill={d.mean < -2 ? "hsl(var(--anomaly))" : d.mean > 2 ? "hsl(var(--norm))" : "hsl(var(--primary))"} />
             ))}
@@ -358,17 +436,65 @@ function ResponsesOverTimeChart({ data, lang, t }: { data: AdminResponse[]; lang
     const d = new Date(r.created_at).toISOString().slice(0, 10);
     map.set(d, (map.get(d) ?? 0) + 1);
   }
-  const chart = Array.from(map.entries()).sort(([a], [b]) => a.localeCompare(b)).map(([date, count]) => ({ date, count }));
+  const chart = Array.from(map.entries())
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([date, count]) => ({
+      date,
+      shortDate: date.slice(5), // MM-DD
+      count,
+    }));
+  const empty = chart.length === 0;
+  const unit = lang === "bg" ? "бр." : "n";
   return (
-    <ChartCard title={t("chart_responses_over_time")} hint={lang === "bg" ? "Брой попълнени анкети на ден." : "Number of submitted responses per day."}>
+    <ChartCard
+      title={t("chart_responses_over_time")}
+      hint={lang === "bg" ? "Брой попълнени анкети на ден." : "Number of submitted responses per day."}
+      empty={empty}
+    >
       <ResponsiveContainer>
-        <LineChart data={chart} margin={{ left: 0, right: 16, top: 8, bottom: 8 }}>
+        <LineChart data={chart} margin={{ left: 8, right: 16, top: 8, bottom: 36 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-          <XAxis dataKey="date" stroke="hsl(var(--muted-foreground))" fontSize={11} />
-          <YAxis allowDecimals={false} stroke="hsl(var(--muted-foreground))" fontSize={11} label={{ value: lang === "bg" ? "брой" : "count", angle: -90, position: "insideLeft", fill: "hsl(var(--muted-foreground))", fontSize: 11 }} />
-          <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8, fontSize: 12 }} />
+          <XAxis
+            dataKey="shortDate"
+            stroke="hsl(var(--muted-foreground))"
+            fontSize={11}
+            label={{
+              value: t("axis_date"),
+              position: "insideBottom",
+              offset: -18,
+              fill: "hsl(var(--muted-foreground))",
+              fontSize: 11,
+            }}
+          />
+          <YAxis
+            allowDecimals={false}
+            stroke="hsl(var(--muted-foreground))"
+            fontSize={11}
+            width={56}
+            label={{
+              value: t("axis_responses_day"),
+              angle: -90,
+              position: "insideLeft",
+              offset: 10,
+              fill: "hsl(var(--muted-foreground))",
+              fontSize: 11,
+            }}
+          />
+          <Tooltip
+            contentStyle={tooltipStyle}
+            labelFormatter={(_l, payload) => (payload && payload[0] ? (payload[0].payload as any).date : _l)}
+            formatter={(v: number) => [`${v} ${unit}`, lang === "bg" ? "Отговори" : "Responses"]}
+          />
           <Legend wrapperStyle={{ fontSize: 12 }} />
-          <Line type="monotone" dataKey="count" name={lang === "bg" ? "Отговори" : "Responses"} stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 3 }} />
+          <Line
+            type="monotone"
+            dataKey="count"
+            name={lang === "bg" ? "Отговори / ден" : "Responses / day"}
+            stroke="hsl(var(--primary))"
+            strokeWidth={2}
+            dot={{ r: 3 }}
+            activeDot={{ r: 5 }}
+          />
         </LineChart>
       </ResponsiveContainer>
     </ChartCard>
@@ -383,18 +509,66 @@ function AgeDistributionChart({ data, lang, t }: { data: AdminResponse[]; lang: 
     const b = a < 18 ? "<18" : a < 25 ? "18–24" : a < 35 ? "25–34" : a < 45 ? "35–44" : a < 55 ? "45–54" : a < 65 ? "55–64" : "65+";
     counts[b]++;
   }
-  const chart = buckets.map((b) => ({ bucket: b, count: counts[b] }));
+  const total = data.length;
+  const chart = buckets.map((b) => ({
+    bucket: b,
+    count: counts[b],
+    pct: total ? Math.round((counts[b] / total) * 100) : 0,
+  }));
+  const empty = total === 0;
+  const unit = lang === "bg" ? "уч." : "n";
   return (
-    <ChartCard title={t("chart_distribution")} hint={lang === "bg" ? "Възрастови групи (години)." : "Age groups (years)."}>
+    <ChartCard
+      title={t("chart_distribution")}
+      hint={lang === "bg" ? "Възрастови групи (години)." : "Age groups (years)."}
+      empty={empty}
+    >
       <ResponsiveContainer>
-        <BarChart data={chart} margin={{ left: 0, right: 16, top: 8, bottom: 8 }}>
+        <BarChart data={chart} margin={{ left: 8, right: 16, top: 8, bottom: 36 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-          <XAxis dataKey="bucket" stroke="hsl(var(--muted-foreground))" fontSize={11} />
-          <YAxis allowDecimals={false} stroke="hsl(var(--muted-foreground))" fontSize={11} />
-          <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8, fontSize: 12 }} />
-          <Bar dataKey="count" fill="hsl(var(--primary))" radius={[6, 6, 0, 0]} />
+          <XAxis
+            dataKey="bucket"
+            stroke="hsl(var(--muted-foreground))"
+            fontSize={11}
+            label={{
+              value: t("axis_age_group"),
+              position: "insideBottom",
+              offset: -18,
+              fill: "hsl(var(--muted-foreground))",
+              fontSize: 11,
+            }}
+          />
+          <YAxis
+            allowDecimals={false}
+            stroke="hsl(var(--muted-foreground))"
+            fontSize={11}
+            width={56}
+            label={{
+              value: t("axis_participants"),
+              angle: -90,
+              position: "insideLeft",
+              offset: 10,
+              fill: "hsl(var(--muted-foreground))",
+              fontSize: 11,
+            }}
+          />
+          <Tooltip
+            contentStyle={tooltipStyle}
+            formatter={(_v: number, _k, entry: any) => {
+              const p = entry?.payload ?? {};
+              return [`${p.count} ${unit} (${p.pct}%)`, lang === "bg" ? "Участници" : "Participants"];
+            }}
+          />
+          <Legend wrapperStyle={{ fontSize: 12 }} />
+          <Bar
+            dataKey="count"
+            name={lang === "bg" ? "Участници (брой)" : "Participants (count)"}
+            fill="hsl(var(--primary))"
+            radius={[6, 6, 0, 0]}
+          />
         </BarChart>
       </ResponsiveContainer>
     </ChartCard>
   );
 }
+
