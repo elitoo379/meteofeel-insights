@@ -119,11 +119,19 @@ function MyData() {
       </div>
 
 
-      <div className="mb-6 flex flex-wrap items-end gap-4 rounded-2xl border border-border bg-card p-4">
-        <div className="min-w-[160px]">
-          <Label className="text-xs uppercase tracking-wider text-muted-foreground">{t("filter_period")}</Label>
+      <div
+        role="region"
+        aria-label={t("filters_region_label")}
+        className="mb-6 flex flex-wrap items-end gap-4 rounded-2xl border border-border bg-card p-4"
+      >
+        <div className="min-w-[180px]">
+          <Label htmlFor="filter-period" className="text-xs uppercase tracking-wider text-muted-foreground">
+            {t("filter_period")}
+          </Label>
           <Select value={period} onValueChange={(v) => setPeriod(v as Period)}>
-            <SelectTrigger><SelectValue /></SelectTrigger>
+            <SelectTrigger id="filter-period" aria-label={t("filter_period")}>
+              <SelectValue />
+            </SelectTrigger>
             <SelectContent>
               <SelectItem value="7">{t("last_7d")}</SelectItem>
               <SelectItem value="30">{t("last_30d")}</SelectItem>
@@ -132,10 +140,14 @@ function MyData() {
             </SelectContent>
           </Select>
         </div>
-        <div className="min-w-[160px]">
-          <Label className="text-xs uppercase tracking-wider text-muted-foreground">{t("filter_sex")}</Label>
+        <div className="min-w-[180px]">
+          <Label htmlFor="filter-sex" className="text-xs uppercase tracking-wider text-muted-foreground">
+            {t("filter_sex")}
+          </Label>
           <Select value={sexFilter} onValueChange={(v) => setSexFilter(v as SexFilter)}>
-            <SelectTrigger><SelectValue /></SelectTrigger>
+            <SelectTrigger id="filter-sex" aria-label={t("filter_sex")}>
+              <SelectValue />
+            </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">{t("filter_all")}</SelectItem>
               <SelectItem value="female">{t("sex_female")}</SelectItem>
@@ -144,12 +156,38 @@ function MyData() {
             </SelectContent>
           </Select>
         </div>
+        <div className="min-w-[180px]">
+          <Label htmlFor="filter-age" className="text-xs uppercase tracking-wider text-muted-foreground">
+            {t("filter_age")}
+          </Label>
+          <Select value={ageFilter} onValueChange={(v) => setAgeFilter(v as AgeFilter)}>
+            <SelectTrigger id="filter-age" aria-label={t("filter_age")}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">{t("age_all")}</SelectItem>
+              <SelectItem value="<18">&lt;18</SelectItem>
+              <SelectItem value="18-24">18–24</SelectItem>
+              <SelectItem value="25-34">25–34</SelectItem>
+              <SelectItem value="35-44">35–44</SelectItem>
+              <SelectItem value="45-54">45–54</SelectItem>
+              <SelectItem value="55-64">55–64</SelectItem>
+              <SelectItem value="65+">65+</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
         <div className="ml-auto">
-          <Button onClick={() => exportMutation.mutate()} disabled={exportMutation.isPending} className="gap-2">
-            <Download className="h-4 w-4" /> {t("export_csv")}
+          <Button
+            onClick={() => exportMutation.mutate()}
+            disabled={exportMutation.isPending}
+            className="gap-2"
+            aria-label={t("export_csv")}
+          >
+            <Download className="h-4 w-4" aria-hidden="true" /> {t("export_csv")}
           </Button>
         </div>
       </div>
+
 
       <div className="mb-8 grid gap-4 sm:grid-cols-3">
         <Stat label={t("total_responses")} value={String(total)} />
