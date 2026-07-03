@@ -39,6 +39,8 @@ function MyData() {
   const queryClient = useQueryClient();
   const [authChecked, setAuthChecked] = useState(false);
   const [authed, setAuthed] = useState(false);
+  const [lastRealtimeAt, setLastRealtimeAt] = useState<string | null>(null);
+
 
   useEffect(() => {
     let unsub: (() => void) | undefined;
