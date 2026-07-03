@@ -73,6 +73,7 @@ function MyData() {
         "postgres_changes",
         { event: "INSERT", schema: "public", table: "survey_responses" },
         () => {
+          setLastRealtimeAt(new Date().toISOString());
           queryClient.invalidateQueries({ queryKey: ["admin-responses"] });
         },
       )
