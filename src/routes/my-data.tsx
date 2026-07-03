@@ -13,7 +13,7 @@ import { WeatherPanel } from "@/components/weather-panel";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
-import { AlertTriangle, CheckCircle2, Clock, Download, Loader2, RefreshCw, ShieldAlert } from "lucide-react";
+import { Activity, AlertTriangle, CheckCircle2, Clock, Download, Loader2, RefreshCw, ShieldAlert } from "lucide-react";
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid,
   ReferenceArea, ReferenceLine, LineChart, Line, Legend, Cell,
@@ -39,6 +39,8 @@ function MyData() {
   const queryClient = useQueryClient();
   const [authChecked, setAuthChecked] = useState(false);
   const [authed, setAuthed] = useState(false);
+  const [lastRealtimeAt, setLastRealtimeAt] = useState<string | null>(null);
+
 
   useEffect(() => {
     let unsub: (() => void) | undefined;
@@ -71,6 +73,7 @@ function MyData() {
         "postgres_changes",
         { event: "INSERT", schema: "public", table: "survey_responses" },
         () => {
+          setLastRealtimeAt(new Date().toISOString());
           queryClient.invalidateQueries({ queryKey: ["admin-responses"] });
         },
       )
@@ -129,8 +132,17 @@ function MyData() {
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-10">
-      <header className="mb-6">
+      <header className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <h1 className="font-display text-3xl font-bold sm:text-4xl">{t("dashboard_title")}</h1>
+        <div
+          className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-sm text-muted-foreground"
+          title={lastRealtimeAt ? fmtLocal(lastRealtimeAt, lang) : undefined}
+        >
+          <Activity className="h-4 w-4 text-norm" aria-hidden="true" />
+          <span>
+            {t("last_live_update")}: {lastRealtimeAt ? relative(lastRealtimeAt, lang) : t("waiting_live_update")}
+          </span>
+        </div>
       </header>
 
       <div className="mb-6">
