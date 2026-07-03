@@ -122,6 +122,9 @@ export const STRINGS = {
   legend_wellbeing: { bg: "Добро самочувствие (> +2)", en: "Good wellbeing (> +2)" },
   filters_region_label: { bg: "Филтри за отговорите", en: "Response filters" },
   chart_no_data: { bg: "Няма данни за избраните филтри.", en: "No data for the selected filters." },
+  last_live_update: { bg: "Последен нов отговор", en: "Latest new response" },
+  waiting_live_update: { bg: "Очакване на нови отговори", en: "Waiting for live responses" },
+
 
 
   // Auth
