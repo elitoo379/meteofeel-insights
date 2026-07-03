@@ -13,7 +13,7 @@ import { WeatherPanel } from "@/components/weather-panel";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
-import { AlertTriangle, CheckCircle2, Clock, Download, Loader2, RefreshCw, ShieldAlert } from "lucide-react";
+import { Activity, AlertTriangle, CheckCircle2, Clock, Download, Loader2, RefreshCw, ShieldAlert } from "lucide-react";
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid,
   ReferenceArea, ReferenceLine, LineChart, Line, Legend, Cell,
