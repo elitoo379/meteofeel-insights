@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "sdk_version": "0.20.0",
+  "path": "/mcp",
+  "auth": {
+    "type": "none"
+  },
+  "mcp": {
+    "server": {
+      "name": "meteopulse-mcp",
+      "version": "0.1.0",
+      "title": "MeteoPulse MCP"
+    },
+    "tools": [
+      {
+        "name": "get_sofia_weather",
+        "title": "Get Sofia weather vs norms",
+        "description": "Return the latest cached Sofia (station 15614) SYNOP observation with 1991-2020 monthly climate normals and anomalies (temperature, pressure, humidity, wind).",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": true,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      },
+      {
+        "name": "get_survey_stats",
+        "title": "Get MeteoPulse survey stats",
+        "description": "Aggregate anonymous stats over MeteoPulse survey responses: total count, average age, sex breakdown, language breakdown, and mean score per symptom (1-5 scale). No PII returned.",
+        "annotations": {
+          "readOnlyHint": true,
+          "idempotentHint": false,
+          "openWorldHint": false
+        },
+        "inputSchema": {
+          "$schema": "http://json-schema.org/draft-07/schema#",
+          "type": "object",
+          "properties": {}
+        },
+        "outputSchema": null
+      }
+    ]
+  }
+}

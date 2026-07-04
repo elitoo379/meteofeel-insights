@@ -12,9 +12,13 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as SurveyRouteImport } from './routes/survey'
 import { Route as MyDiaryRouteImport } from './routes/my-diary'
 import { Route as MyDataRouteImport } from './routes/my-data'
+import { Route as McpRouteImport } from './routes/mcp'
 import { Route as LearnMoreRouteImport } from './routes/learn-more'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
+import { Route as Char91DotmcpChar93ListToolsRouteImport } from './routes/[.mcp]/list-tools'
+import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
 import { Route as ApiPublicHooksRefreshWeatherRouteImport } from './routes/api/public/hooks/refresh-weather'
 
 const SurveyRoute = SurveyRouteImport.update({
@@ -32,6 +36,11 @@ const MyDataRoute = MyDataRouteImport.update({
   path: '/my-data',
   getParentRoute: () => rootRouteImport,
 } as any)
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LearnMoreRoute = LearnMoreRouteImport.update({
   id: '/learn-more',
   path: '/learn-more',
@@ -47,6 +56,24 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Char91DotwellKnownChar93OauthProtectedResourceRoute =
+  Char91DotwellKnownChar93OauthProtectedResourceRouteImport.update({
+    id: '/.well-known/oauth-protected-resource',
+    path: '/.well-known/oauth-protected-resource',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Char91DotmcpChar93ListToolsRoute =
+  Char91DotmcpChar93ListToolsRouteImport.update({
+    id: '/.mcp/list-tools',
+    path: '/.mcp/list-tools',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Char91DotmcpChar93InvokeToolToolRoute =
+  Char91DotmcpChar93InvokeToolToolRouteImport.update({
+    id: '/.mcp/invoke-tool/$tool',
+    path: '/.mcp/invoke-tool/$tool',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicHooksRefreshWeatherRoute =
   ApiPublicHooksRefreshWeatherRouteImport.update({
     id: '/api/public/hooks/refresh-weather',
@@ -58,18 +85,26 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/learn-more': typeof LearnMoreRoute
+  '/mcp': typeof McpRoute
   '/my-data': typeof MyDataRoute
   '/my-diary': typeof MyDiaryRoute
   '/survey': typeof SurveyRoute
+  '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/api/public/hooks/refresh-weather': typeof ApiPublicHooksRefreshWeatherRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/learn-more': typeof LearnMoreRoute
+  '/mcp': typeof McpRoute
   '/my-data': typeof MyDataRoute
   '/my-diary': typeof MyDiaryRoute
   '/survey': typeof SurveyRoute
+  '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/api/public/hooks/refresh-weather': typeof ApiPublicHooksRefreshWeatherRoute
 }
 export interface FileRoutesById {
@@ -77,9 +112,13 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/learn-more': typeof LearnMoreRoute
+  '/mcp': typeof McpRoute
   '/my-data': typeof MyDataRoute
   '/my-diary': typeof MyDiaryRoute
   '/survey': typeof SurveyRoute
+  '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
+  '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/api/public/hooks/refresh-weather': typeof ApiPublicHooksRefreshWeatherRoute
 }
 export interface FileRouteTypes {
@@ -88,27 +127,39 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/learn-more'
+    | '/mcp'
     | '/my-data'
     | '/my-diary'
     | '/survey'
+    | '/.mcp/list-tools'
+    | '/.well-known/oauth-protected-resource'
+    | '/.mcp/invoke-tool/$tool'
     | '/api/public/hooks/refresh-weather'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
     | '/learn-more'
+    | '/mcp'
     | '/my-data'
     | '/my-diary'
     | '/survey'
+    | '/.mcp/list-tools'
+    | '/.well-known/oauth-protected-resource'
+    | '/.mcp/invoke-tool/$tool'
     | '/api/public/hooks/refresh-weather'
   id:
     | '__root__'
     | '/'
     | '/auth'
     | '/learn-more'
+    | '/mcp'
     | '/my-data'
     | '/my-diary'
     | '/survey'
+    | '/.mcp/list-tools'
+    | '/.well-known/oauth-protected-resource'
+    | '/.mcp/invoke-tool/$tool'
     | '/api/public/hooks/refresh-weather'
   fileRoutesById: FileRoutesById
 }
@@ -116,9 +167,13 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthRoute: typeof AuthRoute
   LearnMoreRoute: typeof LearnMoreRoute
+  McpRoute: typeof McpRoute
   MyDataRoute: typeof MyDataRoute
   MyDiaryRoute: typeof MyDiaryRoute
   SurveyRoute: typeof SurveyRoute
+  Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
+  Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
   ApiPublicHooksRefreshWeatherRoute: typeof ApiPublicHooksRefreshWeatherRoute
 }
 
@@ -145,6 +200,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MyDataRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/learn-more': {
       id: '/learn-more'
       path: '/learn-more'
@@ -166,6 +228,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/.well-known/oauth-protected-resource': {
+      id: '/.well-known/oauth-protected-resource'
+      path: '/.well-known/oauth-protected-resource'
+      fullPath: '/.well-known/oauth-protected-resource'
+      preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.mcp/list-tools': {
+      id: '/.mcp/list-tools'
+      path: '/.mcp/list-tools'
+      fullPath: '/.mcp/list-tools'
+      preLoaderRoute: typeof Char91DotmcpChar93ListToolsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/.mcp/invoke-tool/$tool': {
+      id: '/.mcp/invoke-tool/$tool'
+      path: '/.mcp/invoke-tool/$tool'
+      fullPath: '/.mcp/invoke-tool/$tool'
+      preLoaderRoute: typeof Char91DotmcpChar93InvokeToolToolRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/hooks/refresh-weather': {
       id: '/api/public/hooks/refresh-weather'
       path: '/api/public/hooks/refresh-weather'
@@ -180,9 +263,14 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthRoute: AuthRoute,
   LearnMoreRoute: LearnMoreRoute,
+  McpRoute: McpRoute,
   MyDataRoute: MyDataRoute,
   MyDiaryRoute: MyDiaryRoute,
   SurveyRoute: SurveyRoute,
+  Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
+  Char91DotwellKnownChar93OauthProtectedResourceRoute:
+    Char91DotwellKnownChar93OauthProtectedResourceRoute,
+  Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
   ApiPublicHooksRefreshWeatherRoute: ApiPublicHooksRefreshWeatherRoute,
 }
 export const routeTree = rootRouteImport
