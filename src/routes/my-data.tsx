@@ -40,6 +40,8 @@ function MyData() {
   const [authChecked, setAuthChecked] = useState(false);
   const [authed, setAuthed] = useState(false);
   const [lastRealtimeAt, setLastRealtimeAt] = useState<string | null>(null);
+  const [realtimeStatus, setRealtimeStatus] = useState<"connecting" | "live" | "error">("connecting");
+  const [rtReconnectNonce, setRtReconnectNonce] = useState(0);
 
 
   useEffect(() => {
@@ -67,8 +69,9 @@ function MyData() {
   // so the dashboard stays in sync with the survey without a manual reload.
   useEffect(() => {
     if (!authed) return;
+    setRealtimeStatus("connecting");
     const channel = supabase
-      .channel("survey_responses_dashboard")
+      .channel(`survey_responses_dashboard_${rtReconnectNonce}`)
       .on(
         "postgres_changes",
         { event: "INSERT", schema: "public", table: "survey_responses" },
@@ -77,11 +80,18 @@ function MyData() {
           queryClient.invalidateQueries({ queryKey: ["admin-responses"] });
         },
       )
-      .subscribe();
+      .subscribe((status) => {
+        if (status === "SUBSCRIBED") setRealtimeStatus("live");
+        else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
+          setRealtimeStatus("error");
+        }
+      });
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [authed, queryClient]);
+  }, [authed, queryClient, rtReconnectNonce]);
+
+  const reconnectRealtime = () => setRtReconnectNonce((n) => n + 1);
 
 
   const exportMutation = useMutation({
