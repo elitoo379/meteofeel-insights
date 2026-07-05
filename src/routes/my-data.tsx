@@ -238,12 +238,76 @@ function MyData() {
         <Stat label={t("with_email")} value={`${withEmail}/${total || 0}`} />
       </div>
 
-      <SymptomMeansChart data={filtered} lang={lang} t={t} />
+      <SymptomMeansChart
+        data={filtered}
+        lang={lang}
+        t={t}
+        loading={responsesQuery.isLoading}
+        error={responsesQuery.error as Error | null}
+        onRetry={() => responsesQuery.refetch()}
+      />
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
-        <ResponsesOverTimeChart data={filtered} lang={lang} t={t} />
-        <AgeDistributionChart data={filtered} lang={lang} t={t} />
+        <ResponsesOverTimeChart
+          data={filtered}
+          lang={lang}
+          t={t}
+          loading={responsesQuery.isLoading}
+          error={responsesQuery.error as Error | null}
+          onRetry={() => responsesQuery.refetch()}
+        />
+        <AgeDistributionChart
+          data={filtered}
+          lang={lang}
+          t={t}
+          loading={responsesQuery.isLoading}
+          error={responsesQuery.error as Error | null}
+          onRetry={() => responsesQuery.refetch()}
+        />
       </div>
     </section>
+  );
+}
+
+function LiveStatusChip({
+  status, lastRealtimeAt, lang, t, onReconnect,
+}: {
+  status: "connecting" | "live" | "error";
+  lastRealtimeAt: string | null;
+  lang: "bg" | "en";
+  t: (k: any) => string;
+  onReconnect: () => void;
+}) {
+  const tone =
+    status === "live" ? "text-norm"
+    : status === "error" ? "text-anomaly"
+    : "text-muted-foreground";
+  const Icon = status === "error" ? WifiOff : Activity;
+  const spin = status === "connecting" ? "animate-pulse" : "";
+  const label =
+    status === "connecting" ? t("live_connecting")
+    : status === "error" ? t("live_error")
+    : lastRealtimeAt
+      ? `${t("last_live_update")}: ${relative(lastRealtimeAt, lang)}`
+      : t("waiting_live_update");
+  return (
+    <div
+      className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-sm text-muted-foreground"
+      title={lastRealtimeAt ? fmtLocal(lastRealtimeAt, lang) : undefined}
+      role="status"
+      aria-live="polite"
+    >
+      <Icon className={`h-4 w-4 ${tone} ${spin}`} aria-hidden="true" />
+      <span>{label}</span>
+      {status === "error" && (
+        <button
+          type="button"
+          onClick={onReconnect}
+          className="ml-1 rounded-full border border-border/70 px-2 py-0.5 text-xs font-medium text-foreground hover:bg-accent"
+        >
+          {t("live_reconnect")}
+        </button>
+      )}
+    </div>
   );
 }
 
