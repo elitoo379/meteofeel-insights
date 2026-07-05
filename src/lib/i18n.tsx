@@ -122,8 +122,15 @@ export const STRINGS = {
   legend_wellbeing: { bg: "Добро самочувствие (> +2)", en: "Good wellbeing (> +2)" },
   filters_region_label: { bg: "Филтри за отговорите", en: "Response filters" },
   chart_no_data: { bg: "Няма данни за избраните филтри.", en: "No data for the selected filters." },
+  chart_loading: { bg: "Зареждане на графиката…", en: "Loading chart…" },
+  chart_error: { bg: "Неуспешно зареждане на данните.", en: "Failed to load data." },
+  chart_retry: { bg: "Опитай отново", en: "Retry" },
+  chart_refreshing: { bg: "Обновяване…", en: "Refreshing…" },
   last_live_update: { bg: "Последен нов отговор", en: "Latest new response" },
   waiting_live_update: { bg: "Очакване на нови отговори", en: "Waiting for live responses" },
+  live_connecting: { bg: "Свързване с live канала…", en: "Connecting to live updates…" },
+  live_error: { bg: "Няма връзка на живо", en: "Live updates disconnected" },
+  live_reconnect: { bg: "Свържи отново", en: "Reconnect" },
 
 
 
