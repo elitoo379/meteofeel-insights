@@ -13,7 +13,7 @@ import { WeatherPanel } from "@/components/weather-panel";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
-import { Activity, AlertTriangle, CheckCircle2, Clock, Download, Loader2, RefreshCw, ShieldAlert } from "lucide-react";
+import { Activity, AlertTriangle, CheckCircle2, Clock, Download, Loader2, RefreshCw, ShieldAlert, WifiOff } from "lucide-react";
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid,
   ReferenceArea, ReferenceLine, LineChart, Line, Legend, Cell,
@@ -40,6 +40,8 @@ function MyData() {
   const [authChecked, setAuthChecked] = useState(false);
   const [authed, setAuthed] = useState(false);
   const [lastRealtimeAt, setLastRealtimeAt] = useState<string | null>(null);
+  const [realtimeStatus, setRealtimeStatus] = useState<"connecting" | "live" | "error">("connecting");
+  const [rtReconnectNonce, setRtReconnectNonce] = useState(0);
 
 
   useEffect(() => {
@@ -67,8 +69,9 @@ function MyData() {
   // so the dashboard stays in sync with the survey without a manual reload.
   useEffect(() => {
     if (!authed) return;
+    setRealtimeStatus("connecting");
     const channel = supabase
-      .channel("survey_responses_dashboard")
+      .channel(`survey_responses_dashboard_${rtReconnectNonce}`)
       .on(
         "postgres_changes",
         { event: "INSERT", schema: "public", table: "survey_responses" },
@@ -77,11 +80,18 @@ function MyData() {
           queryClient.invalidateQueries({ queryKey: ["admin-responses"] });
         },
       )
-      .subscribe();
+      .subscribe((status) => {
+        if (status === "SUBSCRIBED") setRealtimeStatus("live");
+        else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
+          setRealtimeStatus("error");
+        }
+      });
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [authed, queryClient]);
+  }, [authed, queryClient, rtReconnectNonce]);
+
+  const reconnectRealtime = () => setRtReconnectNonce((n) => n + 1);
 
 
   const exportMutation = useMutation({
@@ -135,15 +145,13 @@ function MyData() {
       <header className="mb-6 space-y-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <h1 className="font-display text-3xl font-bold sm:text-4xl">{t("dashboard_title")}</h1>
-          <div
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-sm text-muted-foreground"
-            title={lastRealtimeAt ? fmtLocal(lastRealtimeAt, lang) : undefined}
-          >
-            <Activity className="h-4 w-4 text-norm" aria-hidden="true" />
-            <span>
-              {t("last_live_update")}: {lastRealtimeAt ? relative(lastRealtimeAt, lang) : t("waiting_live_update")}
-            </span>
-          </div>
+          <LiveStatusChip
+            status={realtimeStatus}
+            lastRealtimeAt={lastRealtimeAt}
+            lang={lang}
+            t={t}
+            onReconnect={reconnectRealtime}
+          />
         </div>
         <WeatherPanel />
       </header>
@@ -230,12 +238,76 @@ function MyData() {
         <Stat label={t("with_email")} value={`${withEmail}/${total || 0}`} />
       </div>
 
-      <SymptomMeansChart data={filtered} lang={lang} t={t} />
+      <SymptomMeansChart
+        data={filtered}
+        lang={lang}
+        t={t}
+        loading={responsesQuery.isLoading}
+        error={responsesQuery.error as Error | null}
+        onRetry={() => responsesQuery.refetch()}
+      />
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
-        <ResponsesOverTimeChart data={filtered} lang={lang} t={t} />
-        <AgeDistributionChart data={filtered} lang={lang} t={t} />
+        <ResponsesOverTimeChart
+          data={filtered}
+          lang={lang}
+          t={t}
+          loading={responsesQuery.isLoading}
+          error={responsesQuery.error as Error | null}
+          onRetry={() => responsesQuery.refetch()}
+        />
+        <AgeDistributionChart
+          data={filtered}
+          lang={lang}
+          t={t}
+          loading={responsesQuery.isLoading}
+          error={responsesQuery.error as Error | null}
+          onRetry={() => responsesQuery.refetch()}
+        />
       </div>
     </section>
+  );
+}
+
+function LiveStatusChip({
+  status, lastRealtimeAt, lang, t, onReconnect,
+}: {
+  status: "connecting" | "live" | "error";
+  lastRealtimeAt: string | null;
+  lang: "bg" | "en";
+  t: (k: any) => string;
+  onReconnect: () => void;
+}) {
+  const tone =
+    status === "live" ? "text-norm"
+    : status === "error" ? "text-anomaly"
+    : "text-muted-foreground";
+  const Icon = status === "error" ? WifiOff : Activity;
+  const spin = status === "connecting" ? "animate-pulse" : "";
+  const label =
+    status === "connecting" ? t("live_connecting")
+    : status === "error" ? t("live_error")
+    : lastRealtimeAt
+      ? `${t("last_live_update")}: ${relative(lastRealtimeAt, lang)}`
+      : t("waiting_live_update");
+  return (
+    <div
+      className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-sm text-muted-foreground"
+      title={lastRealtimeAt ? fmtLocal(lastRealtimeAt, lang) : undefined}
+      role="status"
+      aria-live="polite"
+    >
+      <Icon className={`h-4 w-4 ${tone} ${spin}`} aria-hidden="true" />
+      <span>{label}</span>
+      {status === "error" && (
+        <button
+          type="button"
+          onClick={onReconnect}
+          className="ml-1 rounded-full border border-border/70 px-2 py-0.5 text-xs font-medium text-foreground hover:bg-accent"
+        >
+          {t("live_reconnect")}
+        </button>
+      )}
+    </div>
   );
 }
 
@@ -342,13 +414,16 @@ function Stat({ label, value, unit }: { label: string; value: string; unit?: str
 }
 
 function ChartCard({
-  title, hint, children, ariaLabel, empty,
+  title, hint, children, ariaLabel, empty, loading, error, onRetry,
 }: {
   title: string;
   hint?: string;
   children: React.ReactNode;
   ariaLabel?: string;
   empty?: boolean;
+  loading?: boolean;
+  error?: Error | null;
+  onRetry?: () => void;
 }) {
   const { t } = useI18n();
   return (
@@ -362,7 +437,31 @@ function ChartCard({
         {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
       </figcaption>
       <div className="h-[340px] w-full" role="img" aria-label={ariaLabel ?? title}>
-        {empty ? (
+        {loading ? (
+          <div
+            className="flex h-full flex-col items-center justify-center gap-2 text-sm text-muted-foreground"
+            aria-live="polite"
+            aria-busy="true"
+          >
+            <Loader2 className="h-6 w-6 animate-spin text-primary" aria-hidden="true" />
+            <span>{t("chart_loading")}</span>
+          </div>
+        ) : error ? (
+          <div
+            role="alert"
+            className="flex h-full flex-col items-center justify-center gap-3 px-4 text-center text-sm"
+          >
+            <AlertTriangle className="h-6 w-6 text-anomaly" aria-hidden="true" />
+            <div className="text-foreground">{t("chart_error")}</div>
+            <p className="max-w-sm text-xs text-muted-foreground break-words">{error.message}</p>
+            {onRetry && (
+              <Button size="sm" variant="outline" onClick={onRetry} className="gap-1.5">
+                <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                {t("chart_retry")}
+              </Button>
+            )}
+          </div>
+        ) : empty ? (
           <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
             {t("chart_no_data")}
           </div>
@@ -381,7 +480,7 @@ const tooltipStyle = {
   fontSize: 12,
 };
 
-function SymptomMeansChart({ data, lang, t }: { data: AdminResponse[]; lang: "bg" | "en"; t: (k: any) => string }) {
+function SymptomMeansChart({ data, lang, t, loading, error, onRetry }: { data: AdminResponse[]; lang: "bg" | "en"; t: (k: any) => string; loading?: boolean; error?: Error | null; onRetry?: () => void }) {
   const chartData = QUESTIONS.map((q) => {
     const vals = data.map((r) => Number(r.answers?.[q.key] ?? 0));
     const n = vals.length;
@@ -401,7 +500,7 @@ function SymptomMeansChart({ data, lang, t }: { data: AdminResponse[]; lang: "bg
   const nLabel = lang === "bg" ? "n" : "n";
   const unit = lang === "bg" ? "т." : "pts";
   return (
-    <ChartCard title={t("chart_means")} hint={t("chart_means_hint")} empty={empty}>
+    <ChartCard title={t("chart_means")} hint={t("chart_means_hint")} empty={empty} loading={loading} error={error} onRetry={onRetry}>
       <ResponsiveContainer>
         <BarChart data={chartData} layout="vertical" margin={{ left: 24, right: 30, top: 8, bottom: 36 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
@@ -465,7 +564,7 @@ function SymptomMeansChart({ data, lang, t }: { data: AdminResponse[]; lang: "bg
   );
 }
 
-function ResponsesOverTimeChart({ data, lang, t }: { data: AdminResponse[]; lang: "bg" | "en"; t: (k: any) => string }) {
+function ResponsesOverTimeChart({ data, lang, t, loading, error, onRetry }: { data: AdminResponse[]; lang: "bg" | "en"; t: (k: any) => string; loading?: boolean; error?: Error | null; onRetry?: () => void }) {
   const map = new Map<string, number>();
   for (const r of data) {
     const d = new Date(r.created_at).toISOString().slice(0, 10);
@@ -485,6 +584,9 @@ function ResponsesOverTimeChart({ data, lang, t }: { data: AdminResponse[]; lang
       title={t("chart_responses_over_time")}
       hint={lang === "bg" ? "Брой попълнени анкети на ден." : "Number of submitted responses per day."}
       empty={empty}
+      loading={loading}
+      error={error}
+      onRetry={onRetry}
     >
       <ResponsiveContainer>
         <LineChart data={chart} margin={{ left: 8, right: 16, top: 8, bottom: 36 }}>
@@ -536,7 +638,7 @@ function ResponsesOverTimeChart({ data, lang, t }: { data: AdminResponse[]; lang
   );
 }
 
-function AgeDistributionChart({ data, lang, t }: { data: AdminResponse[]; lang: "bg" | "en"; t: (k: any) => string }) {
+function AgeDistributionChart({ data, lang, t, loading, error, onRetry }: { data: AdminResponse[]; lang: "bg" | "en"; t: (k: any) => string; loading?: boolean; error?: Error | null; onRetry?: () => void }) {
   const buckets = ["<18", "18–24", "25–34", "35–44", "45–54", "55–64", "65+"];
   const counts = Object.fromEntries(buckets.map((b) => [b, 0])) as Record<string, number>;
   for (const r of data) {
@@ -557,6 +659,9 @@ function AgeDistributionChart({ data, lang, t }: { data: AdminResponse[]; lang: 
       title={t("chart_distribution")}
       hint={lang === "bg" ? "Възрастови групи (години)." : "Age groups (years)."}
       empty={empty}
+      loading={loading}
+      error={error}
+      onRetry={onRetry}
     >
       <ResponsiveContainer>
         <BarChart data={chart} margin={{ left: 8, right: 16, top: 8, bottom: 36 }}>
