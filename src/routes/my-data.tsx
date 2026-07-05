@@ -145,15 +145,13 @@ function MyData() {
       <header className="mb-6 space-y-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <h1 className="font-display text-3xl font-bold sm:text-4xl">{t("dashboard_title")}</h1>
-          <div
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-sm text-muted-foreground"
-            title={lastRealtimeAt ? fmtLocal(lastRealtimeAt, lang) : undefined}
-          >
-            <Activity className="h-4 w-4 text-norm" aria-hidden="true" />
-            <span>
-              {t("last_live_update")}: {lastRealtimeAt ? relative(lastRealtimeAt, lang) : t("waiting_live_update")}
-            </span>
-          </div>
+          <LiveStatusChip
+            status={realtimeStatus}
+            lastRealtimeAt={lastRealtimeAt}
+            lang={lang}
+            t={t}
+            onReconnect={reconnectRealtime}
+          />
         </div>
         <WeatherPanel />
       </header>
