@@ -480,7 +480,7 @@ const tooltipStyle = {
   fontSize: 12,
 };
 
-function SymptomMeansChart({ data, lang, t }: { data: AdminResponse[]; lang: "bg" | "en"; t: (k: any) => string }) {
+function SymptomMeansChart({ data, lang, t, loading, error, onRetry }: { data: AdminResponse[]; lang: "bg" | "en"; t: (k: any) => string; loading?: boolean; error?: Error | null; onRetry?: () => void }) {
   const chartData = QUESTIONS.map((q) => {
     const vals = data.map((r) => Number(r.answers?.[q.key] ?? 0));
     const n = vals.length;
@@ -500,7 +500,7 @@ function SymptomMeansChart({ data, lang, t }: { data: AdminResponse[]; lang: "bg
   const nLabel = lang === "bg" ? "n" : "n";
   const unit = lang === "bg" ? "т." : "pts";
   return (
-    <ChartCard title={t("chart_means")} hint={t("chart_means_hint")} empty={empty}>
+    <ChartCard title={t("chart_means")} hint={t("chart_means_hint")} empty={empty} loading={loading} error={error} onRetry={onRetry}>
       <ResponsiveContainer>
         <BarChart data={chartData} layout="vertical" margin={{ left: 24, right: 30, top: 8, bottom: 36 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
@@ -564,7 +564,7 @@ function SymptomMeansChart({ data, lang, t }: { data: AdminResponse[]; lang: "bg
   );
 }
 
-function ResponsesOverTimeChart({ data, lang, t }: { data: AdminResponse[]; lang: "bg" | "en"; t: (k: any) => string }) {
+function ResponsesOverTimeChart({ data, lang, t, loading, error, onRetry }: { data: AdminResponse[]; lang: "bg" | "en"; t: (k: any) => string; loading?: boolean; error?: Error | null; onRetry?: () => void }) {
   const map = new Map<string, number>();
   for (const r of data) {
     const d = new Date(r.created_at).toISOString().slice(0, 10);
@@ -584,6 +584,9 @@ function ResponsesOverTimeChart({ data, lang, t }: { data: AdminResponse[]; lang
       title={t("chart_responses_over_time")}
       hint={lang === "bg" ? "Брой попълнени анкети на ден." : "Number of submitted responses per day."}
       empty={empty}
+      loading={loading}
+      error={error}
+      onRetry={onRetry}
     >
       <ResponsiveContainer>
         <LineChart data={chart} margin={{ left: 8, right: 16, top: 8, bottom: 36 }}>
@@ -635,7 +638,7 @@ function ResponsesOverTimeChart({ data, lang, t }: { data: AdminResponse[]; lang
   );
 }
 
-function AgeDistributionChart({ data, lang, t }: { data: AdminResponse[]; lang: "bg" | "en"; t: (k: any) => string }) {
+function AgeDistributionChart({ data, lang, t, loading, error, onRetry }: { data: AdminResponse[]; lang: "bg" | "en"; t: (k: any) => string; loading?: boolean; error?: Error | null; onRetry?: () => void }) {
   const buckets = ["<18", "18–24", "25–34", "35–44", "45–54", "55–64", "65+"];
   const counts = Object.fromEntries(buckets.map((b) => [b, 0])) as Record<string, number>;
   for (const r of data) {
@@ -656,6 +659,9 @@ function AgeDistributionChart({ data, lang, t }: { data: AdminResponse[]; lang: 
       title={t("chart_distribution")}
       hint={lang === "bg" ? "Възрастови групи (години)." : "Age groups (years)."}
       empty={empty}
+      loading={loading}
+      error={error}
+      onRetry={onRetry}
     >
       <ResponsiveContainer>
         <BarChart data={chart} margin={{ left: 8, right: 16, top: 8, bottom: 36 }}>
