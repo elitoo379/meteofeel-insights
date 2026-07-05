@@ -414,13 +414,16 @@ function Stat({ label, value, unit }: { label: string; value: string; unit?: str
 }
 
 function ChartCard({
-  title, hint, children, ariaLabel, empty,
+  title, hint, children, ariaLabel, empty, loading, error, onRetry,
 }: {
   title: string;
   hint?: string;
   children: React.ReactNode;
   ariaLabel?: string;
   empty?: boolean;
+  loading?: boolean;
+  error?: Error | null;
+  onRetry?: () => void;
 }) {
   const { t } = useI18n();
   return (
@@ -434,7 +437,31 @@ function ChartCard({
         {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
       </figcaption>
       <div className="h-[340px] w-full" role="img" aria-label={ariaLabel ?? title}>
-        {empty ? (
+        {loading ? (
+          <div
+            className="flex h-full flex-col items-center justify-center gap-2 text-sm text-muted-foreground"
+            aria-live="polite"
+            aria-busy="true"
+          >
+            <Loader2 className="h-6 w-6 animate-spin text-primary" aria-hidden="true" />
+            <span>{t("chart_loading")}</span>
+          </div>
+        ) : error ? (
+          <div
+            role="alert"
+            className="flex h-full flex-col items-center justify-center gap-3 px-4 text-center text-sm"
+          >
+            <AlertTriangle className="h-6 w-6 text-anomaly" aria-hidden="true" />
+            <div className="text-foreground">{t("chart_error")}</div>
+            <p className="max-w-sm text-xs text-muted-foreground break-words">{error.message}</p>
+            {onRetry && (
+              <Button size="sm" variant="outline" onClick={onRetry} className="gap-1.5">
+                <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+                {t("chart_retry")}
+              </Button>
+            )}
+          </div>
+        ) : empty ? (
           <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
             {t("chart_no_data")}
           </div>
