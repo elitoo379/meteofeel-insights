@@ -20,8 +20,10 @@ export type Database = {
           answers: Json
           created_at: string
           email: string | null
+          email_opt_in: boolean
           id: string
           language: string
+          reminder_completed_on: string | null
           sex: Database["public"]["Enums"]["sex_option"]
           user_agent: string | null
           user_id: string | null
@@ -31,8 +33,10 @@ export type Database = {
           answers: Json
           created_at?: string
           email?: string | null
+          email_opt_in?: boolean
           id?: string
           language?: string
+          reminder_completed_on?: string | null
           sex: Database["public"]["Enums"]["sex_option"]
           user_agent?: string | null
           user_id?: string | null
@@ -42,8 +46,10 @@ export type Database = {
           answers?: Json
           created_at?: string
           email?: string | null
+          email_opt_in?: boolean
           id?: string
           language?: string
+          reminder_completed_on?: string | null
           sex?: Database["public"]["Enums"]["sex_option"]
           user_agent?: string | null
           user_id?: string | null
