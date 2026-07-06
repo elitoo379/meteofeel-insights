@@ -13,7 +13,12 @@ import { WeatherPanel } from "@/components/weather-panel";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
-import { Activity, AlertTriangle, CheckCircle2, Clock, Download, Loader2, RefreshCw, ShieldAlert, WifiOff } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import {
+  DropdownMenu, DropdownMenuTrigger, DropdownMenuContent,
+  DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator,
+} from "@/components/ui/dropdown-menu";
+import { Activity, AlertTriangle, CalendarRange, CheckCircle2, ChevronDown, Clock, Download, Filter, Loader2, RefreshCw, ShieldAlert, WifiOff } from "lucide-react";
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid,
   ReferenceArea, ReferenceLine, LineChart, Line, Legend, Cell,
