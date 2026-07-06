@@ -96,7 +96,7 @@ function SurveyPage() {
             onClick={() => {
               setDone(false);
               setAnswers(Object.fromEntries(QUESTIONS.map((q) => [q.key, 0])));
-              setSex(""); setAge(""); setEmail("");
+              setSex(""); setAge(""); setEmail(""); setEmailOptIn(false);
             }}
           >
             {t("submit_another")}
