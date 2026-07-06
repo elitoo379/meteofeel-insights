@@ -114,14 +114,17 @@ function MyData() {
   const reconnectRealtime = () => setRtReconnectNonce((n) => n + 1);
 
 
+  type ExportArgs = Parameters<typeof exportResponsesCsv>[0] extends { data: infer D } ? D : never;
+
   const exportMutation = useMutation({
-    mutationFn: () => exportResponsesCsv({ data: {} }),
+    mutationFn: (args: ExportArgs) => exportResponsesCsv({ data: args }),
     onSuccess: (res) => {
       const blob = new Blob([res.csv], { type: "text/csv;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url; a.download = res.filename; a.click();
       URL.revokeObjectURL(url);
+      toast.success(`${t("export_success")} ${res.rowCount}`);
     },
     onError: (e) => toast.error((e as Error).message),
   });
@@ -129,6 +132,38 @@ function MyData() {
   const [period, setPeriod] = useState<Period>("30");
   const [sexFilter, setSexFilter] = useState<SexFilter>("all");
   const [ageFilter, setAgeFilter] = useState<AgeFilter>("all");
+  const [rangeStart, setRangeStart] = useState<string>("");
+  const [rangeEnd, setRangeEnd] = useState<string>("");
+
+  // Build a filter payload matching the current dashboard filters,
+  // so "Current filters" export mirrors what the user actually sees.
+  const currentFilterPayload = (): ExportArgs => {
+    const payload: ExportArgs = {};
+    if (period !== "all") {
+      const cutoff = new Date(Date.now() - Number(period) * 86400000);
+      payload.startDate = cutoff.toISOString();
+    }
+    if (sexFilter !== "all") payload.sex = sexFilter;
+    Object.assign(payload, ageBucketRange(ageFilter));
+    return payload;
+  };
+
+  const exportAll = () => exportMutation.mutate({});
+  const exportFiltered = () => exportMutation.mutate(currentFilterPayload());
+  const exportRange = () => {
+    if (!rangeStart && !rangeEnd) {
+      toast.error(t("export_range"));
+      return;
+    }
+    if (rangeStart && rangeEnd && rangeStart > rangeEnd) {
+      toast.error(t("export_range"));
+      return;
+    }
+    exportMutation.mutate({
+      ...(rangeStart ? { startDate: rangeStart } : {}),
+      ...(rangeEnd ? { endDate: rangeEnd } : {}),
+    });
+  };
 
   const filtered = useMemo(() => {
     const all = responsesQuery.data ?? [];
