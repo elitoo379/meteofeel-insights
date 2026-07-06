@@ -49,7 +49,9 @@ function SurveyPage() {
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const parsed = schema.safeParse({ sex, age, email });
+    // Only validate the email if the user explicitly opted in; otherwise it's ignored.
+    const emailForValidation = emailOptIn ? email : "";
+    const parsed = schema.safeParse({ sex, age, email: emailForValidation });
     if (!parsed.success) {
       toast.error(parsed.error.issues[0]?.message ?? "Invalid input");
       return;
@@ -57,10 +59,15 @@ function SurveyPage() {
     setSubmitting(true);
     const { data: sess } = await supabase.auth.getSession();
     const uid = sess.session?.user?.id ?? null;
+    const storedEmail = emailOptIn && parsed.data.email !== "" ? parsed.data.email : null;
+    // Sofia-local "today" so the reminder cutoff matches the survey day the respondent lives in.
+    const sofiaToday = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Sofia" });
     const { error } = await supabase.from("survey_responses").insert({
       sex: parsed.data.sex,
       age: parsed.data.age,
-      email: parsed.data.email === "" ? null : parsed.data.email,
+      email: storedEmail,
+      email_opt_in: storedEmail !== null,
+      reminder_completed_on: sofiaToday,
       answers,
       language: lang,
       user_agent: typeof navigator !== "undefined" ? navigator.userAgent.slice(0, 200) : null,
