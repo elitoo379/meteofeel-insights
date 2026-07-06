@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Checkbox } from "@/components/ui/checkbox";
 import { CheckCircle2, Send } from "lucide-react";
 
 
@@ -36,6 +37,7 @@ function SurveyPage() {
   const [sex, setSex] = useState<Sex | "">("");
   const [age, setAge] = useState<string>("");
   const [email, setEmail] = useState<string>("");
+  const [emailOptIn, setEmailOptIn] = useState<boolean>(false);
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
 
@@ -47,7 +49,9 @@ function SurveyPage() {
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const parsed = schema.safeParse({ sex, age, email });
+    // Only validate the email if the user explicitly opted in; otherwise it's ignored.
+    const emailForValidation = emailOptIn ? email : "";
+    const parsed = schema.safeParse({ sex, age, email: emailForValidation });
     if (!parsed.success) {
       toast.error(parsed.error.issues[0]?.message ?? "Invalid input");
       return;
@@ -55,10 +59,15 @@ function SurveyPage() {
     setSubmitting(true);
     const { data: sess } = await supabase.auth.getSession();
     const uid = sess.session?.user?.id ?? null;
+    const storedEmail = emailOptIn && parsed.data.email !== "" ? parsed.data.email : null;
+    // Sofia-local "today" so the reminder cutoff matches the survey day the respondent lives in.
+    const sofiaToday = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Sofia" });
     const { error } = await supabase.from("survey_responses").insert({
       sex: parsed.data.sex,
       age: parsed.data.age,
-      email: parsed.data.email === "" ? null : parsed.data.email,
+      email: storedEmail,
+      email_opt_in: storedEmail !== null,
+      reminder_completed_on: sofiaToday,
       answers,
       language: lang,
       user_agent: typeof navigator !== "undefined" ? navigator.userAgent.slice(0, 200) : null,
@@ -87,7 +96,7 @@ function SurveyPage() {
             onClick={() => {
               setDone(false);
               setAnswers(Object.fromEntries(QUESTIONS.map((q) => [q.key, 0])));
-              setSex(""); setAge(""); setEmail("");
+              setSex(""); setAge(""); setEmail(""); setEmailOptIn(false);
             }}
           >
             {t("submit_another")}
@@ -181,8 +190,31 @@ function SurveyPage() {
               </div>
               <div>
                 <Label htmlFor="email">{t("field_email")}</Label>
-                <Input id="email" type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
-                <p className="mt-1 text-[11px] text-muted-foreground">{t("field_email_hint")}</p>
+                <Input
+                  id="email"
+                  type="email"
+                  placeholder="you@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  disabled={!emailOptIn}
+                  aria-describedby="email-hint"
+                />
+                <div className="mt-2 flex items-start gap-2">
+                  <Checkbox
+                    id="email-opt-in"
+                    checked={emailOptIn}
+                    onCheckedChange={(v) => {
+                      const next = v === true;
+                      setEmailOptIn(next);
+                      if (!next) setEmail("");
+                    }}
+                    className="mt-0.5"
+                  />
+                  <Label htmlFor="email-opt-in" className="text-xs font-normal leading-snug cursor-pointer">
+                    {t("reminder_optin_label")}
+                  </Label>
+                </div>
+                <p id="email-hint" className="mt-1 text-[11px] text-muted-foreground">{t("field_email_hint")}</p>
               </div>
             </div>
           </div>
