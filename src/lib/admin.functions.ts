@@ -58,6 +58,7 @@ export const exportResponsesCsv = createServerFn({ method: "POST" })
     const header = [
       "id","created_at","language","sex","age","email",
       ...symptomKeys,
+      "answers_json",
     ];
     const lines = [header.join(",")];
     for (const r of rows) {
@@ -70,6 +71,7 @@ export const exportResponsesCsv = createServerFn({ method: "POST" })
         String(r.age),
         csvEscape(r.email ?? ""),
         ...symptomKeys.map((k) => (ans[k] !== undefined ? String(ans[k]) : "")),
+        csvEscape(JSON.stringify(ans)),
       ];
       lines.push(cells.join(","));
     }
