@@ -281,14 +281,84 @@ function MyData() {
           </Select>
         </div>
         <div className="ml-auto">
-          <Button
-            onClick={() => exportMutation.mutate()}
-            disabled={exportMutation.isPending}
-            className="gap-2"
-            aria-label={t("export_csv")}
-          >
-            <Download className="h-4 w-4" aria-hidden="true" /> {t("export_csv")}
-          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                disabled={exportMutation.isPending}
+                className="gap-2"
+                aria-label={t("export_options")}
+              >
+                {exportMutation.isPending ? (
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                ) : (
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                )}
+                {t("export_csv")}
+                <ChevronDown className="h-4 w-4 opacity-70" aria-hidden="true" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-72">
+              <DropdownMenuLabel>{t("export_options")}</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onSelect={exportAll} className="flex flex-col items-start gap-0.5">
+                <span className="flex items-center gap-2 font-medium">
+                  <Download className="h-4 w-4" aria-hidden="true" /> {t("export_all")}
+                </span>
+                <span className="text-xs text-muted-foreground">{t("export_all_hint")}</span>
+              </DropdownMenuItem>
+              <DropdownMenuItem onSelect={exportFiltered} className="flex flex-col items-start gap-0.5">
+                <span className="flex items-center gap-2 font-medium">
+                  <Filter className="h-4 w-4" aria-hidden="true" /> {t("export_filtered")}
+                </span>
+                <span className="text-xs text-muted-foreground">{t("export_filtered_hint")}</span>
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <div
+                className="px-2 py-2"
+                // Keep the menu open while the user picks dates and hits the range button.
+                onClick={(e) => e.stopPropagation()}
+                onKeyDown={(e) => e.stopPropagation()}
+              >
+                <div className="mb-2 flex items-center gap-2 text-sm font-medium">
+                  <CalendarRange className="h-4 w-4" aria-hidden="true" /> {t("export_range")}
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <Label htmlFor="export-start" className="text-[11px] uppercase tracking-wider text-muted-foreground">
+                      {t("export_range_from")}
+                    </Label>
+                    <Input
+                      id="export-start"
+                      type="date"
+                      value={rangeStart}
+                      max={rangeEnd || undefined}
+                      onChange={(e) => setRangeStart(e.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="export-end" className="text-[11px] uppercase tracking-wider text-muted-foreground">
+                      {t("export_range_to")}
+                    </Label>
+                    <Input
+                      id="export-end"
+                      type="date"
+                      value={rangeEnd}
+                      min={rangeStart || undefined}
+                      onChange={(e) => setRangeEnd(e.target.value)}
+                    />
+                  </div>
+                </div>
+                <Button
+                  size="sm"
+                  className="mt-3 w-full gap-2"
+                  onClick={exportRange}
+                  disabled={exportMutation.isPending || (!rangeStart && !rangeEnd)}
+                >
+                  <Download className="h-4 w-4" aria-hidden="true" /> {t("export_range_apply")}
+                </Button>
+              </div>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </div>
 
