@@ -36,18 +36,42 @@ export const listResponses = createServerFn({ method: "GET" })
     return (data ?? []) as AdminResponse[];
   });
 
+const exportFiltersSchema = z.object({
+  // ISO date (YYYY-MM-DD) or full timestamp; both inclusive
+  startDate: z.string().min(1).max(40).optional(),
+  endDate: z.string().min(1).max(40).optional(),
+  sex: z.enum(["male", "female", "prefer_not_to_say"]).optional(),
+  minAge: z.number().int().min(1).max(120).optional(),
+  maxAge: z.number().int().min(1).max(120).optional(),
+});
+
 export const exportResponsesCsv = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) =>
-    z.object({}).parse(input ?? {}),
+    exportFiltersSchema.parse(input ?? {}),
   )
-  .handler(async ({ context }) => {
+  .handler(async ({ context, data: filters }) => {
     const { supabase, userId } = context;
     await assertAdmin(supabase, userId);
-    const { data, error } = await supabase
+
+    let q = supabase
       .from("survey_responses")
       .select("id,email,sex,age,answers,language,created_at")
       .order("created_at", { ascending: false });
+
+    if (filters.startDate) q = q.gte("created_at", filters.startDate);
+    if (filters.endDate) {
+      // If endDate is a plain date, extend to end-of-day so the range is inclusive.
+      const end = /^\d{4}-\d{2}-\d{2}$/.test(filters.endDate)
+        ? `${filters.endDate}T23:59:59.999Z`
+        : filters.endDate;
+      q = q.lte("created_at", end);
+    }
+    if (filters.sex) q = q.eq("sex", filters.sex);
+    if (filters.minAge !== undefined) q = q.gte("age", filters.minAge);
+    if (filters.maxAge !== undefined) q = q.lte("age", filters.maxAge);
+
+    const { data, error } = await q;
     if (error) throw new Error(error.message);
 
     const rows = (data ?? []) as AdminResponse[];
@@ -75,7 +99,15 @@ export const exportResponsesCsv = createServerFn({ method: "POST" })
       ];
       lines.push(cells.join(","));
     }
-    return { csv: lines.join("\n"), filename: `meteopulse-${new Date().toISOString().slice(0,10)}.csv` };
+    // Filename hints at scope so users can tell exports apart.
+    const scope = filters.startDate || filters.endDate || filters.sex || filters.minAge || filters.maxAge
+      ? "filtered"
+      : "all";
+    return {
+      csv: lines.join("\n"),
+      filename: `meteopulse-${scope}-${new Date().toISOString().slice(0,10)}.csv`,
+      rowCount: rows.length,
+    };
   });
 
 function csvEscape(s: string): string {

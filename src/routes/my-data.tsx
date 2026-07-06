@@ -13,7 +13,12 @@ import { WeatherPanel } from "@/components/weather-panel";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
-import { Activity, AlertTriangle, CheckCircle2, Clock, Download, Loader2, RefreshCw, ShieldAlert, WifiOff } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import {
+  DropdownMenu, DropdownMenuTrigger, DropdownMenuContent,
+  DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator,
+} from "@/components/ui/dropdown-menu";
+import { Activity, AlertTriangle, CalendarRange, CheckCircle2, ChevronDown, Clock, Download, Filter, Loader2, RefreshCw, ShieldAlert, WifiOff } from "lucide-react";
 import {
   BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid,
   ReferenceArea, ReferenceLine, LineChart, Line, Legend, Cell,
@@ -31,6 +36,21 @@ type AgeFilter = "all" | "<18" | "18-24" | "25-34" | "35-44" | "45-54" | "55-64"
 
 function ageBucket(a: number): Exclude<AgeFilter, "all"> {
   return a < 18 ? "<18" : a < 25 ? "18-24" : a < 35 ? "25-34" : a < 45 ? "35-44" : a < 55 ? "45-54" : a < 65 ? "55-64" : "65+";
+}
+
+// Map an AgeFilter bucket to the equivalent inclusive [minAge, maxAge] range,
+// so the server can filter without knowing the UI bucket labels.
+function ageBucketRange(b: AgeFilter): { minAge?: number; maxAge?: number } {
+  switch (b) {
+    case "all": return {};
+    case "<18": return { minAge: 1, maxAge: 17 };
+    case "18-24": return { minAge: 18, maxAge: 24 };
+    case "25-34": return { minAge: 25, maxAge: 34 };
+    case "35-44": return { minAge: 35, maxAge: 44 };
+    case "45-54": return { minAge: 45, maxAge: 54 };
+    case "55-64": return { minAge: 55, maxAge: 64 };
+    case "65+": return { minAge: 65, maxAge: 120 };
+  }
 }
 
 function MyData() {
@@ -94,14 +114,23 @@ function MyData() {
   const reconnectRealtime = () => setRtReconnectNonce((n) => n + 1);
 
 
+  type ExportArgs = {
+    startDate?: string;
+    endDate?: string;
+    sex?: "male" | "female" | "prefer_not_to_say";
+    minAge?: number;
+    maxAge?: number;
+  };
+
   const exportMutation = useMutation({
-    mutationFn: () => exportResponsesCsv({ data: {} }),
+    mutationFn: (args: ExportArgs) => exportResponsesCsv({ data: args }),
     onSuccess: (res) => {
       const blob = new Blob([res.csv], { type: "text/csv;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url; a.download = res.filename; a.click();
       URL.revokeObjectURL(url);
+      toast.success(`${t("export_success")} ${res.rowCount}`);
     },
     onError: (e) => toast.error((e as Error).message),
   });
@@ -109,6 +138,38 @@ function MyData() {
   const [period, setPeriod] = useState<Period>("30");
   const [sexFilter, setSexFilter] = useState<SexFilter>("all");
   const [ageFilter, setAgeFilter] = useState<AgeFilter>("all");
+  const [rangeStart, setRangeStart] = useState<string>("");
+  const [rangeEnd, setRangeEnd] = useState<string>("");
+
+  // Build a filter payload matching the current dashboard filters,
+  // so "Current filters" export mirrors what the user actually sees.
+  const currentFilterPayload = (): ExportArgs => {
+    const payload: ExportArgs = {};
+    if (period !== "all") {
+      const cutoff = new Date(Date.now() - Number(period) * 86400000);
+      payload.startDate = cutoff.toISOString();
+    }
+    if (sexFilter !== "all") payload.sex = sexFilter;
+    Object.assign(payload, ageBucketRange(ageFilter));
+    return payload;
+  };
+
+  const exportAll = () => exportMutation.mutate({});
+  const exportFiltered = () => exportMutation.mutate(currentFilterPayload());
+  const exportRange = () => {
+    if (!rangeStart && !rangeEnd) {
+      toast.error(t("export_range"));
+      return;
+    }
+    if (rangeStart && rangeEnd && rangeStart > rangeEnd) {
+      toast.error(t("export_range"));
+      return;
+    }
+    exportMutation.mutate({
+      ...(rangeStart ? { startDate: rangeStart } : {}),
+      ...(rangeEnd ? { endDate: rangeEnd } : {}),
+    });
+  };
 
   const filtered = useMemo(() => {
     const all = responsesQuery.data ?? [];
@@ -220,14 +281,84 @@ function MyData() {
           </Select>
         </div>
         <div className="ml-auto">
-          <Button
-            onClick={() => exportMutation.mutate()}
-            disabled={exportMutation.isPending}
-            className="gap-2"
-            aria-label={t("export_csv")}
-          >
-            <Download className="h-4 w-4" aria-hidden="true" /> {t("export_csv")}
-          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                disabled={exportMutation.isPending}
+                className="gap-2"
+                aria-label={t("export_options")}
+              >
+                {exportMutation.isPending ? (
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                ) : (
+                  <Download className="h-4 w-4" aria-hidden="true" />
+                )}
+                {t("export_csv")}
+                <ChevronDown className="h-4 w-4 opacity-70" aria-hidden="true" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-72">
+              <DropdownMenuLabel>{t("export_options")}</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onSelect={exportAll} className="flex flex-col items-start gap-0.5">
+                <span className="flex items-center gap-2 font-medium">
+                  <Download className="h-4 w-4" aria-hidden="true" /> {t("export_all")}
+                </span>
+                <span className="text-xs text-muted-foreground">{t("export_all_hint")}</span>
+              </DropdownMenuItem>
+              <DropdownMenuItem onSelect={exportFiltered} className="flex flex-col items-start gap-0.5">
+                <span className="flex items-center gap-2 font-medium">
+                  <Filter className="h-4 w-4" aria-hidden="true" /> {t("export_filtered")}
+                </span>
+                <span className="text-xs text-muted-foreground">{t("export_filtered_hint")}</span>
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <div
+                className="px-2 py-2"
+                // Keep the menu open while the user picks dates and hits the range button.
+                onClick={(e) => e.stopPropagation()}
+                onKeyDown={(e) => e.stopPropagation()}
+              >
+                <div className="mb-2 flex items-center gap-2 text-sm font-medium">
+                  <CalendarRange className="h-4 w-4" aria-hidden="true" /> {t("export_range")}
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <Label htmlFor="export-start" className="text-[11px] uppercase tracking-wider text-muted-foreground">
+                      {t("export_range_from")}
+                    </Label>
+                    <Input
+                      id="export-start"
+                      type="date"
+                      value={rangeStart}
+                      max={rangeEnd || undefined}
+                      onChange={(e) => setRangeStart(e.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="export-end" className="text-[11px] uppercase tracking-wider text-muted-foreground">
+                      {t("export_range_to")}
+                    </Label>
+                    <Input
+                      id="export-end"
+                      type="date"
+                      value={rangeEnd}
+                      min={rangeStart || undefined}
+                      onChange={(e) => setRangeEnd(e.target.value)}
+                    />
+                  </div>
+                </div>
+                <Button
+                  size="sm"
+                  className="mt-3 w-full gap-2"
+                  onClick={exportRange}
+                  disabled={exportMutation.isPending || (!rangeStart && !rangeEnd)}
+                >
+                  <Download className="h-4 w-4" aria-hidden="true" /> {t("export_range_apply")}
+                </Button>
+              </div>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </div>
 
