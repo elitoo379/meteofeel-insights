@@ -49,8 +49,16 @@ export const STRINGS = {
   field_age: { bg: "Възраст", en: "Age" },
   field_email: { bg: "Имейл (по желание)", en: "Email (optional)" },
   field_email_hint: {
-    bg: "Само за дневни напомняния. Не се споделя.",
-    en: "For daily reminders only. Never shared.",
+    bg: "Само за дневни напомняния. Не се споделя. Днешните напомняния спират автоматично след като изпратите отговора.",
+    en: "For daily reminders only. Never shared. Today's reminders stop automatically once you submit.",
+  },
+  reminder_optin_label: {
+    bg: "Съгласявам се да получавам дневни напомняния по имейл",
+    en: "I agree to receive daily email reminders",
+  },
+  reminder_optin_hint: {
+    bg: "Отбележете, за да въведете имейл. Без отметка имейлът не се записва.",
+    en: "Check the box to enter an email. Without it, no email is stored.",
   },
   submit: { bg: "Изпрати", en: "Submit" },
   submitting: { bg: "Изпращане…", en: "Submitting…" },
