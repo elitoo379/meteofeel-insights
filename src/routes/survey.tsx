@@ -37,6 +37,7 @@ function SurveyPage() {
   const [sex, setSex] = useState<Sex | "">("");
   const [age, setAge] = useState<string>("");
   const [email, setEmail] = useState<string>("");
+  const [emailOptIn, setEmailOptIn] = useState<boolean>(false);
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
 
