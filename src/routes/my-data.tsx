@@ -114,7 +114,13 @@ function MyData() {
   const reconnectRealtime = () => setRtReconnectNonce((n) => n + 1);
 
 
-  type ExportArgs = Parameters<typeof exportResponsesCsv>[0] extends { data: infer D } ? D : never;
+  type ExportArgs = {
+    startDate?: string;
+    endDate?: string;
+    sex?: "male" | "female" | "prefer_not_to_say";
+    minAge?: number;
+    maxAge?: number;
+  };
 
   const exportMutation = useMutation({
     mutationFn: (args: ExportArgs) => exportResponsesCsv({ data: args }),
