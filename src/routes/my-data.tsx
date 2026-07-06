@@ -38,6 +38,21 @@ function ageBucket(a: number): Exclude<AgeFilter, "all"> {
   return a < 18 ? "<18" : a < 25 ? "18-24" : a < 35 ? "25-34" : a < 45 ? "35-44" : a < 55 ? "45-54" : a < 65 ? "55-64" : "65+";
 }
 
+// Map an AgeFilter bucket to the equivalent inclusive [minAge, maxAge] range,
+// so the server can filter without knowing the UI bucket labels.
+function ageBucketRange(b: AgeFilter): { minAge?: number; maxAge?: number } {
+  switch (b) {
+    case "all": return {};
+    case "<18": return { minAge: 1, maxAge: 17 };
+    case "18-24": return { minAge: 18, maxAge: 24 };
+    case "25-34": return { minAge: 25, maxAge: 34 };
+    case "35-44": return { minAge: 35, maxAge: 44 };
+    case "45-54": return { minAge: 45, maxAge: 54 };
+    case "55-64": return { minAge: 55, maxAge: 64 };
+    case "65+": return { minAge: 65, maxAge: 120 };
+  }
+}
+
 function MyData() {
   const { t, lang } = useI18n();
   const navigate = useNavigate();
