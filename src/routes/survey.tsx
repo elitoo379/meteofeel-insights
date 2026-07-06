@@ -190,8 +190,31 @@ function SurveyPage() {
               </div>
               <div>
                 <Label htmlFor="email">{t("field_email")}</Label>
-                <Input id="email" type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} />
-                <p className="mt-1 text-[11px] text-muted-foreground">{t("field_email_hint")}</p>
+                <Input
+                  id="email"
+                  type="email"
+                  placeholder="you@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  disabled={!emailOptIn}
+                  aria-describedby="email-hint"
+                />
+                <div className="mt-2 flex items-start gap-2">
+                  <Checkbox
+                    id="email-opt-in"
+                    checked={emailOptIn}
+                    onCheckedChange={(v) => {
+                      const next = v === true;
+                      setEmailOptIn(next);
+                      if (!next) setEmail("");
+                    }}
+                    className="mt-0.5"
+                  />
+                  <Label htmlFor="email-opt-in" className="text-xs font-normal leading-snug cursor-pointer">
+                    {t("reminder_optin_label")}
+                  </Label>
+                </div>
+                <p id="email-hint" className="mt-1 text-[11px] text-muted-foreground">{t("field_email_hint")}</p>
               </div>
             </div>
           </div>
