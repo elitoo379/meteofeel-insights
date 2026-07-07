@@ -2,6 +2,16 @@ import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
 
+export type WeatherSnapshot = {
+  temp?: number;
+  pressure?: number;
+  humidity?: number;
+  wind?: number;
+  time?: string;
+  observed_at?: string | null;
+  fetched_at?: string | null;
+} | null;
+
 export type AdminResponse = {
   id: string;
   email: string | null;
@@ -10,6 +20,7 @@ export type AdminResponse = {
   answers: Record<string, number>;
   language: string;
   created_at: string;
+  weather_snapshot: WeatherSnapshot;
 };
 
 async function assertAdmin(supabase: any, userId: string) {
@@ -29,7 +40,7 @@ export const listResponses = createServerFn({ method: "GET" })
     await assertAdmin(supabase, userId);
     const { data, error } = await supabase
       .from("survey_responses")
-      .select("id,email,sex,age,answers,language,created_at")
+      .select("id,email,sex,age,answers,language,created_at,weather_snapshot")
       .order("created_at", { ascending: false })
       .limit(5000);
     if (error) throw new Error(error.message);
