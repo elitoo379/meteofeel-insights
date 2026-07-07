@@ -40,7 +40,9 @@ export const listResponses = createServerFn({ method: "GET" })
     await assertAdmin(supabase, userId);
     const { data, error } = await supabase
       .from("survey_responses")
-      .select("id,email,sex,age,answers,language,created_at")
+      .select("id,email,sex,age,answers,language,created_at,weather_snapshot")
+      .order("created_at", { ascending: false })
+      .limit(5000);
       .order("created_at", { ascending: false })
       .limit(5000);
     if (error) throw new Error(error.message);
