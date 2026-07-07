@@ -2,6 +2,16 @@ import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
 
+export type WeatherSnapshot = {
+  temp?: number;
+  pressure?: number;
+  humidity?: number;
+  wind?: number;
+  time?: string;
+  observed_at?: string | null;
+  fetched_at?: string | null;
+} | null;
+
 export type AdminResponse = {
   id: string;
   email: string | null;
@@ -10,6 +20,7 @@ export type AdminResponse = {
   answers: Record<string, number>;
   language: string;
   created_at: string;
+  weather_snapshot: WeatherSnapshot;
 };
 
 async function assertAdmin(supabase: any, userId: string) {
