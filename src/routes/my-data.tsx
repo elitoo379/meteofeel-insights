@@ -861,3 +861,161 @@ function AgeDistributionChart({ data, lang, t, loading, error, onRetry }: { data
   );
 }
 
+// Sofia climate normals 1991–2020 (WMO reference period). Mirrors the values
+// used server-side in src/lib/weather.functions.ts so anomaly maths on the
+// dashboard match the homepage weather panel.
+const SOFIA_NORMALS: Record<number, { temp: number; pressure: number; humidity: number; wind: number }> = {
+  1: { temp: -0.4, pressure: 1019, humidity: 81, wind: 2.1 },
+  2: { temp: 1.5, pressure: 1017, humidity: 76, wind: 2.4 },
+  3: { temp: 5.7, pressure: 1015, humidity: 70, wind: 2.6 },
+  4: { temp: 10.7, pressure: 1013, humidity: 64, wind: 2.6 },
+  5: { temp: 15.6, pressure: 1012, humidity: 65, wind: 2.4 },
+  6: { temp: 19.4, pressure: 1012, humidity: 63, wind: 2.3 },
+  7: { temp: 22.1, pressure: 1011, humidity: 58, wind: 2.3 },
+  8: { temp: 22.0, pressure: 1012, humidity: 58, wind: 2.1 },
+  9: { temp: 17.2, pressure: 1015, humidity: 65, wind: 2.0 },
+  10: { temp: 11.3, pressure: 1017, humidity: 73, wind: 2.0 },
+  11: { temp: 5.4, pressure: 1018, humidity: 80, wind: 2.0 },
+  12: { temp: 1.0, pressure: 1019, humidity: 83, wind: 2.0 },
+};
+
+function normalFor(dateIso: string) {
+  const m = new Date(dateIso).getUTCMonth() + 1;
+  return SOFIA_NORMALS[m];
+}
+
+function withWeather(rows: AdminResponse[]) {
+  return rows.filter((r) => {
+    const w = r.weather_snapshot;
+    return !!w && typeof w.temp === "number";
+  });
+}
+
+function WeatherVsNormsChart({ data, lang: _lang, t, loading, error, onRetry }: { data: AdminResponse[]; lang: "bg" | "en"; t: (k: any) => string; loading?: boolean; error?: Error | null; onRetry?: () => void }) {
+  const rows = withWeather(data);
+  const n = rows.length;
+  const sum = { temp: 0, pressure: 0, humidity: 0, wind: 0 };
+  const norm = { temp: 0, pressure: 0, humidity: 0, wind: 0 };
+  for (const r of rows) {
+    const w = r.weather_snapshot!;
+    const nn = normalFor(w.time || r.created_at);
+    sum.temp += Number(w.temp ?? 0);
+    sum.pressure += Number(w.pressure ?? 0);
+    sum.humidity += Number(w.humidity ?? 0);
+    sum.wind += Number(w.wind ?? 0);
+    norm.temp += nn.temp;
+    norm.pressure += nn.pressure;
+    norm.humidity += nn.humidity;
+    norm.wind += nn.wind;
+  }
+  const mean = (v: number) => (n ? v / n : 0);
+  const r1 = (v: number) => Math.round(v * 10) / 10;
+  const chart = [
+    { metric: t("weather_metric_temp"), observed: r1(mean(sum.temp)), normal: r1(mean(norm.temp)) },
+    { metric: t("weather_metric_pressure"), observed: Math.round(mean(sum.pressure)), normal: Math.round(mean(norm.pressure)) },
+    { metric: t("weather_metric_humidity"), observed: Math.round(mean(sum.humidity)), normal: Math.round(mean(norm.humidity)) },
+    { metric: t("weather_metric_wind"), observed: r1(mean(sum.wind)), normal: r1(mean(norm.wind)) },
+  ];
+  return (
+    <ChartCard
+      title={t("chart_weather_vs_norms")}
+      hint={`${t("chart_weather_vs_norms_hint")} · n=${n}`}
+      empty={n === 0}
+      loading={loading}
+      error={error}
+      onRetry={onRetry}
+    >
+      <ResponsiveContainer>
+        <BarChart data={chart} margin={{ left: 8, right: 16, top: 8, bottom: 36 }}>
+          <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+          <XAxis
+            dataKey="metric"
+            stroke="hsl(var(--muted-foreground))"
+            fontSize={11}
+            interval={0}
+            label={{ value: t("axis_metric"), position: "insideBottom", offset: -18, fill: "hsl(var(--muted-foreground))", fontSize: 11 }}
+          />
+          <YAxis stroke="hsl(var(--muted-foreground))" fontSize={11} width={56} />
+          <Tooltip contentStyle={tooltipStyle} />
+          <Legend wrapperStyle={{ fontSize: 12 }} />
+          <Bar dataKey="observed" name={t("weather_legend_observed")} fill="hsl(var(--primary))" radius={[6, 6, 0, 0]} />
+          <Bar dataKey="normal" name={t("weather_legend_normal")} fill="hsl(var(--norm))" radius={[6, 6, 0, 0]} />
+        </BarChart>
+      </ResponsiveContainer>
+    </ChartCard>
+  );
+}
+
+function TempAnomalyOverTimeChart({ data, lang, t, loading, error, onRetry }: { data: AdminResponse[]; lang: "bg" | "en"; t: (k: any) => string; loading?: boolean; error?: Error | null; onRetry?: () => void }) {
+  const rows = withWeather(data);
+  // Bucket per day: mean temperature anomaly across responses submitted that day.
+  const byDay = new Map<string, { sum: number; n: number }>();
+  for (const r of rows) {
+    const w = r.weather_snapshot!;
+    const day = new Date(r.created_at).toISOString().slice(0, 10);
+    const nn = normalFor(w.time || r.created_at);
+    const anom = Number(w.temp) - nn.temp;
+    const cur = byDay.get(day) ?? { sum: 0, n: 0 };
+    cur.sum += anom;
+    cur.n += 1;
+    byDay.set(day, cur);
+  }
+  const chart = Array.from(byDay.entries())
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([date, v]) => ({
+      date,
+      shortDate: date.slice(5),
+      anomaly: Number((v.sum / v.n).toFixed(2)),
+      n: v.n,
+    }));
+  const unit = "°C";
+  return (
+    <ChartCard
+      title={t("chart_temp_anomaly_over_time")}
+      hint={t("chart_temp_anomaly_hint")}
+      empty={chart.length === 0}
+      loading={loading}
+      error={error}
+      onRetry={onRetry}
+    >
+      <ResponsiveContainer>
+        <LineChart data={chart} margin={{ left: 8, right: 16, top: 8, bottom: 36 }}>
+          <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+          <XAxis
+            dataKey="shortDate"
+            stroke="hsl(var(--muted-foreground))"
+            fontSize={11}
+            label={{ value: t("axis_date"), position: "insideBottom", offset: -18, fill: "hsl(var(--muted-foreground))", fontSize: 11 }}
+          />
+          <YAxis
+            stroke="hsl(var(--muted-foreground))"
+            fontSize={11}
+            width={56}
+            label={{ value: t("axis_anomaly_c"), angle: -90, position: "insideLeft", offset: 10, fill: "hsl(var(--muted-foreground))", fontSize: 11 }}
+          />
+          <ReferenceLine y={0} stroke="hsl(var(--muted-foreground))" />
+          <Tooltip
+            contentStyle={tooltipStyle}
+            labelFormatter={(_l, payload) => (payload && payload[0] ? (payload[0].payload as any).date : _l)}
+            formatter={(v: number, _k, entry: any) => {
+              const p = entry?.payload ?? {};
+              return [`${v > 0 ? "+" : ""}${v} ${unit} · n=${p.n}`, lang === "bg" ? "Аномалия" : "Anomaly"];
+            }}
+          />
+          <Legend wrapperStyle={{ fontSize: 12 }} />
+          <Line
+            type="monotone"
+            dataKey="anomaly"
+            name={lang === "bg" ? "Средна температурна аномалия" : "Mean temperature anomaly"}
+            stroke="hsl(var(--anomaly))"
+            strokeWidth={2}
+            dot={{ r: 3 }}
+            activeDot={{ r: 5 }}
+          />
+        </LineChart>
+      </ResponsiveContainer>
+    </ChartCard>
+  );
+}
+
+
