@@ -378,6 +378,24 @@ function MyData() {
         onRetry={() => responsesQuery.refetch()}
       />
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
+        <WeatherVsNormsChart
+          data={filtered}
+          lang={lang}
+          t={t}
+          loading={responsesQuery.isLoading}
+          error={responsesQuery.error as Error | null}
+          onRetry={() => responsesQuery.refetch()}
+        />
+        <TempAnomalyOverTimeChart
+          data={filtered}
+          lang={lang}
+          t={t}
+          loading={responsesQuery.isLoading}
+          error={responsesQuery.error as Error | null}
+          onRetry={() => responsesQuery.refetch()}
+        />
+      </div>
+      <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <ResponsesOverTimeChart
           data={filtered}
           lang={lang}
