@@ -25,6 +25,21 @@ export function WeatherPanel() {
   const stale = !!data?.ok && !!data.stale;
   const showBanner = hardError || stale || !!data?.lastError;
 
+  // Force a real refresh: hit the public refresh hook so OGIMET is re-queried
+  // and the cache row is rewritten before we re-read it.
+  const handleRefresh = async () => {
+    try {
+      await fetch("/api/public/hooks/refresh-weather", {
+        method: "POST",
+        headers: { "Cache-Control": "no-store" },
+      });
+    } catch {
+      // Non-fatal: still refetch — if OGIMET is down we'll show the banner.
+    }
+    await qc.invalidateQueries({ queryKey: ["sofia-weather"] });
+    await refetch();
+  };
+
   return (
     <div className="rounded-2xl border border-border bg-card/90 p-5 shadow-sm backdrop-blur-sm">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
@@ -42,10 +57,7 @@ export function WeatherPanel() {
             size="sm"
             variant="ghost"
             className="h-7 gap-1.5 px-2 text-[11px]"
-            onClick={() => {
-              qc.invalidateQueries({ queryKey: ["sofia-weather"] });
-              refetch();
-            }}
+            onClick={handleRefresh}
             disabled={isFetching}
             aria-label={lang === "bg" ? "Обнови" : "Refresh"}
           >
@@ -54,6 +66,7 @@ export function WeatherPanel() {
           </Button>
         </div>
       </div>
+
 
       {showBanner && (
         <div
