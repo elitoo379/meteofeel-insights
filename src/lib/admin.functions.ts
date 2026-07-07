@@ -56,7 +56,7 @@ export const exportResponsesCsv = createServerFn({ method: "POST" })
 
     let q = supabase
       .from("survey_responses")
-      .select("id,email,sex,age,answers,language,created_at")
+      .select("id,email,sex,age,answers,language,created_at,weather_snapshot")
       .order("created_at", { ascending: false });
 
     if (filters.startDate) q = q.gte("created_at", filters.startDate);
@@ -74,7 +74,7 @@ export const exportResponsesCsv = createServerFn({ method: "POST" })
     const { data, error } = await q;
     if (error) throw new Error(error.message);
 
-    const rows = (data ?? []) as AdminResponse[];
+    const rows = (data ?? []) as (AdminResponse & { weather_snapshot: Record<string, unknown> | null })[];
     const symptomKeys = [
       "energy","headache","dizziness","heartbeat","respiration",
       "muscle_pain","joint_pain","sleep","digestion","concentration",
@@ -82,11 +82,14 @@ export const exportResponsesCsv = createServerFn({ method: "POST" })
     const header = [
       "id","created_at","language","sex","age","email",
       ...symptomKeys,
+      "weather_temp_c","weather_pressure_hpa","weather_humidity_pct","weather_wind_ms","weather_observed_at",
       "answers_json",
     ];
     const lines = [header.join(",")];
     for (const r of rows) {
       const ans = r.answers ?? {};
+      const w = (r.weather_snapshot ?? {}) as Record<string, unknown>;
+      const wv = (k: string) => (w[k] !== undefined && w[k] !== null ? String(w[k]) : "");
       const cells = [
         r.id,
         r.created_at,
@@ -95,10 +98,16 @@ export const exportResponsesCsv = createServerFn({ method: "POST" })
         String(r.age),
         csvEscape(r.email ?? ""),
         ...symptomKeys.map((k) => (ans[k] !== undefined ? String(ans[k]) : "")),
+        wv("temp"),
+        wv("pressure"),
+        wv("humidity"),
+        wv("wind"),
+        csvEscape(wv("observed_at") || wv("time")),
         csvEscape(JSON.stringify(ans)),
       ];
       lines.push(cells.join(","));
     }
+
     // Filename hints at scope so users can tell exports apart.
     const scope = filters.startDate || filters.endDate || filters.sex || filters.minAge || filters.maxAge
       ? "filtered"
