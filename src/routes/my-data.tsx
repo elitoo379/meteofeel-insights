@@ -996,10 +996,10 @@ function TempAnomalyOverTimeChart({ data, lang, t, loading, error, onRetry }: { 
           <ReferenceLine y={0} stroke="hsl(var(--muted-foreground))" />
           <Tooltip
             contentStyle={tooltipStyle}
-            labelFormatter={(_l, payload) => (payload && payload[0] ? (payload[0].payload as any).date : _l)}
-            formatter={(v: number, _k, entry: any) => {
+            labelFormatter={(_l: any, payload: any) => (payload && payload[0] ? (payload[0].payload as any).date : _l)}
+            formatter={(v: any, _k: any, entry: any) => {
               const p = entry?.payload ?? {};
-              return [`${v > 0 ? "+" : ""}${v} ${unit} · n=${p.n}`, lang === "bg" ? "Аномалия" : "Anomaly"];
+              return [`${Number(v) > 0 ? "+" : ""}${v} ${unit} · n=${p.n}`, lang === "bg" ? "Аномалия" : "Anomaly"];
             }}
           />
           <Legend wrapperStyle={{ fontSize: 12 }} />
