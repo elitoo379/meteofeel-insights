@@ -62,6 +62,25 @@ function SurveyPage() {
     const storedEmail = emailOptIn && parsed.data.email !== "" ? parsed.data.email : null;
     // Sofia-local "today" so the reminder cutoff matches the survey day the respondent lives in.
     const sofiaToday = new Date().toLocaleDateString("en-CA", { timeZone: "Europe/Sofia" });
+    // Snapshot the current Sofia weather (same source as the homepage panel)
+    // so each response records the conditions at submit time for later analysis/export.
+    let weatherSnapshot: Record<string, unknown> | null = null;
+    try {
+      const { data: cache } = await supabase
+        .from("weather_cache")
+        .select("payload, fetched_at, observed_at")
+        .eq("station", "15614")
+        .maybeSingle();
+      if (cache?.payload) {
+        weatherSnapshot = {
+          ...(cache.payload as Record<string, unknown>),
+          fetched_at: cache.fetched_at,
+          observed_at: cache.observed_at,
+        };
+      }
+    } catch {
+      // Non-fatal: submission still succeeds without weather snapshot.
+    }
     const { error } = await supabase.from("survey_responses").insert({
       sex: parsed.data.sex,
       age: parsed.data.age,
@@ -72,6 +91,7 @@ function SurveyPage() {
       language: lang,
       user_agent: typeof navigator !== "undefined" ? navigator.userAgent.slice(0, 200) : null,
       user_id: uid,
+      weather_snapshot: weatherSnapshot as never,
     });
     setSubmitting(false);
     if (error) {
