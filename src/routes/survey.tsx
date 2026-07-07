@@ -91,7 +91,7 @@ function SurveyPage() {
       language: lang,
       user_agent: typeof navigator !== "undefined" ? navigator.userAgent.slice(0, 200) : null,
       user_id: uid,
-      weather_snapshot: weatherSnapshot,
+      weather_snapshot: weatherSnapshot as never,
     });
     setSubmitting(false);
     if (error) {
