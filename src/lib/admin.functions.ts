@@ -43,8 +43,6 @@ export const listResponses = createServerFn({ method: "GET" })
       .select("id,email,sex,age,answers,language,created_at,weather_snapshot")
       .order("created_at", { ascending: false })
       .limit(5000);
-      .order("created_at", { ascending: false })
-      .limit(5000);
     if (error) throw new Error(error.message);
     return (data ?? []) as AdminResponse[];
   });
