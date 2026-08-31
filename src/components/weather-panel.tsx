@@ -1,3 +1,4 @@
+import { useCallback, useEffect } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { getSofiaWeather } from "@/lib/weather.functions";
@@ -27,7 +28,7 @@ export function WeatherPanel() {
 
   // Force a real refresh: hit the public refresh hook so OGIMET is re-queried
   // and the cache row is rewritten before we re-read it.
-  const handleRefresh = async () => {
+  const handleRefresh = useCallback(async () => {
     try {
       await fetch("/api/public/hooks/refresh-weather", {
         method: "POST",
@@ -38,7 +39,20 @@ export function WeatherPanel() {
     }
     await qc.invalidateQueries({ queryKey: ["sofia-weather"] });
     await refetch();
-  };
+    // Weather-vs-norms charts on /my-data derive from the same observations.
+    await qc.invalidateQueries({ queryKey: ["admin-responses"] });
+    await qc.invalidateQueries({ queryKey: ["weather-cache-status"] });
+  }, [qc, refetch]);
+
+  // Automatic server-side refresh on the same 15 min cadence as the query,
+  // so the panel pulls a new SYNOP without any manual click.
+  useEffect(() => {
+    const id = setInterval(() => {
+      if (typeof document !== "undefined" && document.hidden) return;
+      void handleRefresh();
+    }, REFRESH_MS);
+    return () => clearInterval(id);
+  }, [handleRefresh]);
 
   return (
     <div className="rounded-2xl border border-border bg-card/90 p-5 shadow-sm backdrop-blur-sm">
