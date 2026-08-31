@@ -413,6 +413,14 @@ function MyData() {
           onRetry={() => responsesQuery.refetch()}
         />
       </div>
+
+      <PerResponseWeatherTable
+        data={filtered}
+        lang={lang}
+        loading={responsesQuery.isLoading}
+        error={responsesQuery.error as Error | null}
+        onRetry={() => responsesQuery.refetch()}
+      />
     </section>
   );
 }
