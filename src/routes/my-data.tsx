@@ -1105,7 +1105,7 @@ function PerResponseWeatherTable({
                   const dP = typeof w?.pressure === "number" ? w.pressure - n.pressure : null;
                   return (
                     <tr key={r.id} className="border-b border-border/50 tabular-nums last:border-0">
-                      <td className="py-2 pr-3 whitespace-nowrap">{fmtDateTime(r.created_at)}</td>
+                      <td className="py-2 pr-3 whitespace-nowrap">{fmtUtc(r.created_at)}</td>
                       <td className="py-2 pr-3">{sexLabel(r.sex)}</td>
                       <td className="py-2 pr-3">{r.age}</td>
                       <td className={`py-2 pr-3 font-medium ${meanSym < -2 ? "text-anomaly" : meanSym > 2 ? "text-norm" : ""}`}>
@@ -1118,7 +1118,7 @@ function PerResponseWeatherTable({
                       <td className="py-2 pr-3">{fmtNum(w?.humidity, 0)}</td>
                       <td className="py-2 pr-3">{fmtNum(w?.wind, 1)}</td>
                       <td className="py-2 pr-3 whitespace-nowrap text-xs text-muted-foreground">
-                        {w?.time ? fmtDateTime(w.time) : "—"}
+                        {w?.time ? fmtUtc(w.time) : "—"}
                       </td>
                     </tr>
                   );
