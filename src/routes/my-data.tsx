@@ -413,6 +413,14 @@ function MyData() {
           onRetry={() => responsesQuery.refetch()}
         />
       </div>
+
+      <PerResponseWeatherTable
+        data={filtered}
+        lang={lang}
+        loading={responsesQuery.isLoading}
+        error={responsesQuery.error as Error | null}
+        onRetry={() => responsesQuery.refetch()}
+      />
     </section>
   );
 }
@@ -1017,5 +1025,147 @@ function TempAnomalyOverTimeChart({ data, lang, t, loading, error, onRetry }: { 
     </ChartCard>
   );
 }
+
+/**
+ * Per-response pairing table: each participant's submission is shown next to the
+ * SYNOP observation captured at submission time (weather_snapshot), with the
+ * month-specific 1991–2020 anomaly, rather than the dashboard's live snapshot.
+ */
+function PerResponseWeatherTable({
+  data, lang, loading, error, onRetry,
+}: {
+  data: AdminResponse[];
+  lang: "bg" | "en";
+  loading?: boolean;
+  error?: Error | null;
+  onRetry?: () => void;
+}) {
+  const [limit, setLimit] = useState(25);
+  const rows = useMemo(
+    () => [...data].sort((a, b) => (a.created_at < b.created_at ? 1 : -1)),
+    [data],
+  );
+  const shown = rows.slice(0, limit);
+
+  const head = lang === "bg"
+    ? ["Подаден на", "Пол", "Възраст", "Ср. симптом", "T (°C)", "Δ T", "P (hPa)", "Δ P", "RH (%)", "Вятър (m/s)", "Наблюдение"]
+    : ["Submitted", "Sex", "Age", "Mean symptom", "T (°C)", "Δ T", "P (hPa)", "Δ P", "RH (%)", "Wind (m/s)", "Observation"];
+
+  const sexLabel = (s: AdminResponse["sex"]) =>
+    lang === "bg"
+      ? s === "male" ? "мъж" : s === "female" ? "жена" : "без отговор"
+      : s === "male" ? "male" : s === "female" ? "female" : "n/a";
+
+  return (
+    <figure role="group" className="mt-6 rounded-2xl border border-border bg-card p-5">
+      <figcaption className="mb-4">
+        <h3 className="font-display text-lg font-semibold">
+          {lang === "bg" ? "Отговор ↔ метеорологични условия" : "Response ↔ weather pairing"}
+        </h3>
+        <p className="mt-1 text-xs text-muted-foreground">
+          {lang === "bg"
+            ? "Всеки ред съчетава индивидуалния отговор с SYNOP наблюдението, записано в момента на подаването (WMO 15614), и отклонението му от нормата 1991–2020 за съответния месец."
+            : "Each row pairs an individual response with the SYNOP observation captured at submission (WMO 15614) and its departure from the month's 1991–2020 normal."}
+        </p>
+      </figcaption>
+
+      {loading ? (
+        <div className="flex h-40 items-center justify-center gap-2 text-sm text-muted-foreground" aria-busy="true">
+          <Loader2 className="h-5 w-5 animate-spin text-primary" aria-hidden="true" />
+          {lang === "bg" ? "Зареждане…" : "Loading…"}
+        </div>
+      ) : error ? (
+        <div role="alert" className="flex h-40 flex-col items-center justify-center gap-3 text-center text-sm">
+          <AlertTriangle className="h-6 w-6 text-anomaly" aria-hidden="true" />
+          <p className="max-w-sm text-xs text-muted-foreground break-words">{error.message}</p>
+          {onRetry && (
+            <Button size="sm" variant="outline" onClick={onRetry} className="gap-1.5">
+              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" /> {lang === "bg" ? "Опитай отново" : "Retry"}
+            </Button>
+          )}
+        </div>
+      ) : shown.length === 0 ? (
+        <div className="flex h-24 items-center justify-center text-sm text-muted-foreground">
+          {lang === "bg" ? "Няма данни за избрания филтър." : "No data for the selected filters."}
+        </div>
+      ) : (
+        <>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[860px] border-collapse text-sm">
+              <caption className="sr-only">
+                {lang === "bg" ? "Индивидуални отговори с метеорологични условия" : "Individual responses with weather conditions"}
+              </caption>
+              <thead>
+                <tr className="border-b border-border text-left text-[11px] uppercase tracking-wider text-muted-foreground">
+                  {head.map((h) => (
+                    <th key={h} scope="col" className="py-2 pr-3 font-medium">{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {shown.map((r) => {
+                  const w = r.weather_snapshot;
+                  const obsTime = w?.time ?? w?.observed_at ?? r.created_at;
+                  const n = normalFor(obsTime);
+                  const vals = QUESTIONS.map((q) => Number(r.answers?.[q.key] ?? 0));
+                  const meanSym = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 0;
+                  const dT = typeof w?.temp === "number" ? w.temp - n.temp : null;
+                  const dP = typeof w?.pressure === "number" ? w.pressure - n.pressure : null;
+                  return (
+                    <tr key={r.id} className="border-b border-border/50 tabular-nums last:border-0">
+                      <td className="py-2 pr-3 whitespace-nowrap">{fmtUtc(r.created_at)}</td>
+                      <td className="py-2 pr-3">{sexLabel(r.sex)}</td>
+                      <td className="py-2 pr-3">{r.age}</td>
+                      <td className={`py-2 pr-3 font-medium ${meanSym < -2 ? "text-anomaly" : meanSym > 2 ? "text-norm" : ""}`}>
+                        {meanSym > 0 ? "+" : ""}{meanSym.toFixed(1)}
+                      </td>
+                      <td className="py-2 pr-3">{fmtNum(w?.temp, 1)}</td>
+                      <td className={`py-2 pr-3 ${anomalyTone(dT, 1.5)}`}>{fmtDelta(dT, 1)}</td>
+                      <td className="py-2 pr-3">{fmtNum(w?.pressure, 0)}</td>
+                      <td className={`py-2 pr-3 ${anomalyTone(dP, 5)}`}>{fmtDelta(dP, 0)}</td>
+                      <td className="py-2 pr-3">{fmtNum(w?.humidity, 0)}</td>
+                      <td className="py-2 pr-3">{fmtNum(w?.wind, 1)}</td>
+                      <td className="py-2 pr-3 whitespace-nowrap text-xs text-muted-foreground">
+                        {w?.time ? fmtUtc(w.time) : "—"}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <div className="mt-3 flex items-center justify-between text-xs text-muted-foreground">
+            <span>
+              {lang === "bg"
+                ? `Показани ${shown.length} от ${rows.length} отговора`
+                : `Showing ${shown.length} of ${rows.length} responses`}
+            </span>
+            {shown.length < rows.length && (
+              <Button size="sm" variant="outline" onClick={() => setLimit((l) => l + 50)}>
+                {lang === "bg" ? "Покажи още" : "Show more"}
+              </Button>
+            )}
+          </div>
+        </>
+      )}
+    </figure>
+  );
+}
+
+function anomalyTone(d: number | null, tol: number) {
+  if (d === null) return "";
+  if (Math.abs(d) <= tol) return "text-norm";
+  return d > 0 ? "text-above" : "text-below";
+}
+
+function fmtNum(v: unknown, digits: number) {
+  return typeof v === "number" ? v.toFixed(digits) : "—";
+}
+
+function fmtDelta(d: number | null, digits: number) {
+  if (d === null) return "—";
+  return `${d > 0 ? "+" : ""}${d.toFixed(digits)}`;
+}
+
 
 
