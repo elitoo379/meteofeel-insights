@@ -47,8 +47,34 @@ function LearnMore() {
             <li>Mukamal K.J. et al. (2009). <em>Weather and air pollution as triggers of severe headaches.</em> Neurology 72: 922–927.</li>
             <li>McGregor G.R. (2012). <em>Human biometeorology.</em> Progress in Physical Geography 36: 93–109.</li>
             <li>WMO (2023). <em>Guidelines on the calculation of climate normals (1991–2020).</em></li>
-            <li>Open-Meteo — open-source weather API (current data source for this project).</li>
+            <li>WMO. <em>Manual on Codes, Vol. I.1 — FM-12 SYNOP.</em></li>
+            <li>OGIMET — {lang === "bg" ? "архив на приземни SYNOP наблюдения, станция София (WMO 15614)" : "surface SYNOP observation archive, Sofia station (WMO 15614)"}.</li>
           </ul>
+        </section>
+
+        <section className="rounded-2xl border border-border bg-card p-5">
+          <h3 className="font-display text-base font-semibold">
+            {lang === "bg" ? "Научен доклад (PDF)" : "Scientific report (PDF)"}
+          </h3>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {lang === "bg"
+              ? "Пълен документ с методология, междинни резултати и литература."
+              : "Full document with methodology, interim results, and references."}
+          </p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <a href="/meteopulse-paper-bg.pdf" download>
+              <Button variant="outline" className="gap-2">
+                <FileDown className="h-4 w-4" aria-hidden="true" />
+                {lang === "bg" ? "Изтегли (български)" : "Download (Bulgarian)"}
+              </Button>
+            </a>
+            <a href="/meteopulse-paper-en.pdf" download>
+              <Button variant="outline" className="gap-2">
+                <FileDown className="h-4 w-4" aria-hidden="true" />
+                {lang === "bg" ? "Изтегли (английски)" : "Download (English)"}
+              </Button>
+            </a>
+          </div>
         </section>
       </div>
 
@@ -56,6 +82,7 @@ function LearnMore() {
         <Link to="/survey"><Button size="lg" className="gap-2"><ClipboardList className="h-4 w-4" />{t("cta_take_survey")}</Button></Link>
         <Link to="/"><Button size="lg" variant="outline">{t("back_home")}</Button></Link>
       </div>
+
     </article>
   );
 }
