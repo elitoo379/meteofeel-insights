@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useI18n } from "@/lib/i18n";
 import { Button } from "@/components/ui/button";
-import { ClipboardList, FlaskConical, Microscope, ShieldCheck, Wind } from "lucide-react";
+import { ClipboardList, FileDown, FlaskConical, Microscope, ShieldCheck, Wind } from "lucide-react";
 
 export const Route = createFileRoute("/learn-more")({
   head: () => ({
