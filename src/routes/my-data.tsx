@@ -76,6 +76,16 @@ function MyData() {
     return () => unsub?.();
   }, [navigate]);
 
+  // Server-validated researcher role: the dashboard renders only for authorised
+  // accounts; every data call is independently authorised server-side.
+  const accessQuery = useQuery({
+    queryKey: ["research-access"],
+    queryFn: () => checkResearchAccess(),
+    enabled: authed,
+    retry: false,
+    staleTime: 60_000,
+  });
+
   const responsesQuery = useQuery({
     queryKey: ["admin-responses"],
     queryFn: () => listResponses(),
