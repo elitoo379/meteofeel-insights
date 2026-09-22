@@ -190,3 +190,21 @@ export const getWeatherCacheStatus = createServerFn({ method: "GET" })
       last_error: (data.last_error as string | null) ?? null,
     };
   });
+
+/**
+ * Authorisation probe for the research dashboard. Validates the bearer token
+ * server-side and reports whether the caller holds the researcher (admin)
+ * role, so the UI can render a restricted-access notice instead of failing
+ * data calls. Authorisation itself remains enforced in every handler above
+ * and by row-level security.
+ */
+export const checkResearchAccess = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }): Promise<{ allowed: boolean }> => {
+    const { supabase, userId } = context;
+    const { data: roles } = await supabase
+      .from("user_roles")
+      .select("role")
+      .eq("user_id", userId);
+    return { allowed: !!roles?.some((r: any) => r.role === "admin") };
+  });
