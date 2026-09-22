@@ -507,7 +507,7 @@ function CacheStatusPanel({ authed }: { authed: boolean }) {
   const status = useQuery<CacheStatus>({
     queryKey: ["weather-cache-status"],
     queryFn: () => statusFn(),
-    enabled: authed && accessQuery.data?.allowed === true,
+    enabled: authed,
     retry: false,
     refetchInterval: 60_000,
   });
