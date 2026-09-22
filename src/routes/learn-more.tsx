@@ -152,7 +152,7 @@ const sectionsEn = [
     title: "Methodology",
     paragraphs: [
       "Each respondent rates 10 symptoms on a bipolar -10..+10 scale where -10 means the strongest expression of the symptom and +10 means excellent wellbeing. Demographics include sex and age; email is optional and used only for daily reminders.",
-      "The survey is fully anonymous. We do not store IP addresses or other identifiers. Only two designated researchers can access the aggregated results.",
+      "The survey is fully anonymous. We do not store IP addresses or other identifiers. Access to the aggregated results is restricted to the research team.",
     ],
   },
 ];
