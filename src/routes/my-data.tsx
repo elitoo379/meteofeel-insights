@@ -183,8 +183,27 @@ function MyData() {
   }, [responsesQuery.data, period, sexFilter, ageFilter]);
 
 
-  if (!authChecked) {
+  if (!authChecked || (authed && accessQuery.isLoading)) {
     return <div className="flex h-[60vh] items-center justify-center"><Loader2 className="h-6 w-6 animate-spin" /></div>;
+  }
+  if (authed && accessQuery.data && !accessQuery.data.allowed) {
+    return (
+      <div className="mx-auto max-w-md px-4 py-20 text-center">
+        <ShieldAlert className="mx-auto h-12 w-12 text-anomaly" />
+        <h1 className="mt-4 font-display text-2xl font-semibold">
+          {lang === "bg" ? "Ограничен достъп" : "Restricted access"}
+        </h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          {lang === "bg"
+            ? "Изследователското табло, индивидуалните отговори и експортите са достъпни само за упълномощени изследователи."
+            : "The research dashboard, individual responses, and exports are available only to authorised researchers."}
+        </p>
+        <div className="mt-6 flex justify-center gap-3">
+          <Link to="/my-diary"><Button variant="outline">{lang === "bg" ? "Моят дневник" : "My diary"}</Button></Link>
+          <Link to="/"><Button variant="outline">{t("back_home")}</Button></Link>
+        </div>
+      </div>
+    );
   }
   if (responsesQuery.error) {
     return (
@@ -196,6 +215,7 @@ function MyData() {
       </div>
     );
   }
+
 
   const total = filtered.length;
   const meanAge = total ? (filtered.reduce((s, r) => s + r.age, 0) / total).toFixed(1) : "—";
