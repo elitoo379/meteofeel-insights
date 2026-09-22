@@ -193,7 +193,7 @@ function MyData() {
   }, [responsesQuery.data, period, sexFilter, ageFilter]);
 
 
-  if (!authChecked || (authed && accessQuery.isLoading)) {
+  if (!authChecked || !authed || accessQuery.isPending) {
     return <div className="flex h-[60vh] items-center justify-center"><Loader2 className="h-6 w-6 animate-spin" /></div>;
   }
   if (authed && accessQuery.data && !accessQuery.data.allowed) {
