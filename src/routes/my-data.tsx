@@ -844,7 +844,7 @@ function AgeDistributionChart({ data, lang, t, loading, error, onRetry }: { data
   return (
     <ChartCard
       title={t("chart_distribution")}
-      hint={lang === "bg" ? "Разпределение на анкетьорите по възрастови групи (години)." : "Age groups (years)."}
+      hint={lang === "bg" ? "Разпределение на анкетираните лица по възрастови групи (години)." : "Age groups (years)."}
       empty={empty}
       loading={loading}
       error={error}
@@ -883,13 +883,13 @@ function AgeDistributionChart({ data, lang, t, loading, error, onRetry }: { data
             contentStyle={tooltipStyle}
             formatter={(_v: number, _k, entry: any) => {
               const p = entry?.payload ?? {};
-              return [`${p.count} ${unit} (${p.pct}%)`, lang === "bg" ? "Анкетьори" : "Participants"];
+              return [`${p.count} ${unit} (${p.pct}%)`, lang === "bg" ? "�анкетирани лица" : "Participants"];
             }}
           />
           <Legend wrapperStyle={{ fontSize: 12 }} />
           <Bar
             dataKey="count"
-            name={lang === "bg" ? "Анкетьори (брой)" : "Participants (count)"}
+            name={lang === "bg" ? "�анкетирани лица (брой)" : "Participants (count)"}
             fill="hsl(var(--primary))"
             radius={[6, 6, 0, 0]}
           />

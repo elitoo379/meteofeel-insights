@@ -133,7 +133,7 @@ export const STRINGS = {
   axis_date: { bg: "Дата", en: "Date" },
   axis_responses_day: { bg: "Отговори (брой/ден)", en: "Responses (count/day)" },
   axis_age_group: { bg: "Възрастова група (години)", en: "Age group (years)" },
-  axis_participants: { bg: "Анкетьори (брой)", en: "Participants (count)" },
+  axis_participants: { bg: "�анкетирани лица (брой)", en: "Participants (count)" },
   legend_mean: { bg: "Средна стойност (n отговора)", en: "Mean (n responses)" },
   legend_neutral_band: { bg: "Неутрална зона ±2 т.", en: "Neutral band ±2 pts" },
   legend_severe: { bg: "Изразена симптоматика (< -2)", en: "Severe symptoms (< -2)" },
