@@ -18,7 +18,7 @@ import { CheckCircle2, Send } from "lucide-react";
 export const Route = createFileRoute("/survey")({
   head: () => ({
     meta: [
-      { title: "Проучване · МетеоПулс" },
+      { title: "Проучване · Метеочувствителност" },
       { name: "description", content: "Дневник на субективното състояние — анонимно изследване на метеочувствителността." },
     ],
   }),

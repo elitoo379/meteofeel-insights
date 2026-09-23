@@ -26,7 +26,7 @@ import {
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/my-data")({
-  head: () => ({ meta: [{ title: "Резултати · МетеоПулс" }] }),
+  head: () => ({ meta: [{ title: "Резултати · Метеочувствителност" }] }),
   component: MyData,
 });
 

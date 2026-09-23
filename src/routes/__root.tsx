@@ -47,9 +47,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "МетеоПулс — Анонимно проучване за метеочувствителност" },
+      { title: "Метеочувствителност — Анонимно проучване за метеочувствителност" },
       { name: "description", content: "Споделете как времето влияе на вашето тяло. Анонимна научна анкета." },
-      { property: "og:title", content: "МетеоПулс · MeteoPulse" },
+      { property: "og:title", content: "Метеочувствителност · MeteoPulse" },
       { property: "og:description", content: "Anonymous meteosensitivity study based in Sofia." },
       { property: "og:type", content: "website" },
     ],
