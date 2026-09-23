@@ -96,7 +96,7 @@ export function WeatherPanel() {
             {hardError && (
               <p className="font-medium">
                 {lang === "bg"
-                  ? "OGIMET е временно недостъпен. Опитайте отново след малко."
+                  ? "Източникът OGIMET е временно недостъпен. Моля, опитайте отново по-късно."
                   : "OGIMET is temporarily unavailable. Please retry shortly."}
               </p>
             )}
