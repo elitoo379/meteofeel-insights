@@ -54,8 +54,8 @@ function Index() {
           <FeatureCard
             title={{ bg: "Анонимно", en: "Anonymous" }}
             body={{
-              bg: "Не събираме самоличност. Имейлът е по желание – само за дневни напомняния.",
-              en: "We collect no identity. Email is optional — used only for daily reminders.",
+              bg: "Не събираме данни за вашата самоличност.\u00a0",
+              en: "We do not collect data about your identity.\u00a0",
             }}
           />
           <FeatureCard
