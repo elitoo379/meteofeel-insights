@@ -6,7 +6,7 @@ type Dict = Record<string, { bg: string; en: string }>;
 
 export const STRINGS = {
   // Brand & nav
-  brand: { bg: "МетеоПулс", en: "MeteoPulse" },
+  brand: { bg: "Метеочувствителност", en: "MeteoPulse" },
   tagline: {
     bg: "Анонимно проучване за метеочувствителност",
     en: "Anonymous meteosensitivity study",
