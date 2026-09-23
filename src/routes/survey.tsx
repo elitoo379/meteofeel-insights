@@ -19,7 +19,7 @@ export const Route = createFileRoute("/survey")({
   head: () => ({
     meta: [
       { title: "Проучване · МетеоПулс" },
-      { name: "description", content: "Дневник на самочувствието — анонимно проучване." },
+      { name: "description", content: "Дневник на субективното състояние — анонимно изследване на метеочувствителността." },
     ],
   }),
   component: SurveyPage,

@@ -205,7 +205,7 @@ function MyData() {
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
           {lang === "bg"
-            ? "Изследователското табло, индивидуалните отговори и експортите са достъпни само за упълномощени изследователи."
+            ? "Изследователското табло, индивидуалните записи и експортите са достъпни единствено за упълномощени изследователи."
             : "The research dashboard, individual responses, and exports are available only to authorised researchers."}
         </p>
         <div className="mt-6 flex justify-center gap-3">
@@ -769,7 +769,7 @@ function ResponsesOverTimeChart({ data, lang, t, loading, error, onRetry }: { da
   return (
     <ChartCard
       title={t("chart_responses_over_time")}
-      hint={lang === "bg" ? "Брой попълнени анкети на ден." : "Number of submitted responses per day."}
+      hint={lang === "bg" ? "Брой подадени анкети за денонощие." : "Number of submitted responses per day."}
       empty={empty}
       loading={loading}
       error={error}
@@ -840,11 +840,11 @@ function AgeDistributionChart({ data, lang, t, loading, error, onRetry }: { data
     pct: total ? Math.round((counts[b] / total) * 100) : 0,
   }));
   const empty = total === 0;
-  const unit = lang === "bg" ? "уч." : "n";
+  const unit = lang === "bg" ? "анк." : "n";
   return (
     <ChartCard
       title={t("chart_distribution")}
-      hint={lang === "bg" ? "Възрастови групи (години)." : "Age groups (years)."}
+      hint={lang === "bg" ? "Разпределение на анкетьорите по възрастови групи (години)." : "Age groups (years)."}
       empty={empty}
       loading={loading}
       error={error}
@@ -883,13 +883,13 @@ function AgeDistributionChart({ data, lang, t, loading, error, onRetry }: { data
             contentStyle={tooltipStyle}
             formatter={(_v: number, _k, entry: any) => {
               const p = entry?.payload ?? {};
-              return [`${p.count} ${unit} (${p.pct}%)`, lang === "bg" ? "Участници" : "Participants"];
+              return [`${p.count} ${unit} (${p.pct}%)`, lang === "bg" ? "Анкетьори" : "Participants"];
             }}
           />
           <Legend wrapperStyle={{ fontSize: 12 }} />
           <Bar
             dataKey="count"
-            name={lang === "bg" ? "Участници (брой)" : "Participants (count)"}
+            name={lang === "bg" ? "Анкетьори (брой)" : "Participants (count)"}
             fill="hsl(var(--primary))"
             radius={[6, 6, 0, 0]}
           />
@@ -1094,7 +1094,7 @@ function PerResponseWeatherTable({
         </h3>
         <p className="mt-1 text-xs text-muted-foreground">
           {lang === "bg"
-            ? "Всеки ред съчетава индивидуалния отговор с SYNOP наблюдението, записано в момента на подаването (WMO 15614), и отклонението му от нормата 1991–2020 за съответния месец."
+            ? "Всеки ред съпоставя индивидуалния отговор със SYNOP наблюдението, регистрирано към момента на подаване (WMO 15614), и отклонението му от съответната месечна норма 1991–2020."
             : "Each row pairs an individual response with the SYNOP observation captured at submission (WMO 15614) and its departure from the month's 1991–2020 normal."}
         </p>
       </figcaption>
@@ -1116,7 +1116,7 @@ function PerResponseWeatherTable({
         </div>
       ) : shown.length === 0 ? (
         <div className="flex h-24 items-center justify-center text-sm text-muted-foreground">
-          {lang === "bg" ? "Няма данни за избрания филтър." : "No data for the selected filters."}
+          {lang === "bg" ? "Няма налични данни при избраните критерии." : "No data for the selected filters."}
         </div>
       ) : (
         <>
