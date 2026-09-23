@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SurveyRouteImport } from './routes/survey'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as MyDiaryRouteImport } from './routes/my-diary'
 import { Route as MyDataRouteImport } from './routes/my-data'
 import { Route as McpRouteImport } from './routes/mcp'
@@ -24,6 +25,11 @@ import { Route as ApiPublicHooksRefreshWeatherRouteImport } from './routes/api/p
 const SurveyRoute = SurveyRouteImport.update({
   id: '/survey',
   path: '/survey',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MyDiaryRoute = MyDiaryRouteImport.update({
@@ -88,6 +94,7 @@ export interface FileRoutesByFullPath {
   '/mcp': typeof McpRoute
   '/my-data': typeof MyDataRoute
   '/my-diary': typeof MyDiaryRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/survey': typeof SurveyRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -101,6 +108,7 @@ export interface FileRoutesByTo {
   '/mcp': typeof McpRoute
   '/my-data': typeof MyDataRoute
   '/my-diary': typeof MyDiaryRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/survey': typeof SurveyRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -115,6 +123,7 @@ export interface FileRoutesById {
   '/mcp': typeof McpRoute
   '/my-data': typeof MyDataRoute
   '/my-diary': typeof MyDiaryRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/survey': typeof SurveyRoute
   '/.mcp/list-tools': typeof Char91DotmcpChar93ListToolsRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -130,6 +139,7 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/my-data'
     | '/my-diary'
+    | '/reset-password'
     | '/survey'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
@@ -143,6 +153,7 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/my-data'
     | '/my-diary'
+    | '/reset-password'
     | '/survey'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
@@ -156,6 +167,7 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/my-data'
     | '/my-diary'
+    | '/reset-password'
     | '/survey'
     | '/.mcp/list-tools'
     | '/.well-known/oauth-protected-resource'
@@ -170,6 +182,7 @@ export interface RootRouteChildren {
   McpRoute: typeof McpRoute
   MyDataRoute: typeof MyDataRoute
   MyDiaryRoute: typeof MyDiaryRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SurveyRoute: typeof SurveyRoute
   Char91DotmcpChar93ListToolsRoute: typeof Char91DotmcpChar93ListToolsRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
@@ -184,6 +197,13 @@ declare module '@tanstack/react-router' {
       path: '/survey'
       fullPath: '/survey'
       preLoaderRoute: typeof SurveyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/my-diary': {
@@ -266,6 +286,7 @@ const rootRouteChildren: RootRouteChildren = {
   McpRoute: McpRoute,
   MyDataRoute: MyDataRoute,
   MyDiaryRoute: MyDiaryRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SurveyRoute: SurveyRoute,
   Char91DotmcpChar93ListToolsRoute: Char91DotmcpChar93ListToolsRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:

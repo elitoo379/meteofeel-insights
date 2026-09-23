@@ -185,6 +185,29 @@ export const STRINGS = {
     bg: "Проверете имейла си за потвърждение.",
     en: "Check your email to confirm your account.",
   },
+  forgot_password: { bg: "Забравена парола?", en: "Forgot password?" },
+  reset_send: { bg: "Изпрати връзка за нова парола", en: "Send reset link" },
+  reset_sent: {
+    bg: "Ако съществува регистрация с този имейл, изпратихме връзка за нова парола. Проверете пощата си.",
+    en: "If an account exists for this email, we've sent a reset link. Please check your inbox.",
+  },
+  reset_title: { bg: "Нова парола", en: "Set a new password" },
+  reset_sub: {
+    bg: "Въведете нова парола за профила си (минимум 8 знака).",
+    en: "Enter a new password for your account (at least 8 characters).",
+  },
+  reset_new_password: { bg: "Нова парола", en: "New password" },
+  reset_confirm_password: { bg: "Повторете паролата", en: "Repeat password" },
+  reset_save: { bg: "Запази новата парола", en: "Save new password" },
+  reset_mismatch: { bg: "Паролите не съвпадат.", en: "Passwords do not match." },
+  reset_saved: {
+    bg: "Паролата е обновена успешно. Вече можете да влезете.",
+    en: "Your password has been updated. You can sign in now.",
+  },
+  reset_invalid_link: {
+    bg: "Връзката за нова парола е невалидна или изтекла. Заявете нова от страницата за вход.",
+    en: "This reset link is invalid or expired. Request a new one from the sign-in page.",
+  },
 
   // Force refresh / cache status
   refresh_now: { bg: "Принудително обновяване", en: "Force refresh" },
