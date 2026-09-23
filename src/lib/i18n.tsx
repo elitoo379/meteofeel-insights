@@ -25,7 +25,7 @@ export const STRINGS = {
     en: "How does the weather affect your body?",
   },
   hero_sub: {
-    bg: "Споделете как се чувствате днес. Анонимно, кратко и научно. Помогнете ни да изследваме връзката между атмосферните промени и човешкото благосъстояние.",
+    bg: "Регистрирайте субективното си състояние за деня. Анонимно, кратко, по стандартизирана скала. Приносът ви подпомага изследването на връзката между атмосферната изменчивост и човешкото благосъстояние.",
     en: "Share how you feel today. Anonymous, brief, and scientific. Help us study the link between atmospheric change and human wellbeing.",
   },
   cta_take_survey: { bg: "Започнете проучването", en: "Take the survey" },
@@ -34,11 +34,11 @@ export const STRINGS = {
   // Survey
   survey_title: { bg: "Дневник на самочувствието", en: "Wellbeing diary" },
   survey_intro: {
-    bg: "Оценете всеки симптом за днес по скалата от -10 до +10. Анкетата е напълно анонимна. Имейлът е по желание – ще го използваме само за дневни напомняния.",
+    bg: "Оценете всеки симптом за текущия ден по скалата от -10 до +10. Анкетата се провежда изцяло анонимно. Електронната поща е по желание и служи единствено за дневни напомняния.",
     en: "Rate each symptom for today on a -10 to +10 scale. The survey is fully anonymous. Email is optional — used only for daily reminders.",
   },
   survey_scale_hint: {
-    bg: "Плъзнете към лявото за по-силни симптоми, към дясното за по-добро самочувствие. 0 = неутрално.",
+    bg: "Отместване наляво означава по-изразена симптоматика, надясно — по-добро субективно състояние. 0 съответства на неутрална оценка.",
     en: "Slide left for stronger symptoms, right for better wellbeing. 0 = neutral.",
   },
   survey_demographics: { bg: "Демографски данни", en: "Demographics" },
@@ -49,7 +49,7 @@ export const STRINGS = {
   field_age: { bg: "Възраст", en: "Age" },
   field_email: { bg: "Имейл (по желание)", en: "Email (optional)" },
   field_email_hint: {
-    bg: "Само за дневни напомняния. Не се споделя. Днешните напомняния спират автоматично след като изпратите отговора.",
+    bg: "Използва се единствено за дневни напомняния и не се предоставя на трети страни. Напомнянията за деня се преустановяват автоматично след подаване на отговора.",
     en: "For daily reminders only. Never shared. Today's reminders stop automatically once you submit.",
   },
   reminder_optin_label: {
@@ -57,14 +57,14 @@ export const STRINGS = {
     en: "I agree to receive daily email reminders",
   },
   reminder_optin_hint: {
-    bg: "Отбележете, за да въведете имейл. Без отметка имейлът не се записва.",
+    bg: "Отбележете, за да въведете адрес. Без отбелязано съгласие адресът не се регистрира.",
     en: "Check the box to enter an email. Without it, no email is stored.",
   },
   submit: { bg: "Изпрати", en: "Submit" },
   submitting: { bg: "Изпращане…", en: "Submitting…" },
   thanks_title: { bg: "Благодарим ви!", en: "Thank you!" },
   thanks_body: {
-    bg: "Вашите отговори са записани анонимно. Можете да участвате отново всеки ден.",
+    bg: "Отговорите ви са регистрирани анонимно. Възможно е ежедневно повторно участие.",
     en: "Your response has been recorded anonymously. You may participate again any day.",
   },
   submit_another: { bg: "Нов отговор", en: "Submit another" },
@@ -84,7 +84,7 @@ export const STRINGS = {
   weather_humidity: { bg: "Влажност", en: "Humidity" },
   weather_wind: { bg: "Вятър", en: "Wind" },
   weather_loading: { bg: "Зареждане на данни…", en: "Loading data…" },
-  weather_unavailable: { bg: "Данните не са достъпни в момента.", en: "Data temporarily unavailable." },
+  weather_unavailable: { bg: "Данните са временно недостъпни.", en: "Data temporarily unavailable." },
   above_norm: { bg: "над нормата", en: "above normal" },
   below_norm: { bg: "под нормата", en: "below normal" },
   near_norm: { bg: "близо до нормата", en: "near normal" },
@@ -120,12 +120,12 @@ export const STRINGS = {
   export_success: { bg: "Свалени отговори:", en: "Rows exported:" },
   chart_means: { bg: "Средни стойности по симптом", en: "Mean score by symptom" },
   chart_means_hint: {
-    bg: "Скала -10 (силни симптоми) … +10 (отлично). Зелената лента показва неутрална зона ±2.",
+    bg: "Скала от -10 (максимално изразена симптоматика) до +10 (оптимално състояние). Зелената лента отбелязва неутралния интервал ±2 точки.",
     en: "Scale -10 (severe symptoms) … +10 (excellent). Green band marks neutral zone ±2.",
   },
   chart_distribution: { bg: "Разпределение по възраст", en: "Distribution by age" },
   chart_responses_over_time: { bg: "Отговори във времето", en: "Responses over time" },
-  no_data: { bg: "Все още няма данни.", en: "No data yet." },
+  no_data: { bg: "Към момента липсват данни.", en: "No data yet." },
   filter_age: { bg: "Възрастова група", en: "Age group" },
   age_all: { bg: "Всички възрасти", en: "All ages" },
   axis_symptom: { bg: "Симптом", en: "Symptom" },
@@ -133,25 +133,25 @@ export const STRINGS = {
   axis_date: { bg: "Дата", en: "Date" },
   axis_responses_day: { bg: "Отговори (брой/ден)", en: "Responses (count/day)" },
   axis_age_group: { bg: "Възрастова група (години)", en: "Age group (years)" },
-  axis_participants: { bg: "Участници (брой)", en: "Participants (count)" },
-  legend_mean: { bg: "Средно (n отговори)", en: "Mean (n responses)" },
+  axis_participants: { bg: "Анкетьори (брой)", en: "Participants (count)" },
+  legend_mean: { bg: "Средна стойност (n отговора)", en: "Mean (n responses)" },
   legend_neutral_band: { bg: "Неутрална зона ±2 т.", en: "Neutral band ±2 pts" },
-  legend_severe: { bg: "Изразени симптоми (< -2)", en: "Severe symptoms (< -2)" },
-  legend_wellbeing: { bg: "Добро самочувствие (> +2)", en: "Good wellbeing (> +2)" },
+  legend_severe: { bg: "Изразена симптоматика (< -2)", en: "Severe symptoms (< -2)" },
+  legend_wellbeing: { bg: "Благоприятно състояние (> +2)", en: "Good wellbeing (> +2)" },
   filters_region_label: { bg: "Филтри за отговорите", en: "Response filters" },
-  chart_no_data: { bg: "Няма данни за избраните филтри.", en: "No data for the selected filters." },
+  chart_no_data: { bg: "Няма налични данни при избраните критерии.", en: "No data for the selected filters." },
   chart_loading: { bg: "Зареждане на графиката…", en: "Loading chart…" },
-  chart_error: { bg: "Неуспешно зареждане на данните.", en: "Failed to load data." },
+  chart_error: { bg: "Данните не бяха заредени успешно.", en: "Failed to load data." },
   chart_retry: { bg: "Опитай отново", en: "Retry" },
   chart_refreshing: { bg: "Обновяване…", en: "Refreshing…" },
   chart_weather_vs_norms: { bg: "Времето към момента на отговор спрямо нормите", en: "Weather at response time vs climate norms" },
   chart_weather_vs_norms_hint: {
-    bg: "Средно наблюдение на София (WMO 15614) при подадените отговори спрямо нормите 1991–2020.",
+    bg: "Осреднени наблюдения за София (WMO 15614) към момента на подаване на отговорите, съпоставени с климатичните норми 1991–2020.",
     en: "Mean Sofia (WMO 15614) observation across submitted responses vs 1991–2020 climate normals.",
   },
   chart_temp_anomaly_over_time: { bg: "Температурна аномалия във времето", en: "Temperature anomaly over time" },
   chart_temp_anomaly_hint: {
-    bg: "Разлика между наблюдаваната температура при отговора и месечната норма (°C).",
+    bg: "Отклонение на наблюдаваната температура към момента на отговора спрямо месечната климатична норма (°C).",
     en: "Difference between observed temperature at response time and the monthly norm (°C).",
   },
   weather_metric_temp: { bg: "Температура (°C)", en: "Temperature (°C)" },
@@ -174,7 +174,7 @@ export const STRINGS = {
   // Auth
   auth_title: { bg: "Достъп до личния ви дневник", en: "Access your personal diary" },
   auth_sub: {
-    bg: "Влезте, за да следите индивидуалния ход на собствените си самооценки във времето. Анонимното попълване остава достъпно без вход.",
+    bg: "Влезте, за да проследявате индивидуалната динамика на собствените си самооценки във времето. Анонимното участие остава достъпно без регистрация.",
     en: "Sign in to track the longitudinal course of your own self-reports. Anonymous submission remains available without an account.",
   },
   email: { bg: "Имейл", en: "Email" },
@@ -202,11 +202,11 @@ export const STRINGS = {
   // Personal diary
   diary_title: { bg: "Личен дневник", en: "Personal diary" },
   diary_sub: {
-    bg: "Индивидуален ход на собствените ви самооценки във времето. Данните не могат да бъдат изтегляни.",
+    bg: "Индивидуална динамика на собствените ви самооценки във времето. Експорт на данните не се предоставя.",
     en: "Longitudinal course of your own self-reports over time. Data cannot be downloaded.",
   },
   diary_empty: {
-    bg: "Все още нямате записи. Попълнете дневника за днес, за да започне индивидуалното проследяване.",
+    bg: "Към момента липсват записи. Попълнете дневника за текущия ден, за да започне индивидуалното проследяване.",
     en: "No entries yet. Submit today's diary to begin individual tracking.",
   },
   diary_take_today: { bg: "Попълни за днес", en: "Submit today's entry" },
@@ -216,7 +216,7 @@ export const STRINGS = {
   diary_last_entry: { bg: "Последен запис", en: "Latest entry" },
   diary_mean: { bg: "Средна стойност", en: "Mean value" },
   diary_no_download: {
-    bg: "С цел личен поверителен достъп, експорт на индивидуални данни е деактивиран.",
+    bg: "С оглед на поверителността експортът на индивидуални данни е деактивиран.",
     en: "For private personal access, export of individual data is disabled.",
   },
 
@@ -225,7 +225,7 @@ export const STRINGS = {
   dark_mode: { bg: "Тъмен режим", en: "Dark mode" },
   switch_lang: { bg: "EN", en: "BG" },
   footer_note: {
-    bg: "Изследователски проект. Данните се обработват анонимно.",
+    bg: "Изследователски проект. Данните се обработват анонимизирано.",
     en: "Research project. Data is processed anonymously.",
   },
 } satisfies Dict;
