@@ -6,8 +6,8 @@ import { ClipboardList, FileDown, FlaskConical, Microscope, ShieldCheck, Wind } 
 export const Route = createFileRoute("/learn-more")({
   head: () => ({
     meta: [
-      { title: "Научете повече · МетеоПулс" },
-      { name: "description", content: "Какво е метеочувствителност — научен преглед." },
+      { title: "Научете повече · Метеочувствителност" },
+      { name: "description", content: "Какво представлява метеочувствителността — научен преглед." },
     ],
   }),
   component: LearnMore,
@@ -108,7 +108,7 @@ const sectionsBg = [
     icon: ShieldCheck,
     title: "Защо това проучване?",
     paragraphs: [
-      "Данните за метеочувствителността в България са оскъдни. Цел на МетеоПулс е да събере надеждна, анонимна и продължителна извадка от субективни оценки на симптомите, която да съпоставим с обективните метеорологични данни за София (норма 1991–2020).",
+      "Данните за метеочувствителността в България са оскъдни. Цел на настоящото проучване е да събере надеждна, анонимна и продължителна извадка от субективни оценки на симптомите, която да съпоставим с обективните метеорологични данни за София (норма 1991–2020).",
       "Резултатите ще помогнат за по-доброто разбиране на честотата и спектъра на симптомите, връзката им с конкретни атмосферни параметри и за разработването на превантивни препоръки.",
     ],
   },
@@ -151,7 +151,7 @@ const sectionsEn = [
     icon: FlaskConical,
     title: "Methodology",
     paragraphs: [
-      "Each respondent rates 10 symptoms on a bipolar -10..+10 scale where -10 means the strongest expression of the symptom and +10 means excellent wellbeing. Demographics include sex and age; email is optional and used only for daily reminders.",
+      "Each participant rates 10 symptoms on a bipolar -10..+10 scale where -10 means the strongest expression of the symptom and +10 means excellent wellbeing. Demographics include sex and age; email is optional and used only for daily reminders.",
       "The survey is fully anonymous. We do not store IP addresses or other identifiers. Access to the aggregated results is restricted to the research team.",
     ],
   },
