@@ -25,7 +25,7 @@ export const STRINGS = {
     en: "How does the weather affect your body?",
   },
   hero_sub: {
-    bg: "Регистрирайте субективното си състояние за деня. Анонимно, кратко, по стандартизирана скала. Приносът ви подпомага изследването на връзката между атмосферната изменчивост и състоянието на човешкото тяло.",
+    bg: "Споделете как се чувствате днес. Анонимно и кратко - ще бъде използвано за научен проект. Помогнете ни да изследваме връзката между атмосферната изменчивост и състоянието на човешкото тяло.",
     en: "Register your subjective state for the day. Anonymous, brief, on a standardized scale. Your contribution supports the study of the link between atmospheric variability and the state of the human body.",
   },
   cta_take_survey: { bg: "Започнете проучването", en: "Take the survey" },
