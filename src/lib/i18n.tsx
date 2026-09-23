@@ -34,7 +34,7 @@ export const STRINGS = {
   // Survey
   survey_title: { bg: "Дневник на метеочувствителността", en: "Wellbeing diary" },
   survey_intro: {
-    bg: "Оценете всеки симптом за текущия ден по скалата от -10 до +10. Анкетата се провежда изцяло анонимно. Електронната поща е по желание и служи единствено за дневни напомняния.",
+    bg: "Оценете всеки симптом за текущия ден по скалата от -10 до +10. Анкетата се провежда изцяло анонимно.\u00a0",
     en: "Rate each symptom for today on a -10 to +10 scale. The survey is fully anonymous. Email is optional — used only for daily reminders.",
   },
   survey_scale_hint: {
