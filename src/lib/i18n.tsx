@@ -25,8 +25,8 @@ export const STRINGS = {
     en: "How does the weather affect your body?",
   },
   hero_sub: {
-    bg: "Споделете как се чувствате днес. Анонимно и кратко - ще бъде използвано за научен проект. Помогнете ни да изследваме връзката между атмосферните промени и човешкото .",
-    en: "Share how you feel today. Anonymous, brief, and scientific. Help us study the link between atmospheric change and human wellbeing.",
+    bg: "Регистрирайте субективното си състояние за деня. Анонимно, кратко, по стандартизирана скала. Приносът ви подпомага изследването на връзката между атмосферната изменчивост и състоянието на човешкото тяло.",
+    en: "Register your subjective state for the day. Anonymous, brief, on a standardized scale. Your contribution supports the study of the link between atmospheric variability and the state of the human body.",
   },
   cta_take_survey: { bg: "Започнете проучването", en: "Take the survey" },
   cta_learn_more: { bg: "Научете повече", en: "Learn more" },
@@ -133,7 +133,7 @@ export const STRINGS = {
   axis_date: { bg: "Дата", en: "Date" },
   axis_responses_day: { bg: "Отговори (брой/ден)", en: "Responses (count/day)" },
   axis_age_group: { bg: "Възрастова група (години)", en: "Age group (years)" },
-  axis_participants: { bg: "�анкетирани лица (брой)", en: "Participants (count)" },
+  axis_participants: { bg: "Анкетирани лица (брой)", en: "Participants (count)" },
   legend_mean: { bg: "Средна стойност (n отговора)", en: "Mean (n responses)" },
   legend_neutral_band: { bg: "Неутрална зона ±2 т.", en: "Neutral band ±2 pts" },
   legend_severe: { bg: "Изразена симптоматика (< -2)", en: "Severe symptoms (< -2)" },
@@ -168,8 +168,6 @@ export const STRINGS = {
   live_connecting: { bg: "Свързване с live канала…", en: "Connecting to live updates…" },
   live_error: { bg: "Няма връзка на живо", en: "Live updates disconnected" },
   live_reconnect: { bg: "Свържи отново", en: "Reconnect" },
-
-
 
   // Auth
   auth_title: { bg: "Достъп до личния ви дневник", en: "Access your personal diary" },
