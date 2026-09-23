@@ -21,11 +21,11 @@ export const STRINGS = {
 
   // Hero
   hero_title: {
-    bg: "Как времето влияе на вашето тяло?",
+    bg: "Как влияе\u00a0времето на вашето тяло?",
     en: "How does the weather affect your body?",
   },
   hero_sub: {
-    bg: "Регистрирайте субективното си състояние за деня. Анонимно, кратко, по стандартизирана скала. Приносът ви подпомага изследването на връзката между атмосферната изменчивост и човешкото благосъстояние.",
+    bg: "Споделете как се чувствате днес. Анонимно и кратко - ще бъде използвано за научен проект. Помогнете ни да изследваме връзката между атмосферните промени и човешкото .",
     en: "Share how you feel today. Anonymous, brief, and scientific. Help us study the link between atmospheric change and human wellbeing.",
   },
   cta_take_survey: { bg: "Започнете проучването", en: "Take the survey" },
