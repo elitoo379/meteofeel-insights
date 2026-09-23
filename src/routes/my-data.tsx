@@ -840,7 +840,7 @@ function AgeDistributionChart({ data, lang, t, loading, error, onRetry }: { data
     pct: total ? Math.round((counts[b] / total) * 100) : 0,
   }));
   const empty = total === 0;
-  const unit = lang === "bg" ? "анк." : "n";
+  const unit = lang === "bg" ? "лице" : "n";
   return (
     <ChartCard
       title={t("chart_distribution")}
@@ -883,13 +883,13 @@ function AgeDistributionChart({ data, lang, t, loading, error, onRetry }: { data
             contentStyle={tooltipStyle}
             formatter={(_v: number, _k, entry: any) => {
               const p = entry?.payload ?? {};
-              return [`${p.count} ${unit} (${p.pct}%)`, lang === "bg" ? "�анкетирани лица" : "Participants"];
+              return [`${p.count} ${unit} (${p.pct}%)`, lang === "bg" ? "анкетирани лица" : "Participants"];
             }}
           />
           <Legend wrapperStyle={{ fontSize: 12 }} />
           <Bar
             dataKey="count"
-            name={lang === "bg" ? "�анкетирани лица (брой)" : "Participants (count)"}
+            name={lang === "bg" ? "анкетирани лица (брой)" : "Participants (count)"}
             fill="hsl(var(--primary))"
             radius={[6, 6, 0, 0]}
           />
