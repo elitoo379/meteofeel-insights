@@ -54,6 +54,21 @@ function AuthPage() {
     }
   }
 
+  async function handleReset() {
+    const parsed = schema.shape.email.safeParse(email);
+    if (!parsed.success) {
+      toast.error(t("validation_email"));
+      return;
+    }
+    setLoading(true);
+    const { error } = await supabase.auth.resetPasswordForEmail(parsed.data, {
+      redirectTo: `${window.location.origin}/reset-password`,
+    });
+    setLoading(false);
+    if (error) return toast.error(error.message);
+    toast.success(t("reset_sent"));
+  }
+
   return (
     <section className="mx-auto max-w-md px-4 py-16">
       <h1 className="font-display text-3xl font-bold">{t("auth_title")}</h1>
