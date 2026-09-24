@@ -19,6 +19,7 @@ export type AdminResponse = {
   age: number;
   answers: Record<string, number>;
   language: string;
+  comment: string | null;
   created_at: string;
   weather_snapshot: WeatherSnapshot;
 };
@@ -40,7 +41,7 @@ export const listResponses = createServerFn({ method: "GET" })
     await assertAdmin(supabase, userId);
     const { data, error } = await supabase
       .from("survey_responses")
-      .select("id,email,sex,age,answers,language,created_at,weather_snapshot")
+      .select("id,email,sex,age,answers,comment,language,created_at,weather_snapshot")
       .order("created_at", { ascending: false })
       .limit(5000);
     if (error) throw new Error(error.message);
@@ -67,7 +68,7 @@ export const exportResponsesCsv = createServerFn({ method: "POST" })
 
     let q = supabase
       .from("survey_responses")
-      .select("id,email,sex,age,answers,language,created_at,weather_snapshot")
+      .select("id,email,sex,age,answers,comment,language,created_at,weather_snapshot")
       .order("created_at", { ascending: false });
 
     if (filters.startDate) q = q.gte("created_at", filters.startDate);
@@ -93,6 +94,7 @@ export const exportResponsesCsv = createServerFn({ method: "POST" })
     const header = [
       "id","created_at","language","sex","age","email",
       ...symptomKeys,
+      "comment",
       "weather_temp_c","weather_pressure_hpa","weather_humidity_pct","weather_wind_ms","weather_observed_at",
       "answers_json",
     ];
@@ -109,6 +111,7 @@ export const exportResponsesCsv = createServerFn({ method: "POST" })
         String(r.age),
         csvEscape(r.email ?? ""),
         ...symptomKeys.map((k) => (ans[k] !== undefined ? String(ans[k]) : "")),
+        csvEscape(r.comment ?? ""),
         wv("temp"),
         wv("pressure"),
         wv("humidity"),

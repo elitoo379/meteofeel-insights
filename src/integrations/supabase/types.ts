@@ -18,6 +18,7 @@ export type Database = {
         Row: {
           age: number
           answers: Json
+          comment: string | null
           created_at: string
           email: string | null
           email_opt_in: boolean
@@ -32,6 +33,7 @@ export type Database = {
         Insert: {
           age: number
           answers: Json
+          comment?: string | null
           created_at?: string
           email?: string | null
           email_opt_in?: boolean
@@ -46,6 +48,7 @@ export type Database = {
         Update: {
           age?: number
           answers?: Json
+          comment?: string | null
           created_at?: string
           email?: string | null
           email_opt_in?: boolean
