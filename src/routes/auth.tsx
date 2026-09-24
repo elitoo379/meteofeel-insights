@@ -94,6 +94,16 @@ function AuthPage() {
               {mode === "signin" ? <LogIn className="h-4 w-4" /> : <UserPlus className="h-4 w-4" />}
               {mode === "signin" ? t("sign_in") : t("sign_up")}
             </Button>
+            {mode === "signin" && (
+              <button
+                type="button"
+                disabled={loading}
+                onClick={handleReset}
+                className="w-full rounded-md py-1 text-center text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-60"
+              >
+                {t("forgot_password")}
+              </button>
+            )}
           </TabsContent>
         ))}
       </Tabs>
