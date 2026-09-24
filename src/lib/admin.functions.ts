@@ -69,7 +69,7 @@ export const exportResponsesCsv = createServerFn({ method: "POST" })
     let q = supabase
       .from("survey_responses")
       .select("id,email,sex,age,answers,comment,language,created_at,weather_snapshot")
-      .order("created_at", { ascending: false });
+      .order("created_at", { ascending: true });
 
     if (filters.startDate) q = q.gte("created_at", filters.startDate);
     if (filters.endDate) {
