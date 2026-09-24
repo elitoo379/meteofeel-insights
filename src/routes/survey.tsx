@@ -89,6 +89,7 @@ function SurveyPage() {
       email_opt_in: storedEmail !== null,
       reminder_completed_on: sofiaToday,
       answers,
+      comment: comment.trim() !== "" ? comment.trim() : null,
       language: lang,
       user_agent: typeof navigator !== "undefined" ? navigator.userAgent.slice(0, 200) : null,
       user_id: uid,
@@ -118,6 +119,7 @@ function SurveyPage() {
               setDone(false);
               setAnswers(Object.fromEntries(QUESTIONS.map((q) => [q.key, 0])));
               setSex(""); setAge(""); setEmail(""); setEmailOptIn(false);
+              setComment("");
             }}
           >
             {t("submit_another")}
