@@ -138,7 +138,7 @@
 
 @layer base {
   * { border-color: var(--color-border); }
-  html { font-family: var(--font-sans); }
+  html { font-family: var(--font-sans); font-size: 19px; }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
