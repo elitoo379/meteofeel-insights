@@ -12,6 +12,7 @@ import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Textarea } from "@/components/ui/textarea";
 import { CheckCircle2, Send } from "lucide-react";
 
 
@@ -242,6 +243,20 @@ function SurveyPage() {
             </div>
           </div>
         </fieldset>
+
+        <div className="rounded-2xl border border-border bg-card p-5">
+          <Label htmlFor="comment" className="text-sm leading-snug">
+            {t("field_comment")} <span className="font-normal text-muted-foreground">{t("field_comment_optional")}</span>
+          </Label>
+          <Textarea
+            id="comment"
+            value={comment}
+            onChange={(e) => setComment(e.target.value)}
+            maxLength={1000}
+            rows={4}
+            className="mt-3 resize-y"
+          />
+        </div>
 
         <Button type="submit" size="lg" className="w-full gap-2" disabled={submitting}>
           <Send className="h-4 w-4" />
