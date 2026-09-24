@@ -6,10 +6,10 @@ type Dict = Record<string, { bg: string; en: string }>;
 
 export const STRINGS = {
   // Brand & nav
-  brand: { bg: "Метеочувствителност", en: "MeteoPulse" },
+  brand: { bg: "Метеочувствителност", en: "Meteosensitivity" },
   tagline: {
     bg: "Анонимно проучване за метеочувствителност",
-    en: "Anonymous meteosensitivity study",
+    en: "Anonymous meteosensitivity survey",
   },
   nav_home: { bg: "Начало", en: "Home" },
   nav_survey: { bg: "Проучване", en: "Survey" },
@@ -21,12 +21,12 @@ export const STRINGS = {
 
   // Hero
   hero_title: {
-    bg: "Как влияе\u00a0времето на вашето тяло?",
-    en: "How does the weather affect your body?",
+    bg: "Как влияе\u00a0времето на вашето тяло и себеусещане?",
+    en: "How does the weather affect your body and sense of self?",
   },
   hero_sub: {
-    bg: "Споделете как се чувствате днес. Анонимно и кратко - ще бъде използвано за научен проект. Помогнете ни да изследваме връзката между атмосферната изменчивост и състоянието на човешкото тяло.",
-    en: "Register your subjective state for the day. Anonymous, brief, on a standardized scale. Your contribution supports the study of the link between atmospheric variability and the state of the human body.",
+    bg: "Споделете как се чувствате днес. Анонимно и кратко - ще бъде използвано за научен проект. Помогнете ни да изследваме влиянието на атмосферните условия върху човека.",
+    en: "Register your subjective state for the day. Anonymous, brief - it will be used in a scientific project. Your contribution supports the study of the link between atmospheric variability and the state of the human body.",
   },
   cta_take_survey: { bg: "Започнете проучването", en: "Take the survey" },
   cta_learn_more: { bg: "Научете повече", en: "Learn more" },
@@ -193,10 +193,10 @@ export const STRINGS = {
   forgot_password: { bg: "Забравена парола?", en: "Forgot password?" },
   reset_send: { bg: "Изпрати връзка за нова парола", en: "Send reset link" },
   reset_sent: {
-    bg: "Ако съществува регистрация с този имейл, изпратихме връзка за нова парола. Проверете пощата си.",
+    bg: "Ако съществува регистрация с този имейл, ще получите връзка за нова парола. Проверете пощата си.",
     en: "If an account exists for this email, we've sent a reset link. Please check your inbox.",
   },
-  reset_title: { bg: "Нова парола", en: "Set a new password" },
+  reset_title: { bg: "Нова парола (минимум 8 знака)", en: "Set a new password (at least 8 characters)" },
   reset_sub: {
     bg: "Въведете нова парола за профила си (минимум 8 знака).",
     en: "Enter a new password for your account (at least 8 characters).",
@@ -223,7 +223,7 @@ export const STRINGS = {
   cache_observed_at: { bg: "Час на наблюдението (UTC)", en: "Observation time (UTC)" },
   cache_fetched_at: { bg: "Последно извличане", en: "Last fetch" },
   cache_last_error: { bg: "Последна грешка", en: "Last error" },
-  cache_none: { bg: "Все още няма кеширано наблюдение.", en: "No cached observation yet." },
+  cache_none: { bg: "Все още няма наблюдение.", en: "No cached observation yet." },
 
   // Personal diary
   diary_title: { bg: "Личен дневник", en: "Personal diary" },
@@ -237,7 +237,7 @@ export const STRINGS = {
   },
   diary_take_today: { bg: "Попълни за днес", en: "Submit today's entry" },
   diary_pick_symptom: { bg: "Симптом", en: "Symptom" },
-  diary_chart_title: { bg: "Времеви ред на избрания симптом", en: "Time series of the selected symptom" },
+  diary_chart_title: { bg: "Времеви ход на избрания симптом", en: "Time series of the selected symptom" },
   diary_count: { bg: "Записи", en: "Entries" },
   diary_last_entry: { bg: "Последен запис", en: "Latest entry" },
   diary_mean: { bg: "Средна стойност", en: "Mean value" },
@@ -251,7 +251,7 @@ export const STRINGS = {
   dark_mode: { bg: "Тъмен режим", en: "Dark mode" },
   switch_lang: { bg: "EN", en: "BG" },
   footer_note: {
-    bg: "Изследователски проект. Данните се обработват анонимизирано.",
+    bg: "Изследователски проект. Данните се обработват анонимно.",
     en: "Research project. Data is processed anonymously.",
   },
 } satisfies Dict;
