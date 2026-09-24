@@ -68,7 +68,7 @@ export const exportResponsesCsv = createServerFn({ method: "POST" })
 
     let q = supabase
       .from("survey_responses")
-      .select("id,email,sex,age,answers,language,created_at,weather_snapshot")
+      .select("id,email,sex,age,answers,comment,language,created_at,weather_snapshot")
       .order("created_at", { ascending: false });
 
     if (filters.startDate) q = q.gte("created_at", filters.startDate);
@@ -94,6 +94,7 @@ export const exportResponsesCsv = createServerFn({ method: "POST" })
     const header = [
       "id","created_at","language","sex","age","email",
       ...symptomKeys,
+      "comment",
       "weather_temp_c","weather_pressure_hpa","weather_humidity_pct","weather_wind_ms","weather_observed_at",
       "answers_json",
     ];
