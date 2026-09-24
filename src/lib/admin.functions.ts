@@ -19,6 +19,7 @@ export type AdminResponse = {
   age: number;
   answers: Record<string, number>;
   language: string;
+  comment: string | null;
   created_at: string;
   weather_snapshot: WeatherSnapshot;
 };
@@ -40,7 +41,7 @@ export const listResponses = createServerFn({ method: "GET" })
     await assertAdmin(supabase, userId);
     const { data, error } = await supabase
       .from("survey_responses")
-      .select("id,email,sex,age,answers,language,created_at,weather_snapshot")
+      .select("id,email,sex,age,answers,comment,language,created_at,weather_snapshot")
       .order("created_at", { ascending: false })
       .limit(5000);
     if (error) throw new Error(error.message);
