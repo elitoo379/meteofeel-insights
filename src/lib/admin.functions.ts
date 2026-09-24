@@ -111,6 +111,7 @@ export const exportResponsesCsv = createServerFn({ method: "POST" })
         String(r.age),
         csvEscape(r.email ?? ""),
         ...symptomKeys.map((k) => (ans[k] !== undefined ? String(ans[k]) : "")),
+        csvEscape(r.comment ?? ""),
         wv("temp"),
         wv("pressure"),
         wv("humidity"),
