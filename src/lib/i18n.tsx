@@ -49,19 +49,19 @@ export const STRINGS = {
   field_age: { bg: "Възраст", en: "Age" },
   field_email: { bg: "Имейл (по желание)", en: "Email (optional)" },
   field_email_hint: {
-    bg: "Използва се единствено за дневни напомняния и не се предоставя на трети страни. Напомнянията за деня се преустановяват автоматично след подаване на отговора.",
+    bg: "Използва се единствено за дневни напомняния и не се предоставя на трети страни. Напомнянията за деня се преустановяват автоматично след подаване на отговора. (в процес на разработка)",
     en: "For daily reminders only. Never shared. Today's reminders stop automatically once you submit.",
   },
-  survey_desease: {bg: "Имаете ли придружаващи заболявания?", en: "Do you have any co-existing conditions?"},
+  survey_desease: { bg: "Имаете ли придружаващи заболявания?", en: "Do you have any co-existing conditions?" },
   ans_yes: { bg: "Да", en: "Yes" },
   ans_no: { bg: "Не", en: "No" },
   field_comment: {
-    bg: "Споделете допълнителна информация от значение за Вашите резултати (по желание).",
-    en: "Share additional information relevant to your results (optional).",
+    bg: "Споделете допълнителна информация от значение за Вашите резултати.",
+    en: "Share additional information relevant to your results.",
   },
   field_comment_optional: { bg: "(по желание)", en: "(optional)" },
   reminder_optin_label: {
-    bg: "Съгласявам се да получавам дневни напомняния по имейл",
+    bg: "Желая да получавам дневни напомняния по имейл",
     en: "I agree to receive daily email reminders",
   },
   reminder_optin_hint: {
@@ -72,7 +72,7 @@ export const STRINGS = {
   submitting: { bg: "Изпращане…", en: "Submitting…" },
   thanks_title: { bg: "Благодарим ви!", en: "Thank you!" },
   thanks_body: {
-    bg: "Отговорите ви са регистрирани анонимно. Възможно е ежедневно повторно участие.",
+    bg: "Отговорите ви са регистрирани. Възможно е повторно дневно участие. Очакваме Ви утре!",
     en: "Your response has been recorded anonymously. You may participate again any day.",
   },
   submit_another: { bg: "Нов отговор", en: "Submit another" },
