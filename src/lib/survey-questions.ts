@@ -10,6 +10,9 @@ export type Question = {
   /** label at -10 (worst / most severe) */
   minBg: string;
   minEn: string;
+  /** label at 0 (normal) */
+  midBg: string;
+  midEn: string;
   /** label at +10 (best / absent) */
   maxBg: string;
   maxEn: string;
