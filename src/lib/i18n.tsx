@@ -34,12 +34,12 @@ export const STRINGS = {
   // Survey
   survey_title: { bg: "Дневник на метеочувствителността", en: "Wellbeing diary" },
   survey_intro: {
-    bg: "Оценете всеки симптом за текущия ден по скалата от -10 до +10. Анкетата се провежда изцяло анонимно.\u00a0",
-    en: "Rate each symptom for today on a -10 to +10 scale. The survey is fully anonymous. Email is optional — used only for daily reminders.",
+    bg: "Оценете моментното си себеусещането по следните признаци:\u00a0",
+    en: "Rate your current sense of self based on the following indicators:",
   },
   survey_scale_hint: {
-    bg: "Отместване наляво означава по-изразена симптоматика, надясно — по-добро субективно състояние. 0 съответства на неутрална оценка.",
-    en: "Slide left for stronger symptoms, right for better wellbeing. 0 = neutral.",
+    bg: "0 - нормално, както обикновено; отместване наляво към -10 показва силно влошено субективно състояние; отместване надясно към +10 показва силно подобрено субективно състояние.",
+    en: "0 – normal, as usual; a shift to the left towards -10 indicates a severely worsened subjective state; a shift to the right towards +10 indicates a significantly improved subjective state.",
   },
   survey_demographics: { bg: "Демографски данни", en: "Demographics" },
   field_sex: { bg: "Пол", en: "Sex" },
@@ -50,7 +50,7 @@ export const STRINGS = {
   field_email: { bg: "Имейл (по желание)", en: "Email (optional)" },
   field_email_hint: {
     bg: "Използва се единствено за дневни напомняния и не се предоставя на трети страни. Напомнянията за деня се преустановяват автоматично след подаване на отговора. (в процес на разработка)",
-    en: "For daily reminders only. Never shared. Today's reminders stop automatically once you submit.",
+    en: "For daily reminders only. Never shared. Today's reminders stop automatically once you submit. (in progress)",
   },
   survey_desease: { bg: "Имаете ли придружаващи заболявания?", en: "Do you have any co-existing conditions?" },
   ans_yes: { bg: "Да", en: "Yes" },
