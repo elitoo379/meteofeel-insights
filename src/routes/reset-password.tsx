@@ -55,8 +55,8 @@ function ResetPasswordPage() {
   }
 
   return (
-    <section className="mx-auto max-w-md px-4 py-16">
-      <h1 className="font-display text-3xl font-bold">{t("reset_title")}</h1>
+    <section className="mx-auto max-w-md px-3 py-10 sm:px-4 sm:py-16">
+      <h1 className="break-words font-display text-2xl font-bold sm:text-3xl">{t("reset_title")}</h1>
       <p className="mt-2 text-sm text-muted-foreground">{t("reset_sub")}</p>
 
       {ready === false ? (
@@ -64,7 +64,7 @@ function ResetPasswordPage() {
           {t("reset_invalid_link")}
         </p>
       ) : (
-        <div className="mt-6 space-y-4 rounded-2xl border border-border bg-card p-5">
+        <div className="mt-6 space-y-4 rounded-2xl border border-border bg-card p-4 sm:p-5">
           <div>
             <Label htmlFor="new-pw">{t("reset_new_password")}</Label>
             <Input

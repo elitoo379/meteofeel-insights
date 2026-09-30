@@ -24,7 +24,7 @@ export const QUESTIONS: Question[] = [
     bg: "Енергичност",
     en: "Energy levels",
     minBg: "Влошено", minEn: "Deteriorated",
-    midBG: "Нормално", midEn: "Normal", 
+    midBg: "Нормално", midEn: "Normal", 
     maxBg: "Подобрено", maxEn: "Improved",
   },
   {
@@ -32,7 +32,7 @@ export const QUESTIONS: Question[] = [
     bg: "Главоболие",
     en: "Headache",
     minBg: "Влошено", minEn: "Deteriorated",
-    midBG: "Нормално", midEn: "Normal", 
+    midBg: "Нормално", midEn: "Normal", 
     maxBg: "Подобрено", maxEn: "Improved",
   },
   {
@@ -40,7 +40,7 @@ export const QUESTIONS: Question[] = [
     bg: "Световъртеж",
     en: "Dizziness",
     minBg: "Влошено", minEn: "Deteriorated",
-    midBG: "Нормално", midEn: "Normal", 
+    midBg: "Нормално", midEn: "Normal", 
     maxBg: "Подобрено", maxEn: "Improved",
   },
   {
@@ -48,7 +48,7 @@ export const QUESTIONS: Question[] = [
     bg: "Сърдечен ритъм",
     en: "Heart rate",
     minBg: "Влошено", minEn: "Deteriorated",
-    midBG: "Нормално", midEn: "Normal", 
+    midBg: "Нормално", midEn: "Normal", 
     maxBg: "Подобрено", maxEn: "Improved",
   },
   {
@@ -56,7 +56,7 @@ export const QUESTIONS: Question[] = [
     bg: "Дишане",
     en: "Respiration",
     minBg: "Влошено", minEn: "Deteriorated",
-    midBG: "Нормално", midEn: "Normal", 
+    midBg: "Нормално", midEn: "Normal", 
     maxBg: "Подобрено", maxEn: "Improved",
   },
   {
@@ -64,7 +64,7 @@ export const QUESTIONS: Question[] = [
     bg: "Мускулна болка",
     en: "Muscle pain",
     minBg: "Влошено", minEn: "Deteriorated",
-    midBG: "Нормално", midEn: "Normal", 
+    midBg: "Нормално", midEn: "Normal", 
     maxBg: "Подобрено", maxEn: "Improved",
   },
   {
@@ -72,7 +72,7 @@ export const QUESTIONS: Question[] = [
     bg: "Ставни болки",
     en: "Joint pain",
     minBg: "Влошено", minEn: "Deteriorated",
-    midBG: "Нормално", midEn: "Normal", 
+    midBg: "Нормално", midEn: "Normal", 
     maxBg: "Подобрено", maxEn: "Improved",
   },
   {
@@ -80,7 +80,7 @@ export const QUESTIONS: Question[] = [
     bg: "Качество на съня",
     en: "Sleep quality",
     minBg: "Влошено", minEn: "Deteriorated",
-    midBG: "Нормално", midEn: "Normal", 
+    midBg: "Нормално", midEn: "Normal", 
     maxBg: "Подобрено", maxEn: "Improved",
   },
   {
@@ -88,7 +88,7 @@ export const QUESTIONS: Question[] = [
     bg: "Гадене / Храносмилателни проблеми",
     en: "Nausea / Digestive problems",
     minBg: "Влошено", minEn: "Deteriorated",
-    midBG: "Нормално", midEn: "Normal", 
+    midBg: "Нормално", midEn: "Normal", 
     maxBg: "Подобрено", maxEn: "Improved",
   },
   {
@@ -96,7 +96,7 @@ export const QUESTIONS: Question[] = [
     bg: "Концентрация / Тревожност / Психика",
     en: "Concentration / Anxiety / Mentality",
     minBg: "Влошено", minEn: "Deteriorated",
-    midBG: "Нормално", midEn: "Normal", 
+    midBg: "Нормално", midEn: "Normal", 
     maxBg: "Подобрено", maxEn: "Improved",
   },
 ];

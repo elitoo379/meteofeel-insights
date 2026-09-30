@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Preserve desktop layouts from the `sm` breakpoint upward; mobile-only fit adjustments belong below `sm` so phone improvements do not alter desktop presentation.

@@ -1,5 +1,5 @@
 import { Link, useRouter } from "@tanstack/react-router";
-import { Moon, Sun, Languages, LogOut, BarChart3, NotebookPen } from "lucide-react";
+import { Moon, Sun, Languages, LogIn, LogOut, BarChart3, NotebookPen } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
 import { Button } from "@/components/ui/button";
@@ -51,10 +51,10 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border/60 bg-background/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
-        <Link to="/" className="flex items-center gap-2 font-display text-lg font-semibold tracking-tight">
-          <CloudGlyph />
-          <span>{t("brand")}</span>
+      <div className="mx-auto grid min-h-16 max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-2 px-3 py-2 sm:flex sm:h-16 sm:justify-between sm:gap-4 sm:px-4 sm:py-0">
+        <Link to="/" className="flex min-w-0 items-center gap-2 font-display text-base font-semibold tracking-tight sm:text-lg">
+          <span className="shrink-0"><CloudGlyph /></span>
+          <span className="truncate">{t("brand")}</span>
         </Link>
 
         <nav className="hidden gap-1 sm:flex">
@@ -101,7 +101,7 @@ export function SiteHeader() {
           )}
         </nav>
 
-        <div className="flex items-center gap-1">
+        <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
           <Button
             variant="ghost"
             size="sm"
@@ -112,14 +112,15 @@ export function SiteHeader() {
                 : "Language: English. Switch to Bulgarian"
             }
             title={lang === "bg" ? "Български / English" : "English / Български"}
-            className="gap-1.5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            className="h-9 w-9 gap-1.5 px-0 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:w-auto sm:px-3"
           >
             <Languages className="h-4 w-4" aria-hidden="true" />
-            <span aria-hidden="true" className="text-xs font-semibold tabular-nums">
+            <span aria-hidden="true" className="hidden text-xs font-semibold tabular-nums sm:inline">
               <span className={lang === "bg" ? "text-foreground" : "text-muted-foreground/70"}>BG</span>
               <span className="mx-1 text-muted-foreground/50">/</span>
               <span className={lang === "en" ? "text-foreground" : "text-muted-foreground/70"}>EN</span>
             </span>
+            <span aria-hidden="true" className="text-xs font-semibold sm:hidden">{lang === "bg" ? "EN" : "BG"}</span>
           </Button>
           <Button
             variant="ghost"
@@ -142,14 +143,17 @@ export function SiteHeader() {
                   <span className="sr-only">{t("nav_diary")}</span>
                 </span>
               </Link>
-              <Button variant="ghost" size="sm" onClick={signOut} aria-label={t("nav_signout")} className="gap-1.5 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
+              <Button variant="ghost" size="sm" onClick={signOut} aria-label={t("nav_signout")} className="h-9 w-9 gap-1.5 px-0 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:w-auto sm:px-3">
                 <LogOut className="h-4 w-4" aria-hidden="true" />
                 <span className="hidden sm:inline">{t("nav_signout")}</span>
               </Button>
             </>
           ) : (
             <Link to="/auth" className="focus-visible:outline-none">
-              <Button variant="ghost" size="sm" className="focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">{t("nav_signin")}</Button>
+              <Button variant="ghost" size="sm" aria-label={t("nav_signin")} className="h-9 w-9 px-0 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:w-auto sm:px-3">
+                <LogIn className="h-4 w-4 sm:hidden" aria-hidden="true" />
+                <span className="hidden sm:inline">{t("nav_signin")}</span>
+              </Button>
             </Link>
           )}
         </div>

@@ -17,19 +17,19 @@ function LearnMore() {
   const { t, lang } = useI18n();
   const sections = lang === "bg" ? sectionsBg : sectionsEn;
   return (
-    <article className="mx-auto max-w-3xl px-4 py-12">
+    <article className="mx-auto max-w-3xl px-3 py-8 sm:px-4 sm:py-12">
       <header className="mb-10">
         <span className="inline-flex items-center gap-2 rounded-full border border-border bg-muted/50 px-3 py-1 text-xs font-medium uppercase tracking-wider text-muted-foreground">
           <FlaskConical className="h-3 w-3" /> {lang === "bg" ? "Научен преглед" : "Scientific overview"}
         </span>
-        <h1 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">{t("learn_title")}</h1>
+        <h1 className="mt-3 break-words font-display text-3xl font-bold tracking-tight sm:text-5xl">{t("learn_title")}</h1>
       </header>
 
       <div className="space-y-8 text-base leading-relaxed text-foreground/90">
         {sections.map((s) => (
           <section key={s.title}>
-            <h2 className="mb-2 flex items-center gap-2 font-display text-xl font-semibold">
-              <s.icon className="h-5 w-5 text-primary" />
+             <h2 className="mb-2 grid grid-cols-[auto_minmax(0,1fr)] items-start gap-2 break-words font-display text-xl font-semibold">
+               <s.icon className="mt-1 h-5 w-5 shrink-0 text-primary" />
               {s.title}
             </h2>
             {s.paragraphs.map((p, i) => (
@@ -61,15 +61,15 @@ function LearnMore() {
               ? "Пълен документ с методология, междинни резултати и литература."
               : "Full document with methodology, interim results, and references."}
           </p>
-          <div className="mt-4 flex flex-wrap gap-3">
+          <div className="mt-4 grid gap-3 sm:flex sm:flex-wrap">
             <a href="/meteopulse-paper-bg.pdf" download>
-              <Button variant="outline" className="gap-2">
+              <Button variant="outline" className="w-full gap-2 px-3 sm:w-auto sm:px-4">
                 <FileDown className="h-4 w-4" aria-hidden="true" />
                 {lang === "bg" ? "Изтегли (български)" : "Download (Bulgarian)"}
               </Button>
             </a>
             <a href="/meteopulse-paper-en.pdf" download>
-              <Button variant="outline" className="gap-2">
+              <Button variant="outline" className="w-full gap-2 px-3 sm:w-auto sm:px-4">
                 <FileDown className="h-4 w-4" aria-hidden="true" />
                 {lang === "bg" ? "Изтегли (английски)" : "Download (English)"}
               </Button>
@@ -78,9 +78,9 @@ function LearnMore() {
         </section>
       </div>
 
-      <div className="mt-12 flex flex-wrap gap-3">
-        <Link to="/survey"><Button size="lg" className="gap-2"><ClipboardList className="h-4 w-4" />{t("cta_take_survey")}</Button></Link>
-        <Link to="/"><Button size="lg" variant="outline">{t("back_home")}</Button></Link>
+      <div className="mt-12 grid gap-3 sm:flex sm:flex-wrap">
+        <Link to="/survey"><Button size="lg" className="w-full gap-2 px-4 sm:w-auto sm:px-8"><ClipboardList className="h-4 w-4" />{t("cta_take_survey")}</Button></Link>
+        <Link to="/"><Button size="lg" variant="outline" className="w-full px-4 sm:w-auto sm:px-8">{t("back_home")}</Button></Link>
       </div>
 
     </article>
