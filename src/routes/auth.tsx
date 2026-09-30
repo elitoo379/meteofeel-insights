@@ -70,8 +70,8 @@ function AuthPage() {
   }
 
   return (
-    <section className="mx-auto max-w-md px-4 py-16">
-      <h1 className="font-display text-3xl font-bold">{t("auth_title")}</h1>
+    <section className="mx-auto max-w-md px-3 py-10 sm:px-4 sm:py-16">
+      <h1 className="break-words font-display text-2xl font-bold sm:text-3xl">{t("auth_title")}</h1>
       <p className="mt-2 text-sm text-muted-foreground">{t("auth_sub")}</p>
 
       <Tabs defaultValue="signin" className="mt-6">
@@ -81,7 +81,7 @@ function AuthPage() {
         </TabsList>
 
         {(["signin", "signup"] as const).map((mode) => (
-          <TabsContent key={mode} value={mode} className="space-y-4 rounded-2xl border border-border bg-card p-5">
+          <TabsContent key={mode} value={mode} className="space-y-4 rounded-2xl border border-border bg-card p-4 sm:p-5">
             <div>
               <Label htmlFor={`${mode}-email`}>{t("field_email")}</Label>
               <Input id={`${mode}-email`} type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />

@@ -232,10 +232,10 @@ function MyData() {
   const withEmail = filtered.filter((r) => r.email).length;
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-10">
+    <section className="mx-auto max-w-6xl px-3 py-8 sm:px-4 sm:py-10">
       <header className="mb-6 space-y-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-          <h1 className="font-display text-3xl font-bold sm:text-4xl">{t("dashboard_title")}</h1>
+          <h1 className="min-w-0 break-words font-display text-2xl font-bold sm:text-4xl">{t("dashboard_title")}</h1>
           <LiveStatusChip
             status={realtimeStatus}
             lastRealtimeAt={lastRealtimeAt}
@@ -256,9 +256,9 @@ function MyData() {
       <div
         role="region"
         aria-label={t("filters_region_label")}
-        className="mb-6 flex flex-wrap items-end gap-4 rounded-2xl border border-border bg-card p-4"
+        className="mb-6 grid grid-cols-1 gap-4 rounded-2xl border border-border bg-card p-4 min-[360px]:grid-cols-2 sm:flex sm:flex-wrap sm:items-end"
       >
-        <div className="min-w-[180px]">
+        <div className="min-w-0 sm:min-w-[180px]">
           <Label htmlFor="filter-period" className="text-xs uppercase tracking-wider text-muted-foreground">
             {t("filter_period")}
           </Label>
@@ -274,7 +274,7 @@ function MyData() {
             </SelectContent>
           </Select>
         </div>
-        <div className="min-w-[180px]">
+        <div className="min-w-0 sm:min-w-[180px]">
           <Label htmlFor="filter-sex" className="text-xs uppercase tracking-wider text-muted-foreground">
             {t("filter_sex")}
           </Label>
@@ -290,7 +290,7 @@ function MyData() {
             </SelectContent>
           </Select>
         </div>
-        <div className="min-w-[180px]">
+        <div className="min-w-0 sm:min-w-[180px]">
           <Label htmlFor="filter-age" className="text-xs uppercase tracking-wider text-muted-foreground">
             {t("filter_age")}
           </Label>
@@ -310,12 +310,12 @@ function MyData() {
             </SelectContent>
           </Select>
         </div>
-        <div className="ml-auto">
+        <div className="min-w-0 min-[360px]:col-span-2 sm:ml-auto">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
                 disabled={exportMutation.isPending}
-                className="gap-2"
+                className="w-full gap-2 sm:w-auto"
                 aria-label={t("export_options")}
               >
                 {exportMutation.isPending ? (
@@ -478,13 +478,13 @@ function LiveStatusChip({
       : t("waiting_live_update");
   return (
     <div
-      className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-sm text-muted-foreground"
+      className="inline-flex max-w-full items-start gap-2 self-start rounded-full border border-border bg-card px-3 py-1.5 text-sm text-muted-foreground"
       title={lastRealtimeAt ? fmtLocal(lastRealtimeAt, lang) : undefined}
       role="status"
       aria-live="polite"
     >
       <Icon className={`h-4 w-4 ${tone} ${spin}`} aria-hidden="true" />
-      <span>{label}</span>
+      <span className="min-w-0 break-words">{label}</span>
       {status === "error" && (
         <button
           type="button"
@@ -617,13 +617,13 @@ function ChartCard({
     <figure
       role="group"
       aria-label={ariaLabel ?? title}
-      className="rounded-2xl border border-border bg-card p-5"
+      className="min-w-0 rounded-2xl border border-border bg-card p-3 sm:p-5"
     >
       <figcaption className="mb-4">
         <h3 className="font-display text-lg font-semibold">{title}</h3>
         {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
       </figcaption>
-      <div className="h-[340px] w-full" role="img" aria-label={ariaLabel ?? title}>
+      <div className="h-[300px] min-w-0 w-full sm:h-[340px]" role="img" aria-label={ariaLabel ?? title}>
         {loading ? (
           <div
             className="flex h-full flex-col items-center justify-center gap-2 text-sm text-muted-foreground"
@@ -1087,7 +1087,7 @@ function PerResponseWeatherTable({
       : s === "male" ? "male" : s === "female" ? "female" : "n/a";
 
   return (
-    <figure role="group" className="mt-6 rounded-2xl border border-border bg-card p-5">
+    <figure role="group" className="mt-6 min-w-0 rounded-2xl border border-border bg-card p-3 sm:p-5">
       <figcaption className="mb-4">
         <h3 className="font-display text-lg font-semibold">
           {lang === "bg" ? "Отговор ↔ метеорологични условия" : "Response ↔ weather pairing"}
@@ -1120,7 +1120,7 @@ function PerResponseWeatherTable({
         </div>
       ) : (
         <>
-          <div className="overflow-x-auto">
+          <div className="max-w-full overflow-x-auto overscroll-x-contain">
             <table className="w-full min-w-[860px] border-collapse text-sm">
               <caption className="sr-only">
                 {lang === "bg" ? "Индивидуални отговори с метеорологични условия" : "Individual responses with weather conditions"}
@@ -1164,7 +1164,7 @@ function PerResponseWeatherTable({
               </tbody>
             </table>
           </div>
-          <div className="mt-3 flex items-center justify-between text-xs text-muted-foreground">
+          <div className="mt-3 grid gap-2 text-xs text-muted-foreground sm:flex sm:items-center sm:justify-between">
             <span>
               {lang === "bg"
                 ? `Показани ${shown.length} от ${rows.length} отговора`
