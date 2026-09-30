@@ -110,11 +110,11 @@ function SurveyPage() {
 
   if (done) {
     return (
-      <section className="mx-auto max-w-2xl px-4 py-20 text-center">
+      <section className="mx-auto max-w-2xl px-3 py-14 text-center sm:px-4 sm:py-20">
         <CheckCircle2 className="mx-auto h-16 w-16 text-norm" />
         <h1 className="mt-6 font-display text-3xl font-bold">{t("thanks_title")}</h1>
         <p className="mt-3 text-muted-foreground">{t("thanks_body")}</p>
-        <div className="mt-8 flex justify-center gap-3">
+        <div className="mt-8 grid gap-3 sm:flex sm:justify-center">
           <Button
             onClick={() => {
               setDone(false);
@@ -132,9 +132,9 @@ function SurveyPage() {
   }
 
   return (
-    <section className="mx-auto max-w-3xl px-4 py-10">
+    <section className="mx-auto max-w-3xl px-3 py-8 sm:px-4 sm:py-10">
       <header className="mb-8">
-        <h1 className="font-display text-3xl font-bold sm:text-4xl">{t("survey_title")}</h1>
+        <h1 className="break-words font-display text-2xl font-bold sm:text-4xl">{t("survey_title")}</h1>
         <p className="mt-3 text-muted-foreground">{t("survey_intro")}</p>
         <p className="mt-1 text-xs text-muted-foreground">{t("survey_scale_hint")}</p>
       </header>
@@ -158,8 +158,8 @@ function SurveyPage() {
                 key={q.key}
                 className={`rounded-xl px-3 py-4 ${i % 2 === 0 ? "bg-muted/40" : ""}`}
               >
-                <div className="mb-2 flex items-baseline justify-between gap-3">
-                  <Label htmlFor={`slider-${q.key}`} className="text-base font-semibold">
+                <div className="mb-2 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2">
+                  <Label htmlFor={`slider-${q.key}`} className="min-w-0 break-words text-sm font-semibold sm:text-base">
                     <span className="mr-2 text-xs text-muted-foreground tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                     {label}
                   </Label>
@@ -183,9 +183,9 @@ function SurveyPage() {
                   thumbAriaValueText={valueText}
                   aria-describedby={readoutId}
                 />
-                <div className="mt-1.5 flex justify-between text-[11px] text-muted-foreground" aria-hidden="true">
-                  <span>−10 · {minLabel}</span>
-                  <span>+10 · {maxLabel}</span>
+                <div className="mt-1.5 grid grid-cols-2 gap-2 text-[10px] text-muted-foreground sm:text-[11px]" aria-hidden="true">
+                  <span className="min-w-0 break-words">−10 · {minLabel}</span>
+                  <span className="min-w-0 break-words text-right">+10 · {maxLabel}</span>
                 </div>
               </div>
             );

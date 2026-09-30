@@ -15,31 +15,31 @@ function Index() {
     <div>
       <section className="relative overflow-hidden">
         <MeteoBackdrop />
-        <div className="mx-auto max-w-6xl px-4 pb-12 pt-16 sm:pt-24">
+        <div className="mx-auto max-w-6xl px-3 pb-10 pt-8 sm:px-4 sm:pb-12 sm:pt-24">
           <div className="mb-10">
             <WeatherPanel />
           </div>
 
           <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1 text-xs font-medium uppercase tracking-wider text-muted-foreground backdrop-blur-sm">
+            <span className="inline-flex max-w-full items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1 text-xs font-medium uppercase tracking-wider text-muted-foreground backdrop-blur-sm">
               <ShieldCheck className="h-3 w-3" />
               {t("tagline")}
             </span>
-            <h1 className="mt-4 font-display text-4xl font-bold leading-tight tracking-tight sm:text-6xl">
+            <h1 className="mt-4 break-words font-display text-3xl font-bold leading-tight tracking-tight sm:text-6xl">
               {t("hero_title")}
             </h1>
             <p className="mt-5 text-lg text-muted-foreground sm:text-xl">{t("hero_sub")}</p>
 
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link to="/survey">
-                <Button size="lg" className="gap-2">
+            <div className="mt-8 grid gap-3 sm:flex sm:flex-wrap">
+              <Link to="/survey" className="min-w-0">
+                <Button size="lg" className="w-full gap-2 px-4 sm:w-auto sm:px-8">
                   <ClipboardList className="h-4 w-4" />
                   {t("cta_take_survey")}
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>
-              <Link to="/learn-more">
-                <Button size="lg" variant="outline" className="gap-2">
+              <Link to="/learn-more" className="min-w-0">
+                <Button size="lg" variant="outline" className="w-full gap-2 px-4 sm:w-auto sm:px-8">
                   <BookOpen className="h-4 w-4" />
                   {t("cta_learn_more")}
                 </Button>

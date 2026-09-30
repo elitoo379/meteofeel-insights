@@ -69,11 +69,11 @@ function MyDiary() {
   }
 
   return (
-    <section className="mx-auto max-w-5xl px-4 py-10">
+    <section className="mx-auto max-w-5xl px-3 py-8 sm:px-4 sm:py-10">
       <header className="mb-6">
         <h1 className="font-display text-3xl font-bold sm:text-4xl">
-          <span className="inline-flex items-center gap-2">
-            <NotebookPen className="h-7 w-7 text-primary" />
+          <span className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-2 break-words">
+            <NotebookPen className="mt-1 h-7 w-7 shrink-0 text-primary" />
             {t("diary_title")}
           </span>
         </h1>
@@ -98,8 +98,8 @@ function MyDiary() {
             <Stat label={t("diary_mean")} value={String(mean)} />
           </div>
 
-          <div className="mb-4 flex flex-wrap items-end gap-3 rounded-2xl border border-border bg-card p-4">
-            <div className="min-w-[240px]">
+          <div className="mb-4 grid gap-3 rounded-2xl border border-border bg-card p-4 sm:flex sm:flex-wrap sm:items-end">
+            <div className="min-w-0 sm:min-w-[240px]">
               <Label className="text-xs uppercase tracking-wider text-muted-foreground">{t("diary_pick_symptom")}</Label>
               <Select value={symptom} onValueChange={setSymptom}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
@@ -110,14 +110,14 @@ function MyDiary() {
                 </SelectContent>
               </Select>
             </div>
-            <div className="ml-auto">
+            <div className="sm:ml-auto">
               <Link to="/survey">
-                <Button variant="outline" className="gap-2"><ClipboardList className="h-4 w-4" />{t("diary_take_today")}</Button>
+                 <Button variant="outline" className="w-full gap-2 sm:w-auto"><ClipboardList className="h-4 w-4" />{t("diary_take_today")}</Button>
               </Link>
             </div>
           </div>
 
-          <div className="rounded-2xl border border-border bg-card p-5">
+          <div className="min-w-0 rounded-2xl border border-border bg-card p-3 sm:p-5">
             <h3 className="font-display text-lg font-semibold">{t("diary_chart_title")}</h3>
             <div className="mt-4 h-[360px] w-full">
               <ResponsiveContainer>

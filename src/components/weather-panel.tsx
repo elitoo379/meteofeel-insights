@@ -55,28 +55,28 @@ export function WeatherPanel() {
   }, [handleRefresh]);
 
   return (
-    <div className="rounded-2xl border border-border bg-card/90 p-5 shadow-sm backdrop-blur-sm">
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+    <div className="min-w-0 rounded-2xl border border-border bg-card/90 p-3 shadow-sm backdrop-blur-sm sm:p-5">
+      <div className="mb-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
         <h3 className="font-display text-base font-semibold">
           <span className="inline-flex items-center gap-1.5">
             <MapPin className="h-4 w-4 text-primary" />
             {t("weather_title")}
           </span>
         </h3>
-        <div className="flex items-center gap-3">
-          <span className="text-[11px] uppercase tracking-wider text-muted-foreground">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-3">
+          <span className="hidden text-[11px] uppercase tracking-wider text-muted-foreground min-[360px]:inline">
             {lang === "bg" ? "Норма 1991–2020" : "Normal 1991–2020"}
           </span>
           <Button
             size="sm"
             variant="ghost"
-            className="h-7 gap-1.5 px-2 text-[11px]"
+            className="h-8 w-8 gap-1.5 px-0 text-[11px] sm:h-7 sm:w-auto sm:px-2"
             onClick={handleRefresh}
             disabled={isFetching}
             aria-label={lang === "bg" ? "Обнови" : "Refresh"}
           >
             <RefreshCw className={`h-3.5 w-3.5 ${isFetching ? "animate-spin" : ""}`} />
-            {lang === "bg" ? "Обнови" : "Refresh"}
+            <span className="hidden sm:inline">{lang === "bg" ? "Обнови" : "Refresh"}</span>
           </Button>
         </div>
       </div>
@@ -125,7 +125,7 @@ export function WeatherPanel() {
       {isLoading && <p className="text-sm text-muted-foreground">{t("weather_loading")}</p>}
 
       {data?.ok && data.observed && data.normal && data.anomaly && (
-        <div className={`grid grid-cols-2 gap-3 sm:grid-cols-4 ${stale ? "opacity-70" : ""}`}>
+        <div className={`grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 sm:grid-cols-4 sm:gap-3 ${stale ? "opacity-70" : ""}`}>
           <Metric icon={<Thermometer className="h-4 w-4" />} label={t("weather_temp")}
             value={`${data.observed.temp}°C`} normal={`${data.normal.temp}°C`}
             anomaly={data.anomaly.temp} unit="°C" tolerance={1.5} />
@@ -202,11 +202,11 @@ function Metric({
   const colorClass = tone === "above" ? "text-above" : tone === "below" ? "text-below" : "text-norm";
   const sign = anomaly > 0 ? "+" : "";
   return (
-    <div className="rounded-xl border border-border/60 bg-background/60 p-3">
-      <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-wide text-muted-foreground">
+    <div className="min-w-0 rounded-xl border border-border/60 bg-background/60 p-3">
+      <div className="flex min-w-0 items-center gap-1.5 break-words text-[10px] uppercase tracking-wide text-muted-foreground sm:text-[11px]">
         {icon}{label}
       </div>
-      <div className="mt-1 font-display text-xl font-semibold tabular-nums">{value}</div>
+      <div className="mt-1 break-words font-display text-lg font-semibold tabular-nums sm:text-xl">{value}</div>
       <div className="mt-0.5 text-[11px] text-muted-foreground tabular-nums">norm {normal}</div>
       <div className={`mt-1.5 text-[11px] font-medium tabular-nums ${colorClass}`}>
         {sign}{anomaly}{unit} · {txt}
