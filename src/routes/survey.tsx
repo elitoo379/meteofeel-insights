@@ -21,6 +21,10 @@ export const Route = createFileRoute("/survey")({
     meta: [
       { title: "Проучване · Метеочувствителност" },
       { name: "description", content: "Дневник на субективното състояние — анонимно изследване на метеочувствителността." },
+      { property: "og:title", content: "Проучване · Метеочувствителност" },
+      { property: "og:description", content: "Дневник на субективното състояние — анонимно изследване на метеочувствителността." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: SurveyPage,

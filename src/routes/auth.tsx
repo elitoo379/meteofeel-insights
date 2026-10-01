@@ -11,7 +11,14 @@ import { LogIn, UserPlus } from "lucide-react";
 import { z } from "zod";
 
 export const Route = createFileRoute("/auth")({
-  head: () => ({ meta: [{ title: "Изследовател · Метеочувствителност" }] }),
+  head: () => ({ meta: [
+    { title: "Изследовател · Метеочувствителност" },
+    { name: "description", content: "Защитен вход за дневника и изследователското табло." },
+    { property: "og:title", content: "Изследовател · Метеочувствителност" },
+    { property: "og:description", content: "Защитен вход за дневника и изследователското табло." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: AuthPage,
 });
 
