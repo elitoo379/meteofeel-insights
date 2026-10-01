@@ -61,7 +61,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     key: "muscle_pain",
-    bg: "Мускулна болка",
+    bg: "Мускулни болки",
     en: "Muscle pain",
     minBg: "Влошено", minEn: "Deteriorated",
     midBg: "Нормално", midEn: "Normal", 
