@@ -128,7 +128,7 @@ export const STRINGS = {
   export_success: { bg: "Свалени отговори:", en: "Rows exported:" },
   chart_means: { bg: "Средни стойности по симптом", en: "Mean score by symptom" },
   chart_means_hint: {
-    bg: "Скала от -10 (максимално изразена симптоматика) до +10 (оптимално състояние). Зелената лента отбелязва неутралния интервал ±2 точки.",
+    bg: "Скала от -10 (максимално изразена симптоматика) до +10 (оптимално състояние). Зелената лента отбелязва неутралния интервал ±2.",
     en: "Scale -10 (severe symptoms) … +10 (excellent). Green band marks neutral zone ±2.",
   },
   chart_distribution: { bg: "Разпределение по възраст", en: "Distribution by age" },
@@ -254,7 +254,7 @@ export const STRINGS = {
   dark_mode: { bg: "Тъмен режим", en: "Dark mode" },
   switch_lang: { bg: "EN", en: "BG" },
   footer_note: {
-    bg: "Изследователски проект. Данните се обработват анонимно.",
+    bg: "Изследователски проект. Данните се обработват анонимно.", //Да се сложи препратка към проекта и някакви контакти.
     en: "Research project. Data is processed anonymously.",
   },
 } satisfies Dict;
