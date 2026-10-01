@@ -8,6 +8,10 @@ export const Route = createFileRoute("/learn-more")({
     meta: [
       { title: "Научете повече · Метеочувствителност" },
       { name: "description", content: "Какво представлява метеочувствителността — научен преглед." },
+      { property: "og:title", content: "Научете повече · Метеочувствителност" },
+      { property: "og:description", content: "Научен преглед на метеочувствителността, методологията и използваните източници." },
+      { property: "og:type", content: "article" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: LearnMore,

@@ -16,7 +16,14 @@ import {
 } from "recharts";
 
 export const Route = createFileRoute("/my-diary")({
-  head: () => ({ meta: [{ title: "Личен дневник · Метеочувствителност" }] }),
+  head: () => ({ meta: [
+    { title: "Личен дневник · Метеочувствителност" },
+    { name: "description", content: "Личен преглед на записаните симптоми във времето." },
+    { property: "og:title", content: "Личен дневник · Метеочувствителност" },
+    { property: "og:description", content: "Личен преглед на записаните симптоми във времето." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: MyDiary,
 });
 

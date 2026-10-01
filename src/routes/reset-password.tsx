@@ -10,7 +10,14 @@ import { KeyRound } from "lucide-react";
 import { z } from "zod";
 
 export const Route = createFileRoute("/reset-password")({
-  head: () => ({ meta: [{ title: "Нова парола · Метеочувствителност" }] }),
+  head: () => ({ meta: [
+    { title: "Нова парола · Метеочувствителност" },
+    { name: "description", content: "Задаване на нова парола за защитен достъп." },
+    { property: "og:title", content: "Нова парола · Метеочувствителност" },
+    { property: "og:description", content: "Задаване на нова парола за защитен достъп." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: ResetPasswordPage,
 });
 

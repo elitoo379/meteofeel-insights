@@ -6,6 +6,16 @@ import { WeatherPanel } from "@/components/weather-panel";
 import { ArrowRight, BookOpen, ClipboardList, ShieldCheck } from "lucide-react";
 
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Метеочувствителност · Анонимно научно проучване" },
+      { name: "description", content: "Споделете как времето влияе на вашето тяло в кратка анонимна анкета." },
+      { property: "og:title", content: "Метеочувствителност · Анонимно научно проучване" },
+      { property: "og:description", content: "Кратка анонимна анкета за връзката между времето и човешкото тяло." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: Index,
 });
 
