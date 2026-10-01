@@ -120,8 +120,8 @@ const sectionsBg = [
     icon: FlaskConical,
     title: "Методология",
     paragraphs: [
-      "Всяко анкетирано лице оценява 10 симптома по скала от -10 до +10, при която -10 съответства на максимално изразена симптоматика, а +10 — на оптимално субективно благосъстояние. Регистрираните демографски показатели са пол и възраст.",
-      "Анкетата се провежда изцяло анонимно. Не се съхраняват IP адреси или други идентификатори. Достъпът до резултатите е ограничен до изследователския екип.",
+      "Всяко анкетирано лице оценява субективното си усещане по 10 показатели, като 0 е нормално или обичайно състояние; -10 отговаря на силно влошено себеусещане, а +10 на силно подобрено състояние. Регистрират се също пол и възраст на анкетираните, както и дали имат придружаващи заболявания.",
+      "Анкетата се провежда изцяло анонимно. Не се съхраняват IP адреси или други идентификатори. Достъпът до резултатите е ограничен до изследователския екип. По желание данните може да се съхраняват и анализират индивидуално с цел персонализиране на приложението.",
     ],
   },
 ];
@@ -155,8 +155,8 @@ const sectionsEn = [
     icon: FlaskConical,
     title: "Methodology",
     paragraphs: [
-      "Each participant rates 10 symptoms on a bipolar -10..+10 scale where -10 means the strongest expression of the symptom and +10 means excellent wellbeing. Demographics include sex and age; email is optional and used only for daily reminders.",
-      "The survey is fully anonymous. We do not store IP addresses or other identifiers. Access to the aggregated results is restricted to the research team.",
+      "Each respondent rates their subjective state based on 10 indicators, where 0 represents a normal or usual condition; -10 corresponds to a significantly worsened state, and +10 to a significantly improved state. Data on the respondents' gender and age, as well as the presence of underlying medical conditions, are also recorded.",
+      "The survey is fully anonymous. We do not store IP addresses or other identifiers. Access to the aggregated results is restricted to the research team. Optionally, data may be stored and analyzed individually for the purpose of personalizing the application.",
     ],
   },
 ];
