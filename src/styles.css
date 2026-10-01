@@ -156,6 +156,10 @@
 .survey-gradient-range {
   background-color: color-mix(in oklab, var(--foreground) 14%, transparent);
 }
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { max-width: 100%; overflow-x: hidden; font-family: var(--font-sans); font-size: 19px; }
   body {
     max-width: 100%;
     overflow-x: hidden;
