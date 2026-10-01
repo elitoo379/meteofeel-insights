@@ -204,7 +204,7 @@ export const STRINGS = {
     bg: "Въведете нова парола за профила си (минимум 8 знака).",
     en: "Enter a new password for your account (at least 8 characters).",
   },
-  reset_new_password: { bg: "Нова парола", en: "New password" },
+  reset_new_password: { bg: "Нова парола (минимум 8 знака)", en: "New password (at least 8 characters)" },
   reset_confirm_password: { bg: "Повторете паролата", en: "Repeat password" },
   reset_save: { bg: "Запази новата парола", en: "Save new password" },
   reset_mismatch: { bg: "Паролите не съвпадат.", en: "Passwords do not match." },
