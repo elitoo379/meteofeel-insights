@@ -17,8 +17,8 @@ const Slider = React.forwardRef<
     className={cn("relative flex w-full touch-none select-none items-center", className)}
     {...props}
   >
-    <SliderPrimitive.Track className="relative h-1.5 w-full grow overflow-hidden rounded-full bg-primary/20">
-      <SliderPrimitive.Range className="absolute h-full bg-primary" />
+    <SliderPrimitive.Track className="survey-gradient-track relative h-1.5 w-full grow overflow-hidden rounded-full">
+      <SliderPrimitive.Range className="survey-gradient-range absolute h-full" />
     </SliderPrimitive.Track>
     <SliderPrimitive.Thumb
       aria-label={thumbAriaLabel}
