@@ -96,7 +96,7 @@ const sectionsBg = [
     icon: Microscope,
     title: "Определение",
     paragraphs: [
-      "Метеочувствителността (meteoropathy) е състояние, при което хората съобщават за повтарящи се физиологични и психоемоционални прояви, съпътстващи краткосрочната изменчивост на времето — предимно резки понижения или повишения на атмосферното налягане, преминаване на атмосферни фронтове, температурна изменчивост, усилване на вятъра и геомагнитни смущения.",
+      "Метеочувствителността (meteosensitivity) е състояние, при което хората съобщават за повтарящи се физиологични и психоемоционални прояви, съпътстващи краткосрочната изменчивост на времето — предимно резки понижения или повишения на атмосферното налягане, преминаване на атмосферни фронтове, температурна изменчивост, усилване на вятъра и геомагнитни смущения.",
       "Популационни изследвания оценяват, че между 30% и 50% от възрастното население в Централна и Източна Европа проявява метеочувствителност в различна степен (von Mackensen et al., 2005). Възрастта, наличието на хронични заболявания и женският пол се свързват с повишена честота на проявите.",
     ],
   },
@@ -131,7 +131,7 @@ const sectionsEn = [
     icon: Microscope,
     title: "Definition",
     paragraphs: [
-      "Meteosensitivity (meteoropathy) is a state in which individuals report recurrent physiological and psycho-emotional changes related to short-term weather variability — particularly rapid drops or rises in atmospheric pressure, frontal passages, temperature contrasts, strong winds, and geomagnetic disturbances.",
+      "Meteosensitivity is a state in which individuals report recurrent physiological and psycho-emotional changes related to short-term weather variability — particularly rapid drops or rises in atmospheric pressure, frontal passages, temperature contrasts, strong winds, and geomagnetic disturbances.",
       "Population surveys estimate that 30–50% of adults in Central and Eastern Europe are meteosensitive to some degree (von Mackensen et al., 2005). Age, chronic disease, and female sex increase the risk.",
     ],
   },
