@@ -148,6 +148,7 @@ function SurveyPage() {
           {QUESTIONS.map((q, i) => {
             const label = lang === "bg" ? q.bg : q.en;
             const minLabel = lang === "bg" ? q.minBg : q.minEn;
+            const midLabel = lang === "bg" ? q.midBg : q.midEn;
             const maxLabel = lang === "bg" ? q.maxBg : q.maxEn;
             const value = answers[q.key];
             const valueText =
@@ -188,7 +189,7 @@ function SurveyPage() {
                   aria-describedby={readoutId}
                 />
                 <div className="mt-1.5 grid grid-cols-2 gap-2 text-[10px] text-muted-foreground sm:text-[11px]" aria-hidden="true">
-                  <span className="min-w-0 break-words">−10 · {minLabel}</span>
+                  <span className="min-w-0 break-words">−10 · {minLabel}</span>             
                   <span className="min-w-0 break-words text-right">+10 · {maxLabel}</span>
                 </div>
               </div>
