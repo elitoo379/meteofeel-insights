@@ -79,6 +79,7 @@ export const STRINGS = {
   back_home: { bg: "Към началото", en: "Back home" },
   validation_age: { bg: "Възрастта трябва да е между 1 и 120.", en: "Age must be between 1 and 120." },
   validation_sex: { bg: "Моля изберете пол.", en: "Please select an option." },
+  validation_has_conditions: { bg: "Моля отговорете дали имате придружаващи заболявания.", en: "Please answer whether you have any co-existing conditions." },
   validation_email: { bg: "Невалиден имейл.", en: "Invalid email." },
   error_submit: { bg: "Възникна грешка. Опитайте отново.", en: "Submission failed. Please retry." },
 
