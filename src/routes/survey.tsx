@@ -188,6 +188,8 @@ function SurveyPage() {
                   thumbAriaValueText={valueText}
                   aria-describedby={readoutId}
                 />
+                <div className="mt-2 flex justify-center text-[10px] text-muted-foreground sm:text-[11px]">
+  <span className="font-medium text-foreground">0 · {lang === "bg" ? "нормално" : "normal"}</span>
                 <div className="mt-1.5 grid grid-cols-2 gap-2 text-[10px] text-muted-foreground sm:text-[11px]" aria-hidden="true">
                   <span className="min-w-0 break-words">−10 · {minLabel}</span>             
                   <span className="min-w-0 break-words text-right">+10 · {maxLabel}</span>
