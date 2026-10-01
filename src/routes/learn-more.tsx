@@ -56,31 +56,31 @@ function LearnMore() {
           </ul>
         </section>
 
-        <section className="rounded-2xl border border-border bg-card p-5">
-          <h3 className="font-display text-base font-semibold">
-            {lang === "bg" ? "Научен доклад (PDF)" : "Scientific report (PDF)"}
-          </h3>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {lang === "bg"
-              ? "Пълен документ с методология, междинни резултати и литература."
-              : "Full document with methodology, interim results, and references."}
-          </p>
-          <div className="mt-4 grid gap-3 sm:flex sm:flex-wrap">
-            <a href="/meteopulse-paper-bg.pdf" download>
-              <Button variant="outline" className="w-full gap-2 px-3 sm:w-auto sm:px-4">
-                <FileDown className="h-4 w-4" aria-hidden="true" />
-                {lang === "bg" ? "Изтегли (български)" : "Download (Bulgarian)"}
-              </Button>
-            </a>
-            <a href="/meteopulse-paper-en.pdf" download>
-              <Button variant="outline" className="w-full gap-2 px-3 sm:w-auto sm:px-4">
-                <FileDown className="h-4 w-4" aria-hidden="true" />
-                {lang === "bg" ? "Изтегли (английски)" : "Download (English)"}
-              </Button>
-            </a>
-          </div>
-        </section>
-      </div>
+         {/*{<section className="rounded-2xl border border-border bg-card p-5">  */}
+           {/* <h3 className="font-display text-base font-semibold"> 
+           {/* {lang === "bg" ? "Научен доклад (PDF)" : "Scientific report (PDF)"}
+          {/* </h3> 
+          {/* <p className="mt-1 text-sm text-muted-foreground"> 
+            {/* /* {lang === "bg" */ 
+              // ? "Пълен документ с методология, междинни резултати и литература."
+              // : "Full document with methodology, interim results, and references."}
+          // </p>
+          // <div className="mt-4 grid gap-3 sm:flex sm:flex-wrap">
+            // <a href="/meteopulse-paper-bg.pdf" download>
+              // <Button variant="outline" className="w-full gap-2 px-3 sm:w-auto sm:px-4">
+                // <FileDown className="h-4 w-4" aria-hidden="true" />
+                // {lang === "bg" ? "Изтегли (български)" : "Download (Bulgarian)"}
+              // </Button>
+            // </a>
+            // <a href="/meteopulse-paper-en.pdf" download>
+              // <Button variant="outline" className="w-full gap-2 px-3 sm:w-auto sm:px-4">
+                // <FileDown className="h-4 w-4" aria-hidden="true" />
+                // {lang === "bg" ? "Изтегли (английски)" : "Download (English)"}
+              // </Button>
+            // </a>
+          // </div>
+        // </section>
+      // </div> */
 
       <div className="mt-12 grid gap-3 sm:flex sm:flex-wrap">
         <Link to="/survey"><Button size="lg" className="w-full gap-2 px-4 sm:w-auto sm:px-8"><ClipboardList className="h-4 w-4" />{t("cta_take_survey")}</Button></Link>
