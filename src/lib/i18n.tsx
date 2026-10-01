@@ -136,7 +136,7 @@ export const STRINGS = {
   no_data: { bg: "Към момента липсват данни.", en: "No data yet." },
   filter_age: { bg: "Възрастова група", en: "Age group" },
   age_all: { bg: "Всички възрасти", en: "All ages" },
-  axis_symptom: { bg: "Симптом", en: "Symptom" },
+  axis_symptom: { bg: "Признак", en: "Symptom" },
   axis_mean_score: { bg: "Средна оценка (точки, -10 … +10)", en: "Mean score (pts, -10 … +10)" },
   axis_date: { bg: "Дата", en: "Date" },
   axis_responses_day: { bg: "Отговори (брой/ден)", en: "Responses (count/day)" },
