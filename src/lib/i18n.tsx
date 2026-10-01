@@ -52,7 +52,7 @@ export const STRINGS = {
     bg: "Използва се единствено за дневни напомняния и не се предоставя на трети страни. Напомнянията за деня се преустановяват автоматично след подаване на отговора. (в процес на разработка)",
     en: "For daily reminders only. Never shared. Today's reminders stop automatically once you submit. (in progress)",
   },
-  survey_desease: { bg: "Имаете ли придружаващи заболявания?", en: "Do you have any co-existing conditions?" },
+  survey_desease: { bg: "Имате ли придружаващи заболявания?", en: "Do you have any co-existing conditions?" },
   ans_yes: { bg: "Да", en: "Yes" },
   ans_no: { bg: "Не", en: "No" },
   field_comment: {
