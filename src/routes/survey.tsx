@@ -41,6 +41,7 @@ function SurveyPage() {
 
   const [sex, setSex] = useState<Sex | "">("");
   const [age, setAge] = useState<string>("");
+  const [hasConditions, setHasConditions] = useState<YesNo | "">("");
   const [email, setEmail] = useState<string>("");
   const [comment, setComment] = useState<string>("");
   const [emailOptIn, setEmailOptIn] = useState<boolean>(false);
@@ -48,16 +49,17 @@ function SurveyPage() {
   const [done, setDone] = useState(false);
 
   const schema = z.object({
-    sex: z.enum(["male", "female", "prefer_not_to_say"], { message: t("validation_sex") }),
-    age: z.coerce.number().int().min(1).max(120, { message: t("validation_age") }),
-    email: z.union([z.literal(""), z.string().trim().email({ message: t("validation_email") }).max(255)]),
+  sex: z.enum(["male", "female", "prefer_not_to_say"], { message: t("validation_sex") }),
+  hasCoexistingConditions: z.enum(["yes", "no"], { message: t("validation_has_conditions") }),
+  age: z.coerce.number().int().min(1).max(120, { message: t("validation_age") }),
+  email: z.union([z.literal(""), z.string().trim().email({ message: t("validation_email") }).max(255)]),
   });
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     // Only validate the email if the user explicitly opted in; otherwise it's ignored.
     const emailForValidation = emailOptIn ? email : "";
-    const parsed = schema.safeParse({ sex, age, email: emailForValidation });
+    const parsed = schema.safeParse({ sex, age, hasCoexistingConditions: hasConditions, email: emailForValidation });
     if (!parsed.success) {
       toast.error(parsed.error.issues[0]?.message ?? "Invalid input");
       return;
@@ -90,6 +92,7 @@ function SurveyPage() {
     const { error } = await supabase.from("survey_responses").insert({
       sex: parsed.data.sex,
       age: parsed.data.age,
+      has_coexisting_conditions: parsed.data.hasCoexistingConditions === "yes",
       email: storedEmail,
       email_opt_in: storedEmail !== null,
       reminder_completed_on: sofiaToday,
@@ -190,6 +193,7 @@ function SurveyPage() {
                 />
                 <div className="mt-2 flex justify-center text-[10px] text-muted-foreground sm:text-[11px]">
   <span className="font-medium text-foreground">0 · {lang === "bg" ? "нормално" : "normal"}</span>
+                </div>
                 <div className="mt-1.5 grid grid-cols-2 gap-2 text-[10px] text-muted-foreground sm:text-[11px]" aria-hidden="true">
                   <span className="min-w-0 break-words">−10 · {minLabel}</span>             
                   <span className="min-w-0 break-words text-right">+10 · {maxLabel}</span>
@@ -211,6 +215,14 @@ function SurveyPage() {
                 <label className="flex items-center gap-2 text-sm"><RadioGroupItem value="female" /> {t("sex_female")}</label>
                 <label className="flex items-center gap-2 text-sm"><RadioGroupItem value="male" /> {t("sex_male")}</label>
                 <label className="flex items-center gap-2 text-sm"><RadioGroupItem value="prefer_not_to_say" /> {t("sex_na")}</label>
+              </RadioGroup>
+            </div>
+
+            <div>
+              <Label className="mb-2 block">{t("survey_desease")}</Label>
+              <RadioGroup value={hasConditions} onValueChange={(v) => setHasConditions(v as YesNo)} className="flex flex-wrap gap-4">
+                <label className="flex items-center gap-2 text-sm"><RadioGroupItem value="yes" /> {t("ans_yes")}</label>
+                <label className="flex items-center gap-2 text-sm"><RadioGroupItem value="no" /> {t("ans_no")}</label>
               </RadioGroup>
             </div>
 
