@@ -64,22 +64,22 @@ function Index() {
           <FeatureCard
             title={{ bg: "Анонимно", en: "Anonymous" }}
             body={{
-              bg: "Не събираме данни за вашата самоличност.\u00a0",
-              en: "We do not collect data about your identity.\u00a0",
+              bg: "По желание можем да работим за персонализиране на анализа по Вашите данни. Не събираме данни за вашата самоличност.\u00a0",
+              en: "Upon request, we can work on customizing the analysis based on your data. We do not collect data about your identity.\u00a0",
             }}
           />
           <FeatureCard
             title={{ bg: "Кратко", en: "Brief" }}
             body={{
-              bg: "10 плъзгача от -10 до +10. Отнема около минута.",
-              en: "10 sliders from -10 to +10. About one minute.",
+              bg: "Отнема около минута - посочете субективното си състояние по 10 признака с градация от -10 до +10.",
+              en: "It takes about a minute—rate your subjective state across 10 indicators on a scale from -10 to +10.",
             }}
           />
           <FeatureCard
             title={{ bg: "Научно", en: "Scientific" }}
             body={{
-              bg: "Симптомите се сравняват с атмосферни данни за София (норма 1991–2020).",
-              en: "Symptoms are compared with Sofia atmospheric data (1991–2020 normals).",
+              bg: "Предвижда се данните от анкетите да се отнесат към моментните атмосферни условия и да се установят взаимовръзки.",
+              en: "It is planned to correlate the survey data with the prevailing atmospheric conditions and to establish interrelationships.",
             }}
           />
         </div>
