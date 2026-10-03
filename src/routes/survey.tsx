@@ -195,9 +195,9 @@ function SurveyPage() {
   {/* <span className="font-medium text-foreground">0 · {lang === "bg" ? "Нормално" : "Normal"}</span> */}
                 {/* </div> */}
                 <div className="mt-1.5 grid grid-cols-3 gap-1 text-[10px] text-muted-foreground sm:text-[11px]" aria-hidden="true">
-  <span className="min-w-0 truncate">{minLabel}</span>
+  <span className="min-w-0 truncate">−10 · {minLabel}</span>
   <span className="min-w-0 truncate text-center text-foreground">0 · {lang === "bg" ? "Нормално" : "Normal"}</span>
-  <span className="min-w-0 truncate text-right">{maxLabel}</span>
+  <span className="min-w-0 truncate text-right">+10 · {maxLabel}</span>
 </div>
               </div>
             );
