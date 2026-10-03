@@ -194,11 +194,11 @@ function SurveyPage() {
                 {/* <div className="mt-1.5 flex justify-center gap-2 text-[10px] text-muted-foreground sm:text-[11px]"> */}
   {/* <span className="font-medium text-foreground">0 · {lang === "bg" ? "Нормално" : "Normal"}</span> */}
                 {/* </div> */}
-                <div className="mt-1.5 grid grid-cols-3 gap-2 text-[10px] text-muted-foreground sm:text-[11px]" aria-hidden="true">
-                  <span className="min-w-0 break-words">−10 · {minLabel}</span> 
-                  <span className="min-w-0 justify-center text-foreground">0 · {lang === "bg" ? "Нормално" : "Normal"}</span>
-                  <span className="min-w-0 break-words text-right">+10 · {maxLabel}</span>
-                </div>
+                <div className="mt-1.5 grid grid-cols-3 gap-1 text-[10px] text-muted-foreground sm:text-[11px]" aria-hidden="true">
+  <span className="min-w-0 truncate">{minLabel}</span>
+  <span className="min-w-0 truncate text-center text-foreground">0 · {lang === "bg" ? "Нормално" : "Normal"}</span>
+  <span className="min-w-0 truncate text-right">{maxLabel}</span>
+</div>
               </div>
             );
           })}
