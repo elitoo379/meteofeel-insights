@@ -92,35 +92,37 @@ export const exportResponsesCsv = createServerFn({ method: "POST" })
       "muscle_pain","joint_pain","sleep","digestion","concentration",
     ];
     const header = [
-      "id","created_at","language","sex","age","email",
-      ...symptomKeys,
-      "comment",
-      "weather_temp_c","weather_pressure_hpa","weather_humidity_pct","weather_wind_ms","weather_observed_at",
-      "answers_json",
-    ];
-    const lines = [header.join(",")];
-    for (const r of rows) {
-      const ans = r.answers ?? {};
-      const w = (r.weather_snapshot ?? {}) as Record<string, unknown>;
-      const wv = (k: string) => (w[k] !== undefined && w[k] !== null ? String(w[k]) : "");
-      const cells = [
-        r.id,
-        r.created_at,
-        r.language,
-        r.sex,
-        String(r.age),
-        csvEscape(r.email ?? ""),
-        ...symptomKeys.map((k) => (ans[k] !== undefined ? String(ans[k]) : "")),
-        csvEscape(r.comment ?? ""),
-        wv("temp"),
-        wv("pressure"),
-        wv("humidity"),
-        wv("wind"),
-        csvEscape(wv("observed_at") || wv("time")),
-        csvEscape(JSON.stringify(ans)),
-      ];
-      lines.push(cells.join(","));
-    }
+  "id","created_at","language","sex","age","email",
+  ...symptomKeys,
+  "comment",
+  "comment_latin", // НОВО
+  "weather_temp_c","weather_pressure_hpa","weather_humidity_pct","weather_wind_ms","weather_observed_at",
+  "answers_json",
+];
+const lines = [header.join(",")];
+for (const r of rows) {
+  const ans = r.answers ?? {};
+  const w = (r.weather_snapshot ?? {}) as Record<string, unknown>;
+  const wv = (k: string) => (w[k] !== undefined && w[k] !== null ? String(w[k]) : "");
+  const cells = [
+    r.id,
+    r.created_at,
+    r.language,
+    r.sex,
+    String(r.age),
+    csvEscape(r.email ?? ""),
+    ...symptomKeys.map((k) => (ans[k] !== undefined ? String(ans[k]) : "")),
+    csvEscape(r.comment ?? ""),
+    csvEscape(transliterate(r.comment ?? "")), // НОВО - латиница версия
+    wv("temp"),
+    wv("pressure"),
+    wv("humidity"),
+    wv("wind"),
+    csvEscape(wv("observed_at") || wv("time")),
+    csvEscape(JSON.stringify(ans)),
+  ];
+  lines.push(cells.join(","));
+}
 
     // Filename hints at scope so users can tell exports apart.
     const scope = filters.startDate || filters.endDate || filters.sex || filters.minAge || filters.maxAge
