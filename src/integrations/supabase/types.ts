@@ -22,6 +22,7 @@ export type Database = {
           created_at: string
           email: string | null
           email_opt_in: boolean
+          has_coexisting_conditions: boolean | null
           id: string
           language: string
           reminder_completed_on: string | null
@@ -37,6 +38,7 @@ export type Database = {
           created_at?: string
           email?: string | null
           email_opt_in?: boolean
+          has_coexisting_conditions?: boolean | null
           id?: string
           language?: string
           reminder_completed_on?: string | null
@@ -52,6 +54,7 @@ export type Database = {
           created_at?: string
           email?: string | null
           email_opt_in?: boolean
+          has_coexisting_conditions?: boolean | null
           id?: string
           language?: string
           reminder_completed_on?: string | null
