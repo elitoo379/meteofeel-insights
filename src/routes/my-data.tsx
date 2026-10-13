@@ -668,8 +668,8 @@ function ChartCard({
 }
 
 const tooltipStyle = {
-  background: "hsl(var(--card))",
-  border: "1px solid hsl(var(--border))",
+  background: "var(--card)",
+  border: "1px solid var(--border)",
   borderRadius: 8,
   fontSize: 12,
 };
@@ -697,18 +697,18 @@ function SymptomMeansChart({ data, lang, t, loading, error, onRetry }: { data: A
     <ChartCard title={t("chart_means")} hint={t("chart_means_hint")} empty={empty} loading={loading} error={error} onRetry={onRetry}>
       <ResponsiveContainer>
         <BarChart data={chartData} layout="vertical" margin={{ left: 24, right: 30, top: 8, bottom: 36 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+          <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
           <XAxis
             type="number"
             domain={[-10, 10]}
             ticks={[-10, -5, -2, 0, 2, 5, 10]}
-            stroke="hsl(var(--muted-foreground))"
+            stroke="var(--muted-foreground)"
             fontSize={12}
             label={{
               value: t("axis_mean_score"),
               position: "insideBottom",
               offset: -18,
-              fill: "hsl(var(--muted-foreground))",
+              fill: "var(--muted-foreground)",
               fontSize: 11,
             }}
           />
@@ -716,20 +716,20 @@ function SymptomMeansChart({ data, lang, t, loading, error, onRetry }: { data: A
             type="category"
             dataKey="name"
             width={160}
-            stroke="hsl(var(--muted-foreground))"
+            stroke="var(--muted-foreground)"
             fontSize={12}
             label={{
               value: t("axis_symptom"),
               angle: -90,
               position: "insideLeft",
               offset: 10,
-              fill: "hsl(var(--muted-foreground))",
+              fill: "var(--muted-foreground)",
               fontSize: 11,
             }}
           />
-          <ReferenceArea x1={-2} x2={2} fill="hsl(var(--norm))" fillOpacity={0.12}
-            label={{ value: t("legend_neutral_band"), position: "insideTop", fill: "hsl(var(--muted-foreground))", fontSize: 10 }} />
-          <ReferenceLine x={0} stroke="hsl(var(--muted-foreground))" />
+          <ReferenceArea x1={-2} x2={2} fill="var(--norm)" fillOpacity={0.12}
+            label={{ value: t("legend_neutral_band"), position: "insideTop", fill: "var(--muted-foreground)", fontSize: 10 }} />
+          <ReferenceLine x={0} stroke="var(--muted-foreground)" />
           <Tooltip
             contentStyle={tooltipStyle}
             formatter={(_v: number, _k: string, entry: any) => {
@@ -742,14 +742,14 @@ function SymptomMeansChart({ data, lang, t, loading, error, onRetry }: { data: A
             height={28}
             wrapperStyle={{ fontSize: 12 }}
             payload={[
-              { value: t("legend_severe"), type: "square", color: "hsl(var(--anomaly))" },
-              { value: t("legend_neutral_band"), type: "square", color: "hsl(var(--primary))" },
-              { value: t("legend_wellbeing"), type: "square", color: "hsl(var(--norm))" },
+              { value: t("legend_severe"), type: "square", color: "var(--anomaly)" },
+              { value: t("legend_neutral_band"), type: "square", color: "var(--primary)" },
+              { value: t("legend_wellbeing"), type: "square", color: "var(--norm)" },
             ]}
           />
           <Bar dataKey="mean" name={t("legend_mean")} radius={[0, 6, 6, 0]}>
             {chartData.map((d, i) => (
-              <Cell key={i} fill={d.mean < -2 ? "hsl(var(--anomaly))" : d.mean > 2 ? "hsl(var(--norm))" : "hsl(var(--primary))"} />
+              <Cell key={i} fill={d.mean < -2 ? "var(--anomaly)" : d.mean > 2 ? "var(--norm)" : "var(--primary)"} />
             ))}
           </Bar>
         </BarChart>
@@ -784,22 +784,22 @@ function ResponsesOverTimeChart({ data, lang, t, loading, error, onRetry }: { da
     >
       <ResponsiveContainer>
         <LineChart data={chart} margin={{ left: 8, right: 16, top: 8, bottom: 36 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+          <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
           <XAxis
             dataKey="shortDate"
-            stroke="hsl(var(--muted-foreground))"
+            stroke="var(--muted-foreground)"
             fontSize={11}
             label={{
               value: t("axis_date"),
               position: "insideBottom",
               offset: -18,
-              fill: "hsl(var(--muted-foreground))",
+              fill: "var(--muted-foreground)",
               fontSize: 11,
             }}
           />
           <YAxis
             allowDecimals={false}
-            stroke="hsl(var(--muted-foreground))"
+            stroke="var(--muted-foreground)"
             fontSize={11}
             width={56}
             label={{
@@ -807,7 +807,7 @@ function ResponsesOverTimeChart({ data, lang, t, loading, error, onRetry }: { da
               angle: -90,
               position: "insideLeft",
               offset: 10,
-              fill: "hsl(var(--muted-foreground))",
+              fill: "var(--muted-foreground)",
               fontSize: 11,
             }}
           />
@@ -821,7 +821,7 @@ function ResponsesOverTimeChart({ data, lang, t, loading, error, onRetry }: { da
             type="monotone"
             dataKey="count"
             name={lang === "bg" ? "Отговори / ден" : "Responses / day"}
-            stroke="hsl(var(--primary))"
+            stroke="var(--primary)"
             strokeWidth={2}
             dot={{ r: 3 }}
             activeDot={{ r: 5 }}
@@ -859,22 +859,22 @@ function AgeDistributionChart({ data, lang, t, loading, error, onRetry }: { data
     >
       <ResponsiveContainer>
         <BarChart data={chart} margin={{ left: 8, right: 16, top: 8, bottom: 36 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+          <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
           <XAxis
             dataKey="bucket"
-            stroke="hsl(var(--muted-foreground))"
+            stroke="var(--muted-foreground)"
             fontSize={11}
             label={{
               value: t("axis_age_group"),
               position: "insideBottom",
               offset: -18,
-              fill: "hsl(var(--muted-foreground))",
+              fill: "var(--muted-foreground)",
               fontSize: 11,
             }}
           />
           <YAxis
             allowDecimals={false}
-            stroke="hsl(var(--muted-foreground))"
+            stroke="var(--muted-foreground)"
             fontSize={11}
             width={56}
             label={{
@@ -882,7 +882,7 @@ function AgeDistributionChart({ data, lang, t, loading, error, onRetry }: { data
               angle: -90,
               position: "insideLeft",
               offset: 10,
-              fill: "hsl(var(--muted-foreground))",
+              fill: "var(--muted-foreground)",
               fontSize: 11,
             }}
           />
@@ -897,7 +897,7 @@ function AgeDistributionChart({ data, lang, t, loading, error, onRetry }: { data
           <Bar
             dataKey="count"
             name={lang === "bg" ? "анкетирани лица (брой)" : "Participants (count)"}
-            fill="hsl(var(--primary))"
+            fill="var(--primary)"
             radius={[6, 6, 0, 0]}
           />
         </BarChart>
@@ -972,19 +972,19 @@ function WeatherVsNormsChart({ data, lang: _lang, t, loading, error, onRetry }: 
     >
       <ResponsiveContainer>
         <BarChart data={chart} margin={{ left: 8, right: 16, top: 8, bottom: 36 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+          <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
           <XAxis
             dataKey="metric"
-            stroke="hsl(var(--muted-foreground))"
+            stroke="var(--muted-foreground)"
             fontSize={11}
             interval={0}
-            label={{ value: t("axis_metric"), position: "insideBottom", offset: -18, fill: "hsl(var(--muted-foreground))", fontSize: 11 }}
+            label={{ value: t("axis_metric"), position: "insideBottom", offset: -18, fill: "var(--muted-foreground)", fontSize: 11 }}
           />
-          <YAxis stroke="hsl(var(--muted-foreground))" fontSize={11} width={56} />
+          <YAxis stroke="var(--muted-foreground)" fontSize={11} width={56} />
           <Tooltip contentStyle={tooltipStyle} />
           <Legend wrapperStyle={{ fontSize: 12 }} />
-          <Bar dataKey="observed" name={t("weather_legend_observed")} fill="hsl(var(--primary))" radius={[6, 6, 0, 0]} />
-          <Bar dataKey="normal" name={t("weather_legend_normal")} fill="hsl(var(--norm))" radius={[6, 6, 0, 0]} />
+          <Bar dataKey="observed" name={t("weather_legend_observed")} fill="var(--primary)" radius={[6, 6, 0, 0]} />
+          <Bar dataKey="normal" name={t("weather_legend_normal")} fill="var(--norm)" radius={[6, 6, 0, 0]} />
         </BarChart>
       </ResponsiveContainer>
     </ChartCard>
@@ -1025,20 +1025,20 @@ function TempAnomalyOverTimeChart({ data, lang, t, loading, error, onRetry }: { 
     >
       <ResponsiveContainer>
         <LineChart data={chart} margin={{ left: 8, right: 16, top: 8, bottom: 36 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+          <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
           <XAxis
             dataKey="shortDate"
-            stroke="hsl(var(--muted-foreground))"
+            stroke="var(--muted-foreground)"
             fontSize={11}
-            label={{ value: t("axis_date"), position: "insideBottom", offset: -18, fill: "hsl(var(--muted-foreground))", fontSize: 11 }}
+            label={{ value: t("axis_date"), position: "insideBottom", offset: -18, fill: "var(--muted-foreground)", fontSize: 11 }}
           />
           <YAxis
-            stroke="hsl(var(--muted-foreground))"
+            stroke="var(--muted-foreground)"
             fontSize={11}
             width={56}
-            label={{ value: t("axis_anomaly_c"), angle: -90, position: "insideLeft", offset: 10, fill: "hsl(var(--muted-foreground))", fontSize: 11 }}
+            label={{ value: t("axis_anomaly_c"), angle: -90, position: "insideLeft", offset: 10, fill: "var(--muted-foreground)", fontSize: 11 }}
           />
-          <ReferenceLine y={0} stroke="hsl(var(--muted-foreground))" />
+          <ReferenceLine y={0} stroke="var(--muted-foreground)" />
           <Tooltip
             contentStyle={tooltipStyle}
             labelFormatter={(_l: any, payload: any) => (payload && payload[0] ? (payload[0].payload as any).date : _l)}
@@ -1052,7 +1052,7 @@ function TempAnomalyOverTimeChart({ data, lang, t, loading, error, onRetry }: { 
             type="monotone"
             dataKey="anomaly"
             name={lang === "bg" ? "Средна температурна аномалия" : "Mean temperature anomaly"}
-            stroke="hsl(var(--anomaly))"
+            stroke="var(--anomaly)"
             strokeWidth={2}
             dot={{ r: 3 }}
             activeDot={{ r: 5 }}
