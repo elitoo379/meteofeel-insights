@@ -90,7 +90,7 @@ function AuthPage() {
         {(["signin", "signup"] as const).map((mode) => (
           <TabsContent key={mode} value={mode} className="space-y-4 rounded-2xl border border-border bg-card p-4 sm:p-5">
             <div>
-              <Label htmlFor={`${mode}-email`}>{t("field_email")}</Label>
+              <Label htmlFor={`${mode}-email`}>{t("auth_email")}</Label>
               <Input id={`${mode}-email`} type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
             </div>
             <div>

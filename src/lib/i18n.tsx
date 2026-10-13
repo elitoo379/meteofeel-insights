@@ -81,6 +81,7 @@ export const STRINGS = {
   validation_sex: { bg: "Моля изберете пол.", en: "Please select an option." },
   validation_has_conditions: { bg: "Моля отговорете дали имате придружаващи заболявания.", en: "Please answer whether you have any co-existing conditions." },
   validation_email: { bg: "Невалиден имейл.", en: "Invalid email." },
+  auth_email: { bg: "Имейл", en: "Email" },
   error_submit: { bg: "Възникна грешка. Опитайте отново.", en: "Submission failed. Please retry." },
 
   // Weather panel

@@ -129,21 +129,21 @@ function MyDiary() {
             <div className="mt-4 h-[360px] w-full">
               <ResponsiveContainer>
                 <LineChart data={series} margin={{ left: 0, right: 16, top: 8, bottom: 8 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
-                  <XAxis dataKey="date" stroke="hsl(var(--muted-foreground))" fontSize={11} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
+                  <XAxis dataKey="date" stroke="var(--muted-foreground)" fontSize={11} />
                   <YAxis
                     domain={[-10, 10]} ticks={[-10, -5, 0, 5, 10]}
-                    stroke="hsl(var(--muted-foreground))" fontSize={11}
-                    label={{ value: lang === "bg" ? "оценка (-10 … +10)" : "score (-10 … +10)", angle: -90, position: "insideLeft", fill: "hsl(var(--muted-foreground))", fontSize: 11 }}
+                    stroke="var(--muted-foreground)" fontSize={11}
+                    label={{ value: lang === "bg" ? "оценка (-10 … +10)" : "score (-10 … +10)", angle: -90, position: "insideLeft", fill: "var(--muted-foreground)", fontSize: 11 }}
                   />
-                  <ReferenceArea y1={-2} y2={2} fill="hsl(var(--norm))" fillOpacity={0.12} />
-                  <ReferenceLine y={0} stroke="hsl(var(--muted-foreground))" />
-                  <Tooltip contentStyle={{ background: "hsl(var(--card))", border: "1px solid hsl(var(--border))", borderRadius: 8, fontSize: 12 }} />
+                  <ReferenceArea y1={-2} y2={2} fill="var(--norm)" fillOpacity={0.12} />
+                  <ReferenceLine y={0} stroke="var(--muted-foreground)" />
+                  <Tooltip contentStyle={{ background: "var(--card)", border: "1px solid var(--border)", borderRadius: 8, fontSize: 12 }} />
                   <Legend wrapperStyle={{ fontSize: 12 }} />
                   <Line
                     type="monotone" dataKey="value"
                     name={lang === "bg" ? QUESTIONS.find((qq) => qq.key === symptom)?.bg : QUESTIONS.find((qq) => qq.key === symptom)?.en}
-                    stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 3 }}
+                    stroke="var(--primary)" strokeWidth={2} dot={{ r: 3 }}
                   />
                 </LineChart>
               </ResponsiveContainer>
