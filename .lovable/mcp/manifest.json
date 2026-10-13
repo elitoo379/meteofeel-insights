@@ -7,9 +7,9 @@
   },
   "mcp": {
     "server": {
-      "name": "meteopulse-mcp",
+      "name": "meteomedic-mcp",
       "version": "0.1.0",
-      "title": "MeteoPulse MCP"
+      "title": "MeteoMedic MCP"
     },
     "tools": [
       {
