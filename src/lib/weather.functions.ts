@@ -22,6 +22,9 @@ const SOFIA_NORMALS: Record<number, { temp: number; pressure: number; humidity: 
 
 const STATION = "15614";
 const STALE_AFTER_MIN = 240;
+// Refresh the OGIMET cache on read when it is older than this, so every page
+// load serves fresh conditions instead of waiting for the cron refresh.
+const REFRESH_ON_READ_MIN = 15;
 
 export type Observed = { temp: number; pressure: number; humidity: number; wind: number; time: string };
 export type WeatherPanel = {
@@ -46,17 +49,35 @@ export type WeatherPanel = {
  */
 export const getSofiaWeather = createServerFn({ method: "GET" }).handler(async (): Promise<WeatherPanel> => {
   const { createClient } = await import("@supabase/supabase-js");
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const supabase = createClient(
     process.env.SUPABASE_URL!,
     process.env.SUPABASE_PUBLISHABLE_KEY!,
     { auth: { persistSession: false, autoRefreshToken: false } },
   );
 
-  const { data: row, error } = await supabase
-    .from("weather_cache")
-    .select("payload, fetched_at, last_error")
-    .eq("station", STATION)
-    .maybeSingle();
+  const readCache = async () =>
+    supabase
+      .from("weather_cache")
+      .select("payload, observed_at, fetched_at, last_error")
+      .eq("station", STATION)
+      .maybeSingle();
+
+  let { data: row, error } = await readCache();
+
+  // On page load: refresh straight from OGIMET when the cache is missing, the
+  // last fetch failed, or it is older than REFRESH_ON_READ_MIN — so reloading
+  // the site always brings the latest Sofia observation.
+  const fetchedAgeMin = row?.fetched_at
+    ? (Date.now() - new Date(row.fetched_at as string).getTime()) / 60000
+    : Infinity;
+  if (error || !row?.payload || (row.last_error as string | null) || fetchedAgeMin > REFRESH_ON_READ_MIN) {
+    const { refreshWeatherCache } = await import("@/lib/weather-refresh.server");
+    await refreshWeatherCache();
+    const reread = await readCache();
+    row = reread.data;
+    error = reread.error;
+  }
 
   if (error) return { ok: false, error: `cache read failed: ${error.message}` };
   if (!row || !row.payload || !(row.payload as Observed).time) {
