@@ -31,6 +31,7 @@ export const Route = createFileRoute("/survey")({
 });
 
 type Sex = "male" | "female" | "prefer_not_to_say";
+type YesNo = "yes" | "no";
 
 function SurveyPage() {
   const { t, lang } = useI18n();
