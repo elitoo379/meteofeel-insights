@@ -22,6 +22,9 @@ const SOFIA_NORMALS: Record<number, { temp: number; pressure: number; humidity: 
 
 const STATION = "15614";
 const STALE_AFTER_MIN = 240;
+// Refresh the OGIMET cache on read when it is older than this, so every page
+// load serves fresh conditions instead of waiting for the cron refresh.
+const REFRESH_ON_READ_MIN = 15;
 
 export type Observed = { temp: number; pressure: number; humidity: number; wind: number; time: string };
 export type WeatherPanel = {
