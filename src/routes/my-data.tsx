@@ -715,9 +715,9 @@ function SymptomMeansChart({ data, lang, t, loading, error, onRetry }: { data: A
           <YAxis
             type="category"
             dataKey="name"
-            width={160}
+            width={210}
             stroke="var(--muted-foreground)"
-            fontSize={12}
+            fontSize={11}
             label={{
               value: t("axis_symptom"),
               angle: -90,
