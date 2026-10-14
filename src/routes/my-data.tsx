@@ -142,7 +142,8 @@ function MyData() {
   const exportMutation = useMutation({
     mutationFn: (args: ExportArgs) => exportResponsesCsv({ data: args }),
     onSuccess: (res) => {
-      const blob = new Blob([res.csv], { type: "text/csv;charset=utf-8" });
+      // BOM (\uFEFF) first, so Excel/Numbers detect UTF-8 and keep Cyrillic intact.
+      const blob = new Blob(["\uFEFF" + res.csv], { type: "text/csv;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url; a.download = res.filename; a.click();
