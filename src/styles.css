@@ -163,6 +163,11 @@
 @layer base {
   * { border-color: var(--color-border); }
   html { max-width: 100%; overflow-x: hidden; font-family: var(--font-sans); font-size: 19px; }
+
+  /* Mobile: smaller base font so everything fits and stays readable */
+  @media (max-width: 639.98px) {
+    html { font-size: 15px; }
+  }
   body {
     max-width: 100%;
     overflow-x: hidden;
