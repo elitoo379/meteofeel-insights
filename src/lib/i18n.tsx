@@ -257,7 +257,7 @@ export const STRINGS = {
   switch_lang: { bg: "EN", en: "BG" },
   footer_note: {
     bg: "Изследователски проект на\u00a0Сдружение за научноизследователска и развойна дейност. Данните се обработват анонимно.", //Да се сложи препратка към проекта и някакви контакти.
-    en: "Research project. Data is processed anonymously.",
+    en: "Research project of Association for Research and Development. Data is processed anonymously.",
   },
 } satisfies Dict;
 
