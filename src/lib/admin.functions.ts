@@ -92,10 +92,10 @@ export const exportResponsesCsv = createServerFn({ method: "POST" })
       "muscle_pain","joint_pain","sleep","digestion","concentration",
     ];
     const header = [
-  "id","created_at","language","sex","age","email",
+  "id","created_at","language","sex","age",
   ...symptomKeys,
   "comment",
-  "comment_latin", // НОВО
+  "comment_latin",
   "weather_temp_c","weather_pressure_hpa","weather_humidity_pct","weather_wind_ms","weather_observed_at",
   "answers_json",
 ];
@@ -110,7 +110,6 @@ for (const r of rows) {
     r.language,
     r.sex,
     String(r.age),
-    csvEscape(r.email ?? ""),
     ...symptomKeys.map((k) => (ans[k] !== undefined ? String(ans[k]) : "")),
     csvEscape(r.comment ?? ""),
     csvEscape(transliterate(r.comment ?? "")), // НОВО - латиница версия
