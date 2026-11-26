@@ -27,22 +27,6 @@
           "properties": {}
         },
         "outputSchema": null
-      },
-      {
-        "name": "get_survey_stats",
-        "title": "Get MeteoPulse survey stats",
-        "description": "Aggregate anonymous stats over MeteoPulse survey responses: total count, average age, sex breakdown, language breakdown, and mean score per symptom (1-5 scale). No PII returned.",
-        "annotations": {
-          "readOnlyHint": true,
-          "idempotentHint": false,
-          "openWorldHint": false
-        },
-        "inputSchema": {
-          "$schema": "http://json-schema.org/draft-07/schema#",
-          "type": "object",
-          "properties": {}
-        },
-        "outputSchema": null
       }
     ]
   }

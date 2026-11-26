@@ -158,6 +158,7 @@ function transliterate(text: string): string {
 
 function csvEscape(s: string): string {
   if (s === "") return "";
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
   if (/[",\n]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
   return s;
 }
