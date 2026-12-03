@@ -48,13 +48,21 @@ export type WeatherPanel = {
  * banner; the next scheduled refresh will populate the cache.
  */
 export const getSofiaWeather = createServerFn({ method: "GET" }).handler(async (): Promise<WeatherPanel> => {
-  const { createClient } = await import("@supabase/supabase-js");
+  const supabaseUrl = process.env.SUPABASE_URL;
+  const supabaseServiceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const missing = [
+    ...(!supabaseUrl ? ["SUPABASE_URL"] : []),
+    ...(!supabaseServiceRoleKey ? ["SUPABASE_SERVICE_ROLE_KEY"] : []),
+  ];
+
+  if (missing.length) {
+    const message = `Missing server environment variable(s): ${missing.join(", ")}`;
+    console.error(`[Weather] ${message}`);
+    return { ok: false, error: message };
+  }
+
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const supabase = createClient(
-    process.env.SUPABASE_URL!,
-    process.env.SUPABASE_PUBLISHABLE_KEY!,
-    { auth: { persistSession: false, autoRefreshToken: false } },
-  );
+  const supabase = supabaseAdmin;
 
   const readCache = async () =>
     supabase
